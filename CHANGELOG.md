@@ -12,6 +12,10 @@
 
 ### Repository
 
+- Refresh crate corpus expectations and live sparse-index observations from the
+  full 2026-11-30 weekly run after reviewing upstream additions and Cargo agreement;
+  preserve frozen historical inputs, declared roots and over-selection allowances.
+
 - Treat crate corpus inclusion reasons and other listed explanatory metadata as
   informational while preserving selection, checksum, served-index and Cargo
   checks, including `source_ordinal` because it controls served index-line order.

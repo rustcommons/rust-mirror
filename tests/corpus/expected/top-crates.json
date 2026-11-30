@@ -1,10 +1,10 @@
 {
-  "created_at": "2026-11-23",
+  "created_at": "2026-11-30",
   "expected": {
     "index_line_sha256": {
       "adler2@2.0.1": "278b09de5740c5b42a355f0372ca61ab4a785c11eba8ec9b69dbb5860b147359",
       "aho-corasick@1.1.5": "ed74f0da78d3815a411a7e638805602937f6964c8b970c46bcb5d2114c140c62",
-      "allocator-api2@0.2.21": "8a6c2ce10b9f3635e781debb0ff98da6fdbc226bb566aefda00d5e359d26905a",
+      "allocator-api2@0.2.22": "e5b365643fe1eb04c417b7f0a4c847afb516f5683998fcc57a7f9b5d92c0fedf",
       "anstream@1.0.0": "d0c09c759fac2d3867e772bd5b118aba422eaaa517973dd5652e0dd935c01016",
       "anstyle-parse@1.0.0": "2b1c66b7fb0ea9ff5819561f26ccfde17a4d5768899565a43c2e6175f0ff3d65",
       "anstyle-query@1.1.5": "e5bd266b7b6509e237c3b7d03bcf291e2c6292d343a99186fcab51b94a30bd03",
@@ -19,6 +19,7 @@
       "block-buffer@0.12.1": "d048e888d7c76b99e2e7df6fe67f257fe503c9d39fac3d2081c8f7a3665dd965",
       "bytes@1.12.2": "0f8cee52f22757223577bb8d5785c84cc9580b861fceabffe5d0421141c9362a",
       "cc@1.11.3": "54f36670776d7f5b01c6c41f90b5a24dad848cd20e3cd82bc8fbe43be3d0ebb6",
+      "cc@1.12.0": "6afbcefebb0cb4b1b488ee0876143d91e190bc54f7471c7c26f3737729265e05",
       "cfg-if@1.0.5": "f550e8d5946ee852b8f07725532772c7e6b2d4b5c15990738c83b8a6222fdea3",
       "chacha20@0.10.2": "79dd9f38fdfa3726570a175d3366e7cc5be5519d860d4e9b4616a0bd401359d2",
       "clap@4.6.9": "895ebe0c7a0c4d7949df213d0c0c6f251158402738e35df38592f9e7b5dda603",
@@ -38,7 +39,7 @@
       "equivalent@1.0.3": "e5eff1057226c71bf4f31989cd9d166889f531d4312a3dc0d00349c0c0f04ad4",
       "errno@0.3.15": "23915257a7ef880a2b66f419700d148de87612be853fe385e7c1bb86bfc5d42a",
       "fastrand@2.5.0": "38ff10d9a4c21806687cc635df96ea55006f4b1c7823059b0cf18619b6c6ed96",
-      "find-msvc-tools@0.1.15": "10ba1674d77b7a6a8ec3190f325017f5188b00fd09c3ea41c57293072a07a067",
+      "find-msvc-tools@0.1.16": "26ebbe82ce98b89ab5a7916a14aa3989c6a371292a4a4dd1dbada45f5a23292a",
       "foldhash@0.2.0": "b48f0b19ae9a93f1c3aa2554450ce16ab2fe32e7b62e189edbc6ffa098b7cdd5",
       "form_urlencoded@1.2.3": "8c682e3c6efdcf535c7affe4f952e144f02fc978850b2e9a451d30658e129135",
       "fs_extra@1.3.0": "c1c1981fd2f6c0fc67b6f182cb1fdd27249bd5c843d52a02ed6157acd69adcc5",
@@ -139,7 +140,7 @@
       "toml@1.2.2+spec-1.1.0": "83f0658375d3042fb7d0fcc1873f109103ed652edbc6ee3d85e0428c73835ccc",
       "toml_datetime@1.1.3+spec-1.1.0": "fed65e63ba35d71fe6e342352595b06d5eb356433f629f5ad47098c2476f189f",
       "toml_edit@0.25.20+spec-1.1.0": "ff92d14a5558a52787250bb5a6049e436a6895fc8da5288f8d4058a139edc7e8",
-      "toml_parser@1.1.6+spec-1.1.0": "ea9786e4d9468e75ac0e5f4d310f2f07d997b6344567b0d9efce37507506ab42",
+      "toml_parser@1.1.7+spec-1.1.0": "ce8e9a115904c8e0a489e587c6496912007d253610387d139dcf0945d0481677",
       "toml_writer@1.2.0+spec-1.1.0": "7ca42f48d64dc9298bc763d2f26583ba3912577e0598dba1c7fb781cdd6e0c42",
       "tracing-attributes@0.1.31": "44c4c6b00c1f400530907c0d415fe2d4e8961fdf715ba56c16d013418a82e948",
       "tracing-core@0.1.36": "0fe2ff563bbbace9af5c7ca17c928bc782743afb6dd7cfd22774b4926a40b978",
@@ -180,7 +181,9 @@
       "yoke-derive@0.8.4": "7dc27e70a065194700d605e285fbff7e96b600a6a17103565cb7c956edf35ad7",
       "yoke@0.8.4": "2d9b53bc011fc3cc00dab81683cd1bf5ba9fe083b513673aac4e37b5ef8217b9",
       "zerocopy-derive@0.8.64": "364ddc0069d561b9ffacf7bbc337d7db9b8b797f274b97633ecea0b765058487",
+      "zerocopy-derive@0.8.66": "228d30d9469b81b70112b15674900e9d3aef210af4a8a64c09614694fc3963d7",
       "zerocopy@0.8.64": "c74c57909576c411aea54cffb0398cb7cb567daa61464f58ffd8724c459d9a29",
+      "zerocopy@0.8.66": "ae81332c5642303e85272b0c80a799d49b5dd3fee7efaf796afb7a8b868ffe89",
       "zerofrom-derive@0.1.8": "93f4bf77fba1581eab282faea8aa9f9b99fcdf1581830f8834d71dfa8581dc34",
       "zerofrom@0.1.8": "2e84e6c9515731686a74c8a57bae53ed25d6be44e360ac9dda8d42d1ead6df9d",
       "zeroize@1.9.2": "a8a72f924242321f6fad732232c6839a4feb010ed4375fa668b058aaff4c2623",
@@ -803,7 +806,7 @@
           "version": "0.17.2"
         },
         "resolved_versions": [
-          "allocator-api2@0.2.21",
+          "allocator-api2@0.2.22",
           "equivalent@1.0.3",
           "foldhash@0.2.0",
           "hashbrown@0.17.2"
@@ -1068,8 +1071,8 @@
           "rand_core@0.10.1",
           "syn@2.0.119",
           "unicode-ident@1.0.27",
-          "zerocopy-derive@0.8.64",
-          "zerocopy@0.8.64"
+          "zerocopy-derive@0.8.66",
+          "zerocopy@0.8.66"
         ]
       },
       {
@@ -1172,7 +1175,7 @@
         },
         "resolved_versions": [
           "cc@1.11.3",
-          "find-msvc-tools@0.1.15",
+          "find-msvc-tools@0.1.16",
           "shlex@2.0.1"
         ]
       },
@@ -1762,7 +1765,7 @@
           "syn@3.0.10",
           "toml@1.2.2+spec-1.1.0",
           "toml_datetime@1.1.3+spec-1.1.0",
-          "toml_parser@1.1.6+spec-1.1.0",
+          "toml_parser@1.1.7+spec-1.1.0",
           "toml_writer@1.2.0+spec-1.1.0",
           "unicode-ident@1.0.27",
           "winnow@1.0.5"
@@ -1882,11 +1885,11 @@
         "resolved_versions": [
           "aws-lc-rs@1.19.0",
           "aws-lc-sys@0.47.0",
-          "cc@1.11.3",
+          "cc@1.12.0",
           "cfg-if@1.0.5",
           "cmake@0.1.58",
           "dunce@1.0.5",
-          "find-msvc-tools@0.1.15",
+          "find-msvc-tools@0.1.16",
           "fs_extra@1.3.0",
           "getrandom@0.2.17",
           "getrandom@0.4.3",
@@ -2045,8 +2048,8 @@
           "quote@1.0.47",
           "syn@2.0.119",
           "unicode-ident@1.0.27",
-          "zerocopy-derive@0.8.64",
-          "zerocopy@0.8.64"
+          "zerocopy-derive@0.8.66",
+          "zerocopy@0.8.66"
         ]
       },
       {
@@ -2188,7 +2191,7 @@
           "syn@3.0.10",
           "toml_datetime@1.1.3+spec-1.1.0",
           "toml_edit@0.25.20+spec-1.1.0",
-          "toml_parser@1.1.6+spec-1.1.0",
+          "toml_parser@1.1.7+spec-1.1.0",
           "toml_writer@1.2.0+spec-1.1.0",
           "unicode-ident@1.0.27",
           "winnow@1.0.5"
@@ -2323,8 +2326,8 @@
         "vers": "1.1.5",
         "yanked": false
       },
-      "allocator-api2@0.2.21": {
-        "cksum": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923",
+      "allocator-api2@0.2.22": {
+        "cksum": "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014",
         "deps": [
           {
             "default_features": true,
@@ -2348,9 +2351,9 @@
           ]
         },
         "name": "allocator-api2",
-        "pubtime": "2024-12-01T14:49:16Z",
+        "pubtime": "2026-11-26T09:19:09Z",
         "rust_version": "1.63",
-        "vers": "0.2.21",
+        "vers": "0.2.22",
         "yanked": false
       },
       "anstream@1.0.0": {
@@ -3346,6 +3349,72 @@
         "rust_version": "1.65.0",
         "v": 2,
         "vers": "1.11.3",
+        "yanked": false
+      },
+      "cc@1.12.0": {
+        "cksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+        "deps": [
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "find-msvc-tools",
+            "optional": false,
+            "req": "^0.1.16",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "jobserver",
+            "optional": true,
+            "req": "^0.1.32",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "libc",
+            "optional": true,
+            "req": "^0.2.168",
+            "target": "cfg(unix)"
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "shlex",
+            "optional": false,
+            "req": "^2.0.1",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "tempfile",
+            "optional": false,
+            "req": "^3.0.4",
+            "target": null
+          }
+        ],
+        "features": {
+          "compile-commands": [],
+          "jobserver": []
+        },
+        "features2": {
+          "parallel": [
+            "dep:jobserver",
+            "dep:libc"
+          ]
+        },
+        "name": "cc",
+        "pubtime": "2026-11-27T06:16:09Z",
+        "rust_version": "1.65.0",
+        "v": 2,
+        "vers": "1.12.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -4648,14 +4717,14 @@
         "vers": "2.5.0",
         "yanked": false
       },
-      "find-msvc-tools@0.1.15": {
-        "cksum": "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48",
+      "find-msvc-tools@0.1.16": {
+        "cksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
         "deps": [],
         "features": {},
         "name": "find-msvc-tools",
-        "pubtime": "2026-10-19T07:39:37Z",
+        "pubtime": "2026-11-27T06:16:04Z",
         "rust_version": "1.65.0",
-        "vers": "0.1.15",
+        "vers": "0.1.16",
         "yanked": false
       },
       "foldhash@0.2.0": {
@@ -13777,8 +13846,8 @@
         "vers": "0.25.20+spec-1.1.0",
         "yanked": false
       },
-      "toml_parser@1.1.6+spec-1.1.0": {
-        "cksum": "e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31",
+      "toml_parser@1.1.7+spec-1.1.0": {
+        "cksum": "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a",
         "deps": [
           {
             "default_features": true,
@@ -13849,10 +13918,10 @@
           ]
         },
         "name": "toml_parser",
-        "pubtime": "2026-11-21T04:25:27Z",
+        "pubtime": "2026-11-25T01:44:10Z",
         "rust_version": "1.85",
         "v": 2,
-        "vers": "1.1.6+spec-1.1.0",
+        "vers": "1.1.7+spec-1.1.0",
         "yanked": false
       },
       "toml_writer@1.2.0+spec-1.1.0": {
@@ -16793,6 +16862,92 @@
         "vers": "0.8.64",
         "yanked": false
       },
+      "zerocopy-derive@0.8.66": {
+        "cksum": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+        "deps": [
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "dissimilar",
+            "optional": false,
+            "req": "^1.0.9",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "prettyplease",
+            "optional": false,
+            "req": "^0.2.17",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "proc-macro2",
+            "optional": false,
+            "req": "^1.0.1",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "quote",
+            "optional": false,
+            "req": "^1.0.40",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "rustversion",
+            "optional": false,
+            "req": "^1.0",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "static_assertions",
+            "optional": false,
+            "req": "^1.1",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [
+              "full"
+            ],
+            "kind": "normal",
+            "name": "syn",
+            "optional": false,
+            "req": "^2.0.46",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [
+              "visit"
+            ],
+            "kind": "dev",
+            "name": "syn",
+            "optional": false,
+            "req": "^2.0.46",
+            "target": null
+          }
+        ],
+        "features": {},
+        "name": "zerocopy-derive",
+        "pubtime": "2026-11-25T21:45:40Z",
+        "vers": "0.8.66",
+        "yanked": false
+      },
       "zerocopy@0.8.64": {
         "cksum": "ed43f3060383c64b000f3c630550aebdfa9d3b76d48de32390483dd2cc7e0865",
         "deps": [
@@ -16904,6 +17059,119 @@
         "pubtime": "2026-11-21T04:27:29Z",
         "rust_version": "1.56.0",
         "vers": "0.8.64",
+        "yanked": false
+      },
+      "zerocopy@0.8.66": {
+        "cksum": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+        "deps": [
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "elain",
+            "optional": false,
+            "req": "^0.3.0",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "itertools",
+            "optional": false,
+            "req": "^0.11",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [
+              "small_rng"
+            ],
+            "kind": "dev",
+            "name": "rand",
+            "optional": false,
+            "req": "^0.8.7",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "regex",
+            "optional": false,
+            "req": "^1.0",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "rustversion",
+            "optional": false,
+            "req": "^1.0",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "static_assertions",
+            "optional": false,
+            "req": "^1.1",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "zerocopy-derive",
+            "optional": false,
+            "req": "=0.8.66",
+            "target": "cfg(any())"
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "zerocopy-derive",
+            "optional": true,
+            "req": "=0.8.66",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "zerocopy-derive",
+            "optional": false,
+            "req": "=0.8.66",
+            "target": null
+          }
+        ],
+        "features": {
+          "__internal_use_only_features_that_work_on_stable": [
+            "alloc",
+            "derive",
+            "simd",
+            "std"
+          ],
+          "alloc": [],
+          "derive": [
+            "zerocopy-derive"
+          ],
+          "float-nightly": [],
+          "simd": [],
+          "simd-nightly": [
+            "simd"
+          ],
+          "std": [
+            "alloc"
+          ]
+        },
+        "name": "zerocopy",
+        "pubtime": "2026-11-25T21:46:47Z",
+        "rust_version": "1.56.0",
+        "vers": "0.8.66",
         "yanked": false
       },
       "zerofrom-derive@0.1.8": {
@@ -17638,7 +17906,7 @@
       }
     },
     "status": "ok",
-    "unknown_archives": 186,
+    "unknown_archives": 189,
     "version_details": {
       "adler2@2.0.1": {
         "cksum": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
@@ -17830,8 +18098,8 @@
         "version": "1.1.5",
         "yanked": false
       },
-      "allocator-api2@0.2.21": {
-        "cksum": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923",
+      "allocator-api2@0.2.22": {
+        "cksum": "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014",
         "expected_bytes": null,
         "lock_only": false,
         "name": "allocator-api2",
@@ -17878,7 +18146,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 27,
+        "source_ordinal": 31,
         "sources": [
           {
             "digest": null,
@@ -17886,7 +18154,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.21",
+        "version": "0.2.22",
         "yanked": false
       },
       "anstream@1.0.0": {
@@ -18994,7 +19262,42 @@
             "requirement": "=1.11.3",
             "root": 28,
             "target": null
-          },
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [
+          "r0028"
+        ],
+        "source_ordinal": 233,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0028"
+          }
+        ],
+        "version": "1.11.3",
+        "yanked": false
+      },
+      "cc@1.12.0": {
+        "cksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "cc",
+        "primary_reason": {
+          "alias": "cc",
+          "conservative": false,
+          "default_features": true,
+          "features": [
+            "parallel"
+          ],
+          "lock_only": false,
+          "parent": "aws-lc-sys@0.47.0",
+          "requirement": "^1.2.41",
+          "root": 79,
+          "target": null
+        },
+        "reasons": [
           {
             "alias": "cc",
             "conservative": false,
@@ -19045,23 +19348,16 @@
           }
         ],
         "retained_from_previous": false,
-        "root_aliases": [
-          "r0028"
-        ],
-        "source_ordinal": 233,
+        "root_aliases": [],
+        "source_ordinal": 234,
         "sources": [
-          {
-            "digest": null,
-            "kind": "manual",
-            "name": "r0028"
-          },
           {
             "digest": null,
             "kind": "manual",
             "name": "r0079"
           }
         ],
-        "version": "1.11.3",
+        "version": "1.12.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -20877,8 +21173,8 @@
         "version": "2.5.0",
         "yanked": false
       },
-      "find-msvc-tools@0.1.15": {
-        "cksum": "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48",
+      "find-msvc-tools@0.1.16": {
+        "cksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
         "expected_bytes": null,
         "lock_only": false,
         "name": "find-msvc-tools",
@@ -20922,8 +21218,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
-            "requirement": "^0.1.15",
+            "parent": "cc@1.12.0",
+            "requirement": "^0.1.16",
             "root": 79,
             "target": null
           },
@@ -20933,15 +21229,15 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
-            "requirement": "^0.1.15",
+            "parent": "cc@1.12.0",
+            "requirement": "^0.1.16",
             "root": 79,
             "target": null
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 15,
+        "source_ordinal": 16,
         "sources": [
           {
             "digest": null,
@@ -20954,7 +21250,7 @@
             "name": "r0079"
           }
         ],
-        "version": "0.1.15",
+        "version": "0.1.16",
         "yanked": false
       },
       "foldhash@0.2.0": {
@@ -23743,7 +24039,7 @@
           "default_features": false,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.11.3",
+          "parent": "cc@1.12.0",
           "requirement": "^0.1.32",
           "root": 79,
           "target": null
@@ -23755,7 +24051,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
+            "parent": "cc@1.12.0",
             "requirement": "^0.1.32",
             "root": 79,
             "target": null
@@ -23766,7 +24062,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
+            "parent": "cc@1.12.0",
             "requirement": "^0.1.32",
             "root": 79,
             "target": null
@@ -24425,7 +24721,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
+            "parent": "cc@1.12.0",
             "requirement": "^0.2.168",
             "root": 79,
             "target": "cfg(unix)"
@@ -27032,7 +27328,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.1",
             "root": 20,
             "target": null
@@ -27043,7 +27339,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.1",
             "root": 20,
             "target": null
@@ -27486,7 +27782,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.1",
             "root": 89,
             "target": null
@@ -27497,7 +27793,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.1",
             "root": 89,
             "target": null
@@ -28072,7 +28368,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.40",
             "root": 20,
             "target": null
@@ -28083,7 +28379,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.40",
             "root": 20,
             "target": null
@@ -28422,7 +28718,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.40",
             "root": 89,
             "target": null
@@ -28433,7 +28729,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^1.0.40",
             "root": 89,
             "target": null
@@ -31097,7 +31393,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
+            "parent": "cc@1.12.0",
             "requirement": "^2.0.1",
             "root": 79,
             "target": null
@@ -31108,7 +31404,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.11.3",
+            "parent": "cc@1.12.0",
             "requirement": "^2.0.1",
             "root": 79,
             "target": null
@@ -31723,7 +32019,7 @@
             "full"
           ],
           "lock_only": false,
-          "parent": "zerocopy-derive@0.8.64",
+          "parent": "zerocopy-derive@0.8.66",
           "requirement": "^2.0.46",
           "root": 20,
           "target": null
@@ -31737,7 +32033,7 @@
               "full"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^2.0.46",
             "root": 20,
             "target": null
@@ -31750,7 +32046,7 @@
               "full"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^2.0.46",
             "root": 20,
             "target": null
@@ -31789,7 +32085,7 @@
               "full"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^2.0.46",
             "root": 89,
             "target": null
@@ -31802,7 +32098,7 @@
               "full"
             ],
             "lock_only": false,
-            "parent": "zerocopy-derive@0.8.64",
+            "parent": "zerocopy-derive@0.8.66",
             "requirement": "^2.0.46",
             "root": 89,
             "target": null
@@ -33305,8 +33601,8 @@
         "version": "0.25.20+spec-1.1.0",
         "yanked": false
       },
-      "toml_parser@1.1.6+spec-1.1.0": {
-        "cksum": "e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31",
+      "toml_parser@1.1.7+spec-1.1.0": {
+        "cksum": "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a",
         "expected_bytes": null,
         "lock_only": false,
         "name": "toml_parser",
@@ -33378,7 +33674,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 17,
+        "source_ordinal": 18,
         "sources": [
           {
             "digest": null,
@@ -33391,7 +33687,7 @@
             "name": "r0096"
           }
         ],
-        "version": "1.1.6+spec-1.1.0",
+        "version": "1.1.7+spec-1.1.0",
         "yanked": false
       },
       "toml_writer@1.2.0+spec-1.1.0": {
@@ -37119,7 +37415,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "toml_parser@1.1.6+spec-1.1.0",
+            "parent": "toml_parser@1.1.7+spec-1.1.0",
             "requirement": "^1.0.0",
             "root": 70,
             "target": null
@@ -37152,7 +37448,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "toml_parser@1.1.6+spec-1.1.0",
+            "parent": "toml_parser@1.1.7+spec-1.1.0",
             "requirement": "^1.0.0",
             "root": 96,
             "target": null
@@ -37542,7 +37838,7 @@
           "lock_only": false,
           "parent": "zerocopy@0.8.64",
           "requirement": "=0.8.64",
-          "root": 20,
+          "root": 68,
           "target": "cfg(any())"
         },
         "reasons": [
@@ -37554,28 +37850,6 @@
             "lock_only": false,
             "parent": "zerocopy@0.8.64",
             "requirement": "=0.8.64",
-            "root": 20,
-            "target": "cfg(any())"
-          },
-          {
-            "alias": "zerocopy-derive",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "zerocopy@0.8.64",
-            "requirement": "=0.8.64",
-            "root": 20,
-            "target": "cfg(any())"
-          },
-          {
-            "alias": "zerocopy-derive",
-            "conservative": false,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "zerocopy@0.8.64",
-            "requirement": "=0.8.64",
             "root": 68,
             "target": "cfg(any())"
           },
@@ -37588,28 +37862,6 @@
             "parent": "zerocopy@0.8.64",
             "requirement": "=0.8.64",
             "root": 68,
-            "target": "cfg(any())"
-          },
-          {
-            "alias": "zerocopy-derive",
-            "conservative": false,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "zerocopy@0.8.64",
-            "requirement": "=0.8.64",
-            "root": 89,
-            "target": "cfg(any())"
-          },
-          {
-            "alias": "zerocopy-derive",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "zerocopy@0.8.64",
-            "requirement": "=0.8.64",
-            "root": 89,
             "target": "cfg(any())"
           }
         ],
@@ -37620,12 +37872,82 @@
           {
             "digest": null,
             "kind": "manual",
-            "name": "r0020"
+            "name": "r0068"
+          }
+        ],
+        "version": "0.8.64",
+        "yanked": false
+      },
+      "zerocopy-derive@0.8.66": {
+        "cksum": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "zerocopy-derive",
+        "primary_reason": {
+          "alias": "zerocopy-derive",
+          "conservative": false,
+          "default_features": true,
+          "features": [],
+          "lock_only": false,
+          "parent": "zerocopy@0.8.66",
+          "requirement": "=0.8.66",
+          "root": 20,
+          "target": "cfg(any())"
+        },
+        "reasons": [
+          {
+            "alias": "zerocopy-derive",
+            "conservative": false,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "zerocopy@0.8.66",
+            "requirement": "=0.8.66",
+            "root": 20,
+            "target": "cfg(any())"
           },
+          {
+            "alias": "zerocopy-derive",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "zerocopy@0.8.66",
+            "requirement": "=0.8.66",
+            "root": 20,
+            "target": "cfg(any())"
+          },
+          {
+            "alias": "zerocopy-derive",
+            "conservative": false,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "zerocopy@0.8.66",
+            "requirement": "=0.8.66",
+            "root": 89,
+            "target": "cfg(any())"
+          },
+          {
+            "alias": "zerocopy-derive",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "zerocopy@0.8.66",
+            "requirement": "=0.8.66",
+            "root": 89,
+            "target": "cfg(any())"
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [],
+        "source_ordinal": 163,
+        "sources": [
           {
             "digest": null,
             "kind": "manual",
-            "name": "r0068"
+            "name": "r0020"
           },
           {
             "digest": null,
@@ -37633,11 +37955,66 @@
             "name": "r0089"
           }
         ],
-        "version": "0.8.64",
+        "version": "0.8.66",
         "yanked": false
       },
       "zerocopy@0.8.64": {
         "cksum": "ed43f3060383c64b000f3c630550aebdfa9d3b76d48de32390483dd2cc7e0865",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "zerocopy",
+        "primary_reason": {
+          "alias": "zerocopy",
+          "conservative": false,
+          "default_features": true,
+          "features": [],
+          "lock_only": false,
+          "parent": null,
+          "requirement": "=0.8.64",
+          "root": 68,
+          "target": null
+        },
+        "reasons": [
+          {
+            "alias": "zerocopy",
+            "conservative": false,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": null,
+            "requirement": "=0.8.64",
+            "root": 68,
+            "target": null
+          },
+          {
+            "alias": "zerocopy",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": null,
+            "requirement": "=0.8.64",
+            "root": 68,
+            "target": null
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [
+          "r0068"
+        ],
+        "source_ordinal": 174,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0068"
+          }
+        ],
+        "version": "0.8.64",
+        "yanked": false
+      },
+      "zerocopy@0.8.66": {
+        "cksum": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
         "expected_bytes": null,
         "lock_only": false,
         "name": "zerocopy",
@@ -37685,28 +38062,6 @@
             "alias": "zerocopy",
             "conservative": false,
             "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": null,
-            "requirement": "=0.8.64",
-            "root": 68,
-            "target": null
-          },
-          {
-            "alias": "zerocopy",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": null,
-            "requirement": "=0.8.64",
-            "root": 68,
-            "target": null
-          },
-          {
-            "alias": "zerocopy",
-            "conservative": false,
-            "default_features": true,
             "features": [
               "simd"
             ],
@@ -37731,10 +38086,8 @@
           }
         ],
         "retained_from_previous": false,
-        "root_aliases": [
-          "r0068"
-        ],
-        "source_ordinal": 174,
+        "root_aliases": [],
+        "source_ordinal": 176,
         "sources": [
           {
             "digest": null,
@@ -37744,15 +38097,10 @@
           {
             "digest": null,
             "kind": "manual",
-            "name": "r0068"
-          },
-          {
-            "digest": null,
-            "kind": "manual",
             "name": "r0089"
           }
         ],
-        "version": "0.8.64",
+        "version": "0.8.66",
         "yanked": false
       },
       "zerofrom-derive@0.1.8": {
@@ -38587,7 +38935,7 @@
     "version_union": [
       "adler2@2.0.1",
       "aho-corasick@1.1.5",
-      "allocator-api2@0.2.21",
+      "allocator-api2@0.2.22",
       "anstream@1.0.0",
       "anstyle-parse@1.0.0",
       "anstyle-query@1.1.5",
@@ -38602,6 +38950,7 @@
       "block-buffer@0.12.1",
       "bytes@1.12.2",
       "cc@1.11.3",
+      "cc@1.12.0",
       "cfg-if@1.0.5",
       "chacha20@0.10.2",
       "clap@4.6.9",
@@ -38621,7 +38970,7 @@
       "equivalent@1.0.3",
       "errno@0.3.15",
       "fastrand@2.5.0",
-      "find-msvc-tools@0.1.15",
+      "find-msvc-tools@0.1.16",
       "foldhash@0.2.0",
       "form_urlencoded@1.2.3",
       "fs_extra@1.3.0",
@@ -38722,7 +39071,7 @@
       "toml@1.2.2+spec-1.1.0",
       "toml_datetime@1.1.3+spec-1.1.0",
       "toml_edit@0.25.20+spec-1.1.0",
-      "toml_parser@1.1.6+spec-1.1.0",
+      "toml_parser@1.1.7+spec-1.1.0",
       "toml_writer@1.2.0+spec-1.1.0",
       "tracing-attributes@0.1.31",
       "tracing-core@0.1.36",
@@ -38763,7 +39112,9 @@
       "yoke-derive@0.8.4",
       "yoke@0.8.4",
       "zerocopy-derive@0.8.64",
+      "zerocopy-derive@0.8.66",
       "zerocopy@0.8.64",
+      "zerocopy@0.8.66",
       "zerofrom-derive@0.1.8",
       "zerofrom@0.1.8",
       "zeroize@1.9.2",
@@ -38780,13 +39131,13 @@
   "oracle_native_only": [
     {
       "cargo_versions": [
-        "allocator-api2@0.2.21",
+        "allocator-api2@0.2.22",
         "equivalent@1.0.3",
         "foldhash@0.2.0",
         "hashbrown@0.17.2"
       ],
       "filtered_versions": [
-        "allocator-api2@0.2.21",
+        "allocator-api2@0.2.22",
         "equivalent@1.0.3",
         "foldhash@0.2.0",
         "hashbrown@0.17.2"
@@ -39163,8 +39514,8 @@
         "rand_core@0.10.1",
         "syn@2.0.119",
         "unicode-ident@1.0.27",
-        "zerocopy-derive@0.8.64",
-        "zerocopy@0.8.64"
+        "zerocopy-derive@0.8.66",
+        "zerocopy@0.8.66"
       ],
       "filtered_versions": [
         "ppv-lite86@0.2.21",
@@ -39174,8 +39525,8 @@
         "rand_core@0.10.1",
         "syn@2.0.119",
         "unicode-ident@1.0.27",
-        "zerocopy-derive@0.8.64",
-        "zerocopy@0.8.64"
+        "zerocopy-derive@0.8.66",
+        "zerocopy@0.8.66"
       ],
       "native_only": [],
       "profile": {
@@ -39321,12 +39672,12 @@
     {
       "cargo_versions": [
         "cc@1.11.3",
-        "find-msvc-tools@0.1.15",
+        "find-msvc-tools@0.1.16",
         "shlex@2.0.1"
       ],
       "filtered_versions": [
         "cc@1.11.3",
-        "find-msvc-tools@0.1.15",
+        "find-msvc-tools@0.1.16",
         "shlex@2.0.1"
       ],
       "native_only": [],
@@ -40197,7 +40548,7 @@
         "syn@3.0.10",
         "toml@1.2.2+spec-1.1.0",
         "toml_datetime@1.1.3+spec-1.1.0",
-        "toml_parser@1.1.6+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
         "toml_writer@1.2.0+spec-1.1.0",
         "unicode-ident@1.0.27",
         "winnow@1.0.5"
@@ -40214,7 +40565,7 @@
         "syn@3.0.10",
         "toml@1.2.2+spec-1.1.0",
         "toml_datetime@1.1.3+spec-1.1.0",
-        "toml_parser@1.1.6+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
         "toml_writer@1.2.0+spec-1.1.0",
         "unicode-ident@1.0.27",
         "winnow@1.0.5"
@@ -40383,11 +40734,11 @@
       "cargo_versions": [
         "aws-lc-rs@1.19.0",
         "aws-lc-sys@0.47.0",
-        "cc@1.11.3",
+        "cc@1.12.0",
         "cfg-if@1.0.5",
         "cmake@0.1.58",
         "dunce@1.0.5",
-        "find-msvc-tools@0.1.15",
+        "find-msvc-tools@0.1.16",
         "fs_extra@1.3.0",
         "getrandom@0.2.17",
         "getrandom@0.4.3",
@@ -40420,11 +40771,11 @@
       "filtered_versions": [
         "aws-lc-rs@1.19.0",
         "aws-lc-sys@0.47.0",
-        "cc@1.11.3",
+        "cc@1.12.0",
         "cfg-if@1.0.5",
         "cmake@0.1.58",
         "dunce@1.0.5",
-        "find-msvc-tools@0.1.15",
+        "find-msvc-tools@0.1.16",
         "fs_extra@1.3.0",
         "getrandom@0.2.17",
         "getrandom@0.4.3",
@@ -40636,8 +40987,8 @@
         "quote@1.0.47",
         "syn@2.0.119",
         "unicode-ident@1.0.27",
-        "zerocopy-derive@0.8.64",
-        "zerocopy@0.8.64"
+        "zerocopy-derive@0.8.66",
+        "zerocopy@0.8.66"
       ],
       "filtered_versions": [
         "ppv-lite86@0.2.21",
@@ -40645,8 +40996,8 @@
         "quote@1.0.47",
         "syn@2.0.119",
         "unicode-ident@1.0.27",
-        "zerocopy-derive@0.8.64",
-        "zerocopy@0.8.64"
+        "zerocopy-derive@0.8.66",
+        "zerocopy@0.8.66"
       ],
       "native_only": [],
       "profile": {
@@ -40867,7 +41218,7 @@
         "syn@3.0.10",
         "toml_datetime@1.1.3+spec-1.1.0",
         "toml_edit@0.25.20+spec-1.1.0",
-        "toml_parser@1.1.6+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
         "toml_writer@1.2.0+spec-1.1.0",
         "unicode-ident@1.0.27",
         "winnow@1.0.5"
@@ -40884,7 +41235,7 @@
         "syn@3.0.10",
         "toml_datetime@1.1.3+spec-1.1.0",
         "toml_edit@0.25.20+spec-1.1.0",
-        "toml_parser@1.1.6+spec-1.1.0",
+        "toml_parser@1.1.7+spec-1.1.0",
         "toml_writer@1.2.0+spec-1.1.0",
         "unicode-ident@1.0.27",
         "winnow@1.0.5"
@@ -40969,8 +41320,8 @@
   ],
   "schema": 1,
   "source": {
-    "cargo_baseline_run": 45112301249,
+    "cargo_baseline_run": 46468342665,
     "case": "top-crates",
-    "product_commit": "da8671fb4b658ac3ddab9a4abeda827c36525a6f"
+    "product_commit": "c1416e5d6986786be91b0087c5ce76a298ae9bc3"
   }
 }
