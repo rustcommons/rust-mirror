@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-23",
+  "created_at": "2026-11-30",
   "expected": {
     "index_line_sha256": {
       "aho-corasick@1.1.4": "c85934a8ad475573cdd1c30696cc47fbe2edd5a6ca9616a2b3f05adf791ce28f",
@@ -14190,8 +14190,8 @@
   ],
   "schema": 1,
   "source": {
-    "cargo_baseline_run": 45112301249,
+    "cargo_baseline_run": 46468342665,
     "case": "lock-fd-v10-4-2",
-    "product_commit": "da8671fb4b658ac3ddab9a4abeda827c36525a6f"
+    "product_commit": "c1416e5d6986786be91b0087c5ce76a298ae9bc3"
   }
 }
