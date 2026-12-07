@@ -16,6 +16,10 @@
   full 2026-11-30 weekly run after reviewing upstream additions and Cargo agreement;
   preserve frozen historical inputs, declared roots and over-selection allowances.
 
+- Move the maintained pin-project-lite corpus pin from yanked 0.2.18 to the
+  nearest non-yanked patch, 0.2.19; record the profile override and refresh affected
+  expectations from new full Cargo evidence, preserving the historical corpus.
+
 - Treat crate corpus inclusion reasons and other listed explanatory metadata as
   informational while preserving selection, checksum, served-index and Cargo
   checks, including `source_ordinal` because it controls served index-line order.

@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-30",
+  "created_at": "2026-12-07",
   "expected": {
     "index_line_sha256": {
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
@@ -11,12 +11,12 @@
       "mio@1.2.5": "38bd313184d97136ab6094c6931c75f660cf1655bf8c96b908c56518132448d6",
       "parking_lot@0.12.5": "3745bc6ee4fd4ede78d601fa671200807614b4dd13586585c7596f09d701f483",
       "parking_lot_core@0.9.12": "42ef8a5792de8d4d8187bd6c69ef1f08fa68653d652c76604dbb92478e48af36",
-      "pin-project-lite@0.2.18": "1da89c6c2326455f56ce0665e575519980b5ee4e60f9880eb92476ce689fcdd8",
+      "pin-project-lite@0.2.19": "ba150e4d28ef4d7b3bd40bc4a63916e03a697e45258e6b320629e637d5d29fba",
       "proc-macro2@1.0.107": "8a59650e19a615bee5ce7c0e9aab30f6b6aa3c3d86fbb88cde865fde9458480f",
       "quote@1.0.47": "fcb27cbd471a5bcb4766aac9ea557e5c7358802de8ba4652d46cee7d653f09e8",
       "redox_syscall@0.5.18": "e02f5bbeea7846b76117eebb4275711a15e73ea2d0188adf99e4ea535e1bacd1",
       "scopeguard@1.2.0": "01e7bdbbbcce9eb8e061366b6ac3cf7874af2f94a109d1de7265b600f495bc69",
-      "signal-hook-registry@1.4.8": "9215b77e7f9615135afe028a0afb1142733768a0f5f1596668a6bb0bc4a5cee2",
+      "signal-hook-registry@1.4.9": "5a7e662110ee106b83c9917469d8a9bceb2772a94567e98ed5c9670d6df2e551",
       "smallvec@1.16.6": "d00d1065f53cc92ce232deb1d538ccf77b769cc8488be69dcb1d290a725b09fb",
       "socket2@0.6.5": "1bb1b937535578597ccfaa5b7e298c472ccfc762a6af0780a5d96323a3c4fc86",
       "syn@3.0.10": "e5e62c634c3f0bcb443e2c5e5975c92fc9fb78a8b7f854f924719579efcc3bc1",
@@ -60,12 +60,12 @@
           "mio@1.2.5",
           "parking_lot@0.12.5",
           "parking_lot_core@0.9.12",
-          "pin-project-lite@0.2.18",
+          "pin-project-lite@0.2.19",
           "proc-macro2@1.0.107",
           "quote@1.0.47",
           "redox_syscall@0.5.18",
           "scopeguard@1.2.0",
-          "signal-hook-registry@1.4.8",
+          "signal-hook-registry@1.4.9",
           "smallvec@1.16.6",
           "socket2@0.6.5",
           "syn@3.0.10",
@@ -656,16 +656,16 @@
         "vers": "0.9.12",
         "yanked": false
       },
-      "pin-project-lite@0.2.18": {
-        "cksum": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+      "pin-project-lite@0.2.19": {
+        "cksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
         "deps": [
           {
             "default_features": true,
             "features": [],
             "kind": "dev",
-            "name": "rustversion",
+            "name": "build-context",
             "optional": false,
-            "req": "^1",
+            "req": "^0.1",
             "target": null
           },
           {
@@ -680,9 +680,9 @@
         ],
         "features": {},
         "name": "pin-project-lite",
-        "pubtime": "2026-11-19T16:48:32Z",
+        "pubtime": "2026-12-02T16:29:14Z",
         "rust_version": "1.37",
-        "vers": "0.2.18",
+        "vers": "0.2.19",
         "yanked": false
       },
       "proc-macro2@1.0.107": {
@@ -866,8 +866,8 @@
         "vers": "1.2.0",
         "yanked": false
       },
-      "signal-hook-registry@1.4.8": {
-        "cksum": "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b",
+      "signal-hook-registry@1.4.9": {
+        "cksum": "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34",
         "deps": [
           {
             "default_features": true,
@@ -893,15 +893,15 @@
             "kind": "dev",
             "name": "signal-hook",
             "optional": false,
-            "req": "~0.3",
+            "req": "~0.4",
             "target": null
           }
         ],
         "features": {},
         "name": "signal-hook-registry",
-        "pubtime": "2025-12-25T17:35:43Z",
+        "pubtime": "2026-12-05T15:08:15Z",
         "rust_version": "1.26",
-        "vers": "1.4.8",
+        "vers": "1.4.9",
         "yanked": false
       },
       "smallvec@1.16.6": {
@@ -2725,7 +2725,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "signal-hook-registry@1.4.8",
+          "parent": "signal-hook-registry@1.4.9",
           "requirement": ">=0.2, <0.4",
           "root": 0,
           "target": null
@@ -2737,7 +2737,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "signal-hook-registry@1.4.8",
+            "parent": "signal-hook-registry@1.4.9",
             "requirement": ">=0.2, <0.4",
             "root": 0,
             "target": null
@@ -2748,7 +2748,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "signal-hook-registry@1.4.8",
+            "parent": "signal-hook-registry@1.4.9",
             "requirement": ">=0.2, <0.4",
             "root": 0,
             "target": null
@@ -2853,7 +2853,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "signal-hook-registry@1.4.8",
+            "parent": "signal-hook-registry@1.4.9",
             "requirement": "^0.2",
             "root": 0,
             "target": null
@@ -3168,8 +3168,8 @@
         "version": "0.9.12",
         "yanked": false
       },
-      "pin-project-lite@0.2.18": {
-        "cksum": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+      "pin-project-lite@0.2.19": {
+        "cksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
         "expected_bytes": null,
         "lock_only": false,
         "name": "pin-project-lite",
@@ -3210,7 +3210,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 31,
+        "source_ordinal": 32,
         "sources": [
           {
             "digest": null,
@@ -3218,7 +3218,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.18",
+        "version": "0.2.19",
         "yanked": false
       },
       "proc-macro2@1.0.107": {
@@ -3480,8 +3480,8 @@
         "version": "1.2.0",
         "yanked": false
       },
-      "signal-hook-registry@1.4.8": {
-        "cksum": "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b",
+      "signal-hook-registry@1.4.9": {
+        "cksum": "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34",
         "expected_bytes": null,
         "lock_only": false,
         "name": "signal-hook-registry",
@@ -3522,7 +3522,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 16,
+        "source_ordinal": 17,
         "sources": [
           {
             "digest": null,
@@ -3530,7 +3530,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.4.8",
+        "version": "1.4.9",
         "yanked": false
       },
       "smallvec@1.16.6": {
@@ -4143,12 +4143,12 @@
       "mio@1.2.5",
       "parking_lot@0.12.5",
       "parking_lot_core@0.9.12",
-      "pin-project-lite@0.2.18",
+      "pin-project-lite@0.2.19",
       "proc-macro2@1.0.107",
       "quote@1.0.47",
       "redox_syscall@0.5.18",
       "scopeguard@1.2.0",
-      "signal-hook-registry@1.4.8",
+      "signal-hook-registry@1.4.9",
       "smallvec@1.16.6",
       "socket2@0.6.5",
       "syn@3.0.10",
@@ -4176,12 +4176,12 @@
         "mio@1.2.5",
         "parking_lot@0.12.5",
         "parking_lot_core@0.9.12",
-        "pin-project-lite@0.2.18",
+        "pin-project-lite@0.2.19",
         "proc-macro2@1.0.107",
         "quote@1.0.47",
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
-        "signal-hook-registry@1.4.8",
+        "signal-hook-registry@1.4.9",
         "smallvec@1.16.6",
         "socket2@0.6.5",
         "syn@3.0.10",
@@ -4202,12 +4202,12 @@
         "mio@1.2.5",
         "parking_lot@0.12.5",
         "parking_lot_core@0.9.12",
-        "pin-project-lite@0.2.18",
+        "pin-project-lite@0.2.19",
         "proc-macro2@1.0.107",
         "quote@1.0.47",
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
-        "signal-hook-registry@1.4.8",
+        "signal-hook-registry@1.4.9",
         "smallvec@1.16.6",
         "socket2@0.6.5",
         "syn@3.0.10",
@@ -4231,8 +4231,8 @@
   ],
   "schema": 1,
   "source": {
-    "cargo_baseline_run": 46468342665,
+    "cargo_baseline_run": 47893369536,
     "case": "tokio-full",
-    "product_commit": "c1416e5d6986786be91b0087c5ce76a298ae9bc3"
+    "product_commit": "c2732acf8bb8322c9f440202e3c25d75a79ba030"
   }
 }
