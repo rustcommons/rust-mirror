@@ -820,7 +820,7 @@ def run_suite(args):
     if archive_sample["classification"] != "not_run":
         text += [f"ISO week {archive_sample['week']}; {archive_sample['verified_archives']} verified archives; "
                  f"{archive_sample['verified_bytes']} payload bytes in {archive_sample['seconds']:.3f}s; "
-                 f"budget {archive_sample['budget_bytes']} bytes; {archive_sample['heads']} admission HEADs.", "",
+                 f"budget {archive_sample['budget_bytes']} bytes; {archive_sample['heads']} admission candidates.", "",
                  "| Crate | Classification | Verified bytes | Seconds |", "| --- | --- | --- | --- |"]
         for item in archive_sample["samples"]:
             text.append(f"| {item['profile']['name']}@{item['profile']['version']} | {item['classification']} | {item['verified_bytes']} | {item['seconds']:.3f} |")

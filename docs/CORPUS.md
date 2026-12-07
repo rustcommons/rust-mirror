@@ -66,12 +66,25 @@ the separate full Cargo suite covers their resolver behavior.
 Admission uses official-CDN HEAD lengths, at most 24 candidates, with the existing
 product User-Agent/contact, no redirects and concurrency one. Unknown lengths,
 archives above 8 MiB and candidates exceeding the remaining 32 MiB payload budget
-are recorded as skipped; fewer than five admitted roots fails coverage. Each
+are recorded as skipped. At least five archives must be fully verified, even if
+other candidates disappeared upstream; fewer always fails coverage. Each
 sample plan preserves the exact selected version, checksum and live index-line
 bytes. Native transfer policy enforces 8 MiB per archive, 32 MiB across the sample,
-concurrency one and one attempt. On a failed payload fetch the sampler stops:
-it never spends an uncertain remaining allowance a second time. HEAD/HTTP framing
-and metadata bytes are outside the payload budget.
+concurrency one and one attempt. A confirmed unavailable archive consumes no
+verified-sample slot. After a native 404/410, continuation requires its matching
+workspace receipt to show zero transferred bytes and all private payload files to
+be empty. The sampler continues toward eight verified archives, or until its
+24-candidate or byte limit is reached. Other failed streams stop the sample so an
+uncertain remaining allowance is never spent twice. HEAD/HTTP framing and metadata
+bytes are outside the payload budget.
+
+Only the sampler retries transient HEAD 5xx/connection errors once after 0.25 s.
+Native fetch 5xx/connection errors get one sampler retry with `--resume` on the same
+approved plan **only** when the matching receipt and payload files prove zero
+bytes were transferred. Product `attempts=1` is unchanged. A partial stream, TLS or
+checksum error, 404/410, or upstream backoff is never retried. A second failure is a
+regression. Per-candidate HEAD/fetch attempt counts and the first native fetch
+error are recorded; at most two admission HEAD attempts per candidate are made.
 
 The native fetch verifies each archive against its index checksum. Python then
 independently checks the completed archive's path, length and SHA-256 against the
@@ -84,13 +97,15 @@ logs are artifacts; downloaded archives are not uploaded.
 
 Failures are `regression` unless the **exact** object returns HTTP 404/410 and a
 fresh independent HEAD confirms 404/410. A fresh sparse-index request must also
-confirm the unchanged version identity/checksum (possibly now yanked), the exact
-version's removal, or HTTP 404/410 for that crate's index. The report retains the
+confirm that this exact row is now yanked (with its identity/checksum unchanged),
+that this version's row is gone, or HTTP 404/410 for that crate's index. A listed,
+unyanked version must remain downloadable: its 404/410 is a regression, even with
+a metadata backfill or a yank of another version/crate. The report retains the
 URL, both statuses, fresh index hash/record and original selected record, and says
 **yanked upstream** or **removed upstream**. An unrelated yank, checksum/dependency
 mutation, checksum failure, TLS/auth error, generic network outage or missing
 evidence cannot earn this exemption. Proven upstream disappearance is reported
-with partial coverage; it does not pretend that an archive was verified.
+individually; it never waives the five-verified-archive minimum.
 Archive-only upstream changes update the weekly issue without proposing resolver
 baseline changes. Existing C1/N1, over-selection and source-ordinal rules stay in
 force for all metadata cases.

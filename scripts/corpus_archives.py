@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -14,6 +15,7 @@ MIN_ROOTS = 5
 TRANSFER_BUDGET = 32 * 1024 * 1024
 FILE_BUDGET = 8 * 1024 * 1024
 MAX_HEADS = 24
+RETRY_PAUSE_SECONDS = 0.25
 
 
 def enabled(fast, event, ci):
@@ -49,7 +51,7 @@ def archive_url(profile):
     return f"https://static.crates.io/crates/{profile['name']}/{profile['name']}-{profile['version']}.crate"
 
 
-def head(profile, user_agent):
+def head_once(profile, user_agent):
     url = archive_url(profile)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": user_agent, "Accept-Encoding": "identity"})
@@ -59,7 +61,34 @@ def head(profile, user_agent):
             length = int(lengths[0]) if lengths and all(v == lengths[0] and v.isascii() and v.isdecimal() for v in lengths) else None
             return dict(url=url, status=response.status, bytes=length)
     except urllib.error.HTTPError as error:
-        return dict(url=url, status=error.code, bytes=None)
+        try:
+            return dict(url=url, status=error.code, bytes=None, retry_after=error.headers.get("Retry-After"))
+        finally:
+            error.close()
+
+
+def head(profile, user_agent):
+    for attempt in (1, 2):
+        try:
+            result = head_once(profile, user_agent)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
+            if attempt == 2 or isinstance(getattr(error, "reason", error), ssl.SSLError):
+                raise
+        else:
+            if attempt == 2 or not 500 <= result["status"] <= 599 or result.get("retry_after"):
+                return dict(result, attempts=attempt)
+        time.sleep(RETRY_PAUSE_SECONDS)
+
+
+def transient_fetch(error):
+    if error.get("kind") != "network":
+        return False
+    context = error.get("report", {})
+    if context.get("wait_seconds"):
+        return False  # Respect upstream backoff rather than retrying early.
+    status = context.get("status")
+    return (isinstance(status, int) and 500 <= status <= 599
+            or status is None and context.get("retry_kind") in (None, "unavailable"))
 
 
 def failure_verdict(before, error, evidence):
@@ -76,7 +105,7 @@ def failure_verdict(before, error, evidence):
     if after is None:
         return "upstream"
     fields = ("name", "vers", "cksum", "deps", "features", "features2", "links", "v")
-    return "upstream" if all(before.get(k) == after.get(k) for k in fields) else "regression"
+    return "upstream" if after.get("yanked") is True and all(before.get(k) == after.get(k) for k in fields) else "regression"
 
 
 def failure_evidence(candidate, work, user_agent):
@@ -110,6 +139,21 @@ def verify_archive(mirror, candidate):
     return len(data), checksum
 
 
+def zero_transfer(workspace, plan_id):
+    """Only a matching zero-byte receipt and empty payload files permit continuation."""
+    try:
+        private = workspace / ".download"
+        state = json.loads((private / "state.json").read_text())
+        return (state.get("plan_id") == state.get("approved_id") == plan_id
+                and state.get("phase") == "fetching"
+                and type(state.get("transferred_bytes")) is int and state["transferred_bytes"] == 0
+                and all(type(n) is int and n == 0 for n in state.get("offsets", {}).values())
+                and all(not p.is_symlink() and p.is_file() and p.stat().st_size == 0
+                        for p in (private / "files").rglob("*")))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return False
+
+
 def run_sample(binary, top, cache, work, week, user_agent, invoke, catalog):
     started = time.monotonic()
     report = dict(week=week, classification="clean", budget_bytes=TRANSFER_BUDGET,
@@ -122,7 +166,7 @@ def run_sample(binary, top, cache, work, week, user_agent, invoke, catalog):
         with MetadataFixture(cache).serve() as fixture:
             fixture.override = dict(cache.files)  # Exact live observations, no new metadata fallback.
             for index, candidate in enumerate(pool[:MAX_HEADS]):
-                if len(report["samples"]) == SAMPLE_ROOTS:
+                if report["verified_archives"] == SAMPLE_ROOTS:
                     break
                 profile = candidate["profile"]
                 item = dict(candidate, url=archive_url(profile), verified_bytes=0, classification="regression")
@@ -158,9 +202,16 @@ def run_sample(binary, top, cache, work, week, user_agent, invoke, catalog):
                         item["plan_id"] = plan["plan_id"]
                         fetching = True
                         item["transfer_bytes_upper_bound"] = remaining
-                        result, elapsed = invoke(binary, ["fetch", "--plan", plan_file, "--output", directory / "run",
-                                                         "--approve-plan", plan["plan_id"]], directory, "fetch", archive_fetch=True)
-                        item["fetch_seconds"] = elapsed
+                        fetch_args = ["fetch", "--plan", plan_file, "--output", directory / "run", "--approve-plan", plan["plan_id"]]
+                        result, elapsed = invoke(binary, fetch_args, directory, "fetch", archive_fetch=True)
+                        item.update(fetch_seconds=elapsed, fetch_attempts=1)
+                        if (not result["ok"] and transient_fetch(result["error"])
+                                and zero_transfer(directory / "run", plan["plan_id"])):
+                            item["first_fetch_error"] = result["error"]
+                            time.sleep(RETRY_PAUSE_SECONDS)
+                            result, elapsed = invoke(binary, fetch_args + ["--resume"], directory, "fetch-retry", archive_fetch=True)
+                            item["fetch_seconds"] += elapsed
+                            item["fetch_attempts"] = 2
                         if result["ok"]:
                             verified, checksum = verify_archive(directory / "run/mirror", candidate)
                             receipt = result["report"]
@@ -176,26 +227,31 @@ def run_sample(binary, top, cache, work, week, user_agent, invoke, catalog):
                     if error:
                         item["error"] = error
                         # Never turn integrity, TLS, budget or generic network failures into upstream changes.
-                        if error.get("kind") == "network" and error.get("report", {}).get("status") in (404, 410):
+                        retried_failure = (item.get("fetch_attempts", 1) > 1 if fetching else item["head"].get("attempts", 1) > 1)
+                        if not retried_failure and error.get("kind") == "network" and error.get("report", {}).get("status") in (404, 410):
                             item["evidence"] = failure_evidence(candidate, directory, user_agent)
                             item["classification"] = failure_verdict(candidate["index_row"], error, item["evidence"])
                             if item["classification"] == "upstream":
+                                if fetching:
+                                    if not zero_transfer(directory / "run", plan["plan_id"]):
+                                        raise ValueError("cannot continue after an unavailable archive with uncertain transferred bytes")
+                                    item["transfer_bytes_upper_bound"] = 0
                                 item["note"] = "yanked upstream" if (item["evidence"].get("index_row") or {}).get("yanked") else "removed upstream"
                 except Exception as error:
-                    item["error"] = dict(kind="sample_failure", message=str(error))
+                    item.update(classification="regression", error=dict(kind="sample_failure", message=str(error)))
                 finally:
                     item["seconds"] = time.monotonic() - begun
                 report["samples"].append(item)
                 # A failed stream may have used its entire allowance. Never spend that allowance again.
-                if fetching and item["classification"] != "clean":
+                if fetching and item["classification"] not in ("clean", "upstream"):
                     report["stopped_after_failed_fetch"] = True
                     break
             if fixture.archive_requests or fixture.errors:
                 raise ValueError("archive sample planning escaped its metadata-only fixture")
         labels = [i["classification"] for i in report["samples"]]
         report["classification"] = ("regression" if "regression" in labels else "upstream" if "upstream" in labels else "clean")
-        if len(labels) < MIN_ROOTS and report["classification"] != "upstream":
-            raise ValueError("fewer than five roots fit the bounded live archive sample")
+        if report["verified_archives"] < MIN_ROOTS:
+            raise ValueError("fewer than five archives were verified within the bounded live sample")
     except Exception as error:
         report.update(classification="regression", error=str(error))
     report["transfer_bytes_upper_bound"] = sum(i.get("transfer_bytes_upper_bound", 0) for i in report["samples"])

@@ -14,7 +14,10 @@
 
 - Sample current live corpus archives weekly and on full dispatch through native
   approved fetches, with rotating roots, checksum verification, byte/time reports
-  and bounded transfer budgets; require exact evidence for upstream disappearance.
+  and bounded transfer budgets. Require at least five verified archives and exact
+  index yank/removal evidence for upstream disappearance; a listed unyanked 404 is
+  a regression. Retry transient sampler failures once only when no payload bytes
+  were transferred; product retry policy remains unchanged.
 
 - Classify exact pinned-root yank refusals as upstream only with matching native
   and Cargo reasons plus the recorded yank flip; qualify other cohort roots

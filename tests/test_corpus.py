@@ -732,19 +732,19 @@ class LiveArchives(unittest.TestCase):
         before = self.candidate['index_row']
         error = dict(kind='network', report=dict(status=404))
         evidence = dict(cdn=dict(status=404), index_status=200, index_row=before)
-        self.assertEqual(self.sample.failure_verdict(before, error, evidence), 'upstream')
+        self.assertEqual(self.sample.failure_verdict(before, error, evidence), 'regression')
         self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, index_row=dict(before, yanked=True))), 'upstream')
         self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, index_row=None)), 'upstream')
         self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, index_status=410)), 'upstream')
-        for change in (dict(cksum='f'*64), dict(vers='2.0.0'), dict(name='unrelated'), dict(deps=[dict(name='other')])):
+        for change in (dict(cksum='f'*64), dict(vers='2.0.0'), dict(name='unrelated'), dict(deps=[dict(name='other')]), dict(features2={'new': []}), dict(links='different')):
             with self.subTest(change=change):
-                self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, index_row=dict(before, **change))), 'regression')
+                self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, index_row=dict(before, yanked=True, **change))), 'regression')
         for failure in (dict(kind='integrity'), dict(kind='budget'), dict(kind='tls'), dict(kind='network'), dict(kind='network', report=dict(status=503))):
             self.assertEqual(self.sample.failure_verdict(before, failure, dict(evidence, index_row=dict(before, yanked=True))), 'regression')
         for change in (dict(cdn=dict(status=200)), dict(index_status=503)):
             self.assertEqual(self.sample.failure_verdict(before, error, dict(evidence, **change)), 'regression')
 
-    def simulate(self, root, estimate=None, failure=None):
+    def simulate(self, root, estimate=None, failure=None, partial_bytes=0):
         from contextlib import contextmanager
         import tomllib
         fixture = Mock(network=[], archive_requests=[], errors=[])
@@ -753,6 +753,7 @@ class LiveArchives(unittest.TestCase):
             yield fixture
         fixture.serve = serve
         self.fetches = []
+        failures = iter(failure) if isinstance(failure, list) else None
         def invoke(binary, args, work, label, network=(), archive_fetch=False):
             if args[0] == 'plan':
                 config = tomllib.loads(Path(args[args.index('--config')+1]).read_text())
@@ -772,8 +773,15 @@ class LiveArchives(unittest.TestCase):
             plan = json.loads(Path(args[args.index('--plan')+1]).read_text())
             self.assertEqual(args[args.index('--approve-plan')+1], plan['plan_id'])
             self.fetches.append(args)
-            if failure:
-                return dict(ok=False, error=failure), 0.2
+            current = next(failures, None) if failures is not None else failure
+            if current:
+                output = Path(args[args.index('--output')+1])
+                private = output / '.download'
+                (private/'files').mkdir(parents=True, exist_ok=True)
+                (private/'files/partial.part').write_bytes(b'x'*partial_bytes)
+                (private/'state.json').write_text(json.dumps(dict(plan_id=plan['plan_id'], approved_id=plan['plan_id'],
+                    phase='fetching', transferred_bytes=partial_bytes, offsets=dict(partial=partial_bytes))))
+                return dict(ok=False, error=current), 0.2
             name = plan['versions'][0]['name']
             out = Path(args[args.index('--output')+1]) / 'mirror/cargo/crates' / name
             out.mkdir(parents=True)
@@ -781,7 +789,7 @@ class LiveArchives(unittest.TestCase):
             return dict(ok=True, report=dict(files_completed=1, files_total=1, reused_bytes=0, transferred_bytes=len(self.payload))), 0.2
         cache = Mock(files=self.files)
         with patch.object(self.sample, 'MetadataFixture', return_value=fixture), \
-             patch.object(self.sample, 'head', return_value=estimate or dict(status=200, bytes=len(self.payload))):
+             patch.object(self.sample, 'head', **({'side_effect':estimate} if isinstance(estimate, list) else {'return_value':estimate or dict(status=200, bytes=len(self.payload))})):
             return self.sample.run_sample(Path('binary'), self.top, cache, root/'sample', '2026-W50', 'existing-agent', invoke, corpus.catalog)
 
     def test_real_fetch_approval_checksum_and_byte_reporting(self):
@@ -830,12 +838,116 @@ class LiveArchives(unittest.TestCase):
         evidence = dict(cdn=dict(status=404), index_status=200,
                         index_row=dict(self.candidate['index_row'], yanked=True))
         with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence):
-            result = self.simulate(Path(directory), failure=dict(kind='network', report=dict(status=404)))
+            result = self.simulate(Path(directory), failure=[dict(kind='network', report=dict(status=404))])
             self.assertEqual(result['classification'], 'upstream')
             self.assertEqual(result['samples'][0]['note'], 'yanked upstream')
-            self.assertEqual(result['verified_bytes'], 0)
-            self.assertEqual(result['transfer_bytes_upper_bound'], result['budget_bytes'])
+            self.assertEqual(result['verified_archives'], 8)
+            self.assertEqual(result['verified_bytes'], len(self.payload)*8)
+            self.assertEqual(result['samples'][0]['transfer_bytes_upper_bound'], 0)
+            self.assertEqual(result['transfer_bytes_upper_bound'], result['verified_bytes'])
         with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence) as probe:
             result = self.simulate(Path(directory), failure=dict(kind='integrity'))
+            self.assertEqual(result['classification'], 'regression')
+            probe.assert_not_called()
+
+    def test_listed_unyanked_404_is_not_excused_by_backfill_or_an_unrelated_yank(self):
+        before = self.candidate['index_row']
+        error = dict(kind='network', report=dict(status=404))
+        for row in (before, dict(before, rust_version='1.90'), dict(before, pubtime='new metadata')):
+            evidence = dict(cdn=dict(status=404), index_status=200, index_row=row,
+                            unrelated_row=dict(name='other', vers='1.0.0', yanked=True))
+            with self.subTest(row=row):
+                self.assertEqual(self.sample.failure_verdict(before, error, evidence), 'regression')
+
+    def test_five_verified_archives_required_even_with_proven_upstream_removal(self):
+        def evidence(candidate, *args):
+            return dict(cdn=dict(status=404), index_status=200, index_row=dict(candidate['index_row'], yanked=True))
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', side_effect=evidence):
+            result = self.simulate(Path(directory), failure=dict(kind='network', report=dict(status=404)))
+            self.assertEqual(result['classification'], 'regression')
+            self.assertEqual(result['verified_archives'], 0)
+            self.assertIn('five', result['error'])
+            self.assertTrue(all(i['classification']=='upstream' for i in result['samples']))
+
+    def test_head_removals_do_not_consume_verified_sample_slots(self):
+        before = self.candidate['index_row']
+        evidence = dict(cdn=dict(status=404), index_status=200, index_row=dict(before, yanked=True))
+        # A first missing HEAD is followed by enough healthy candidates to reach eight.
+        estimates = [dict(status=404, bytes=None)] + [dict(status=200, bytes=len(self.payload))]*19
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence):
+            # simulate accepts a callable HEAD stream below.
+            result = self.simulate(Path(directory), estimate=estimates)
+            self.assertEqual(result['classification'], 'upstream')
+            self.assertEqual(result['verified_archives'], 8)
+            self.assertEqual(result['heads'], 9)
+
+    def test_sampler_retries_zero_byte_transient_fetch_once_with_resume(self):
+        errors = [dict(kind='network'), dict(kind='network', report=dict(status=502)),
+                  dict(kind='network', report=dict(retry_kind='unavailable'))]
+        for error in errors:
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as directory, patch.object(self.sample.time, 'sleep') as pause:
+                result = self.simulate(Path(directory), failure=[error])
+                self.assertEqual(result['classification'], 'clean')
+                self.assertEqual(result['verified_archives'], 8)
+                self.assertEqual(len(self.fetches), 9)
+                self.assertNotIn('--resume', self.fetches[0])
+                self.assertIn('--resume', self.fetches[1])
+                self.assertEqual(result['samples'][0]['fetch_attempts'], 2)
+                self.assertEqual(result['samples'][0]['fetch_seconds'], 0.4)
+                self.assertEqual(result['transfer_bytes_upper_bound'], result['verified_bytes'])
+                pause.assert_called_once_with(self.sample.RETRY_PAUSE_SECONDS)
+
+    def test_second_transient_failure_is_regression_and_partial_stream_is_not_retried(self):
+        for partial, count in ((0, 2), (2, 1)):
+            with self.subTest(partial=partial), tempfile.TemporaryDirectory() as directory, patch.object(self.sample.time, 'sleep') as pause:
+                result = self.simulate(Path(directory), failure=dict(kind='network'), partial_bytes=partial)
+                self.assertEqual(result['classification'], 'regression')
+                self.assertEqual(len(self.fetches), count)
+                self.assertTrue(result['stopped_after_failed_fetch'])
+                self.assertEqual(pause.call_count, int(partial == 0))
+        self.assertFalse(self.sample.transient_fetch(dict(kind='network', report=dict(status=429))))
+        self.assertFalse(self.sample.transient_fetch(dict(kind='network', report=dict(retry_kind='rate_limited'))))
+        self.assertFalse(self.sample.transient_fetch(dict(kind='network', report=dict(status=503, wait_seconds=60))))
+
+    def test_removal_with_a_nonzero_receipt_cannot_continue_or_pass(self):
+        evidence = dict(cdn=dict(status=404), index_status=200, index_row=dict(self.candidate['index_row'], yanked=True))
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence):
+            result = self.simulate(Path(directory), failure=[dict(kind='network', report=dict(status=404))], partial_bytes=1)
+            self.assertEqual(result['classification'], 'regression')
+            self.assertEqual(len(self.fetches), 1)
+            self.assertTrue(result['stopped_after_failed_fetch'])
+
+    def test_head_transients_get_one_retry_but_not_404_tls_or_upstream_backoff(self):
+        import ssl
+        for first in (dict(status=503, bytes=None), urllib.error.URLError('connection reset'), TimeoutError()):
+            with self.subTest(first=first), patch.object(self.sample, 'head_once', side_effect=[first, dict(status=200, bytes=123)]) as request, patch.object(self.sample.time, 'sleep') as pause:
+                result = self.sample.head(self.candidate['profile'], 'agent')
+                self.assertEqual(result['attempts'], 2)
+                self.assertEqual(request.call_count, 2)
+                pause.assert_called_once_with(self.sample.RETRY_PAUSE_SECONDS)
+        for status, headers in ((404, {}), (503, dict(retry_after='60'))):
+            with self.subTest(status=status), patch.object(self.sample, 'head_once', return_value=dict(status=status, bytes=None, **headers)) as request, patch.object(self.sample.time, 'sleep') as pause:
+                self.assertEqual(self.sample.head(self.candidate['profile'], 'agent')['attempts'], 1)
+                self.assertEqual(request.call_count, 1)
+                pause.assert_not_called()
+        with patch.object(self.sample, 'head_once', side_effect=urllib.error.URLError(ssl.SSLError('bad certificate'))) as request, patch.object(self.sample.time, 'sleep') as pause:
+            with self.assertRaises(urllib.error.URLError):
+                self.sample.head(self.candidate['profile'], 'agent')
+            self.assertEqual(request.call_count, 1)
+            pause.assert_not_called()
+        with patch.object(self.sample, 'head_once', return_value=dict(status=503, bytes=None)) as request, patch.object(self.sample.time, 'sleep') as pause:
+            self.assertEqual(self.sample.head(self.candidate['profile'], 'agent')['status'], 503)
+            self.assertEqual(request.call_count, 2)
+            pause.assert_called_once()
+
+    def test_retried_qualification_failure_cannot_become_upstream(self):
+        evidence = dict(cdn=dict(status=404), index_status=200, index_row=dict(self.candidate['index_row'], yanked=True))
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence) as probe, patch.object(self.sample.time, 'sleep'):
+            result = self.simulate(Path(directory), failure=[dict(kind='network'), dict(kind='network', report=dict(status=404))])
+            self.assertEqual(result['classification'], 'regression')
+            self.assertEqual(len(self.fetches), 2)
+            probe.assert_not_called()
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.sample, 'failure_evidence', return_value=evidence) as probe:
+            result = self.simulate(Path(directory), estimate=dict(status=404, bytes=None, attempts=2))
             self.assertEqual(result['classification'], 'regression')
             probe.assert_not_called()
