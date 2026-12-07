@@ -68,6 +68,23 @@ def lock_ids(path):
     return {p["name"] + "@" + p["version"] for p in lock["package"] if "source" in p}
 
 
+def full_index(cache, path, opener, offline=False):
+    """Use the explicit metadata cache; historical mode never falls back upstream."""
+    file = cache / path
+    if not file.exists():
+        if offline:
+            raise FileNotFoundError("frozen sparse index cache miss: " + path)
+        request = urllib.request.Request("https://index.crates.io/" + path,
+            headers={"User-Agent": "rust-mirror-phase0-conformance (+https://github.com/rustcommons/rust-mirror)"})
+        with opener.open(request, timeout=60) as response:
+            data = response.read(32 * 1024 * 1024 + 1)
+        if len(data) > 32 * 1024 * 1024:
+            raise ValueError("full index exceeds metadata bound")
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+    return file.read_bytes()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--driver", required=True, help="Already-built native crates_phase0 example")
@@ -75,7 +92,10 @@ def main():
     parser.add_argument("--cache", type=Path, help="Explicit metadata cache, never a Cargo home")
     parser.add_argument("--roots", type=Path, help="Explicit frozen exact-root JSON corpus; default is the original Phase 0 corpus")
     parser.add_argument("--frozen-plan", type=Path, help="Validate an already generated MVP frozen plan against both Cargo indexes")
+    parser.add_argument("--offline-index", action="store_true", help="Use only the supplied metadata cache; refuse misses instead of querying the live index")
     args = parser.parse_args()
+    if args.offline_index and (not args.frozen_plan or not args.cache):
+        parser.error("--offline-index requires --frozen-plan and an explicit --cache")
     roots = json.loads(args.roots.read_text()) if args.roots else ROOTS
     args.work.mkdir(parents=True, exist_ok=False)
     args.work = args.work.resolve()
@@ -139,22 +159,14 @@ def main():
                     self.send_error(404)
                     return
             else:
-                file = cache / path
-                if not file.exists():
-                    # Only source metadata; no crate payload operation exists here.
-                    try:
-                        request = urllib.request.Request("https://index.crates.io/" + path,
-                            headers={"User-Agent": "rust-mirror-phase0-conformance (+https://github.com/rustcommons/rust-mirror)"})
-                        with opener.open(request, timeout=60) as response:
-                            data = response.read(32 * 1024 * 1024 + 1)
-                        if len(data) > 32 * 1024 * 1024:
-                            raise ValueError("index limit")
-                        file.parent.mkdir(parents=True, exist_ok=True)
-                        file.write_bytes(data)
-                    except urllib.error.HTTPError as error:
-                        self.send_error(error.code)
-                        return
-                data = file.read_bytes()
+                try:
+                    data = full_index(cache, path, opener, args.offline_index)
+                except FileNotFoundError:
+                    self.send_error(404, "frozen sparse index cache miss")
+                    return
+                except urllib.error.HTTPError as error:
+                    self.send_error(error.code)
+                    return
                 metadata_hashes[path] = hashlib.sha256(data).hexdigest()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -226,7 +238,7 @@ def main():
                      for path in [source / "src/crates/mod.rs", source / "Cargo.toml", source / "Cargo.lock",
                                   source / "examples/crates_phase0.rs", Path(__file__).resolve(),
                                   source / "scripts/crates_phase0_fixtures.py"]}
-    report = dict(source_sha256=source_hashes, cargo=run(["cargo", "--version"]).strip(), roots=rows,
+    report = dict(index_mode="frozen" if args.offline_index else "live", source_sha256=source_hashes, cargo=run(["cargo", "--version"]).strip(), roots=rows,
                   native_versions=len(native), cargo_union_versions=len(union),
                   intersection=len(native & union), native_only=sorted(native - union),
                   cargo_only=sorted(union - native),
