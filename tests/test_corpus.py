@@ -221,7 +221,10 @@ class YankRefusalAgreement(unittest.TestCase):
         for name,version in [("other","0.2.18"),("pin-project-lite","0.2.17")]:
             with self.subTest(name=name,version=version):
                 path=corpus.shard(name)
-                self.new=dict(self.old,**{path:self.old.get(path,b"")+encoded(name=name,vers=version,yanked=True)})
+                self.old={"pi/n-/pin-project-lite":encoded(name="pin-project-lite",vers="0.2.18")}
+                prefix=self.old.get(path,b"")
+                self.old[path]=prefix+encoded(name=name,vers=version,yanked=False)
+                self.new=dict(self.old,**{path:prefix+encoded(name=name,vers=version,yanked=True)})
                 self.assertEqual(self.verdict()[0],"regression")
 
     def test_other_refused_root_output_change_is_regression(self):
@@ -230,6 +233,11 @@ class YankRefusalAgreement(unittest.TestCase):
 
     def test_native_only_refusal_is_regression(self):
         self.proofs[0]["oracle"].update(ok=False,yanked_upstream=False,cargo_versions=["pin-project-lite@0.2.18"])
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_cargo_only_refusal_is_regression(self):
+        self.proofs[0]["native"]=copy.deepcopy(self.before)
+        self.proofs[0]["oracle"].update(ok=False,cargo_versions=[],filtered_versions=[])
         self.assertEqual(self.verdict()[0],"regression")
 
     def test_cargo_refusal_for_other_reason_is_regression(self):
