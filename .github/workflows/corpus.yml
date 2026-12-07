@@ -48,6 +48,7 @@ jobs:
         run: |
           args=()
           if [ "$EVENT" = pull_request ]; then args+=(--fast); fi
+          if [ "$EVENT" = workflow_dispatch ]; then args+=(--record); fi
           python3 scripts/corpus.py run --binary target/debug/rust-mirror --output "$RUNNER_TEMP/corpus" --oracle "${args[@]}"
       - name: Save JSON, summary, metadata deltas, Cargo locks/logs and proposed baseline PR
         if: always()
