@@ -194,7 +194,8 @@ class YankRefusalAgreement(unittest.TestCase):
         self.before = dict(status="ok", profiles=[self.profile], version_union=[identity],
             roots=[dict(profile=self.profile, resolved_versions=[identity])], selected_rows={identity:row},
             index_line_sha256={identity:corpus.digest(line)}, version_details={identity:dict(source_ordinal=31)})
-        self.after = dict(status="refused",profiles=[self.profile],version_union=[],roots=[],selected_rows={})
+        self.after = dict(status="refused",profiles=[self.profile],version_union=[],roots=[],selected_rows={},
+                          refusal_kind="invalid",index_warnings=[],metadata_warnings=[])
         self.error = dict(kind="invalid",report=dict(kind="no_matching_version",package="pin-project-lite",requirement="=0.2.18"))
         self.prior = [dict(profile=self.profile,cargo_versions=[identity],filtered_versions=[identity],native_only=[])]
         cargo = dict(profile=self.profile,ok=True,yanked_upstream=True,cargo_versions=[],filtered_versions=[],native_only=[])
@@ -222,6 +223,10 @@ class YankRefusalAgreement(unittest.TestCase):
                 path=corpus.shard(name)
                 self.new=dict(self.old,**{path:self.old.get(path,b"")+encoded(name=name,vers=version,yanked=True)})
                 self.assertEqual(self.verdict()[0],"regression")
+
+    def test_other_refused_root_output_change_is_regression(self):
+        self.proofs[0]["native"]["metadata_warnings"]=[dict(name="pin-project-lite",unexpected=True)]
+        self.assertEqual(self.verdict()[0],"regression")
 
     def test_native_only_refusal_is_regression(self):
         self.proofs[0]["oracle"].update(ok=False,yanked_upstream=False,cargo_versions=["pin-project-lite@0.2.18"])
@@ -252,6 +257,17 @@ class YankRefusalAgreement(unittest.TestCase):
     def test_source_ordinal_drift_in_independent_replay_is_regression(self):
         self.proofs[0]["baseline"]["version_details"]["pin-project-lite@0.2.18"]["source_ordinal"]=32
         self.assertEqual(self.verdict()[0],"regression")
+
+    def test_cross_context_lock_only_role_can_differ(self):
+        identity="pin-project-lite@0.2.18"
+        self.before["version_details"][identity]["lock_only"]=False
+        self.proofs[0]["baseline"]["version_details"][identity]["lock_only"]=True
+        self.assertEqual(self.verdict()[0],"upstream")
+
+    def test_same_context_lock_only_drift_stays_regression(self):
+        replay=copy.deepcopy(self.before)
+        replay["version_details"]["pin-project-lite@0.2.18"]["lock_only"]=True
+        self.assertEqual(self.verdict(replay)[0],"regression")
 
     def test_aggregate_frozen_replay_drift_is_regression(self):
         replay=copy.deepcopy(self.before)

@@ -304,6 +304,10 @@ def yanked_root_agreement(profile, before, after, error, cargo, old_inputs, new_
         return False
     if cargo.get("profile") != profile or cargo.get("cargo_versions") or cargo.get("filtered_versions"):
         return False
+    if (error or {}).get("kind") != "invalid":
+        return False
+    if after != summarize(None, {"ok":False, "error":error}, [profile]):
+        return False
     context = (error or {}).get("report", {})
     if ((error or {}).get("kind") != "invalid" or context.get("kind") != "no_matching_version"
             or context.get("package") != profile["name"] or context.get("requirement") != "=" + profile["version"]):
@@ -320,8 +324,14 @@ def yanked_root_agreement(profile, before, after, error, cargo, old_inputs, new_
 def root_identity(value, identities):
     """Project reviewed selection identity, including exact bytes and line order."""
     value = selection_view(value)
-    return {key:{i:value.get(key, {}).get(i) for i in identities}
-            for key in ("selected_rows", "index_line_sha256", "version_details")}
+    result = {key:{i:value.get(key, {}).get(i) for i in identities}
+              for key in ("selected_rows", "index_line_sha256", "version_details")}
+    # lock_only is relative to the set of roots: another cohort root can make a
+    # witness-only dependency active. Keep it in every same-context comparison.
+    result["version_details"] = {i:{k:v for k,v in detail.items() if k != "lock_only"}
+                                 if detail is not None else None
+                                 for i,detail in result["version_details"].items()}
+    return result
 
 
 def classify_refused_cohort(expected, observed, replay, old_inputs, new_inputs, expected_oracle, proofs, aggregate_refusal):
