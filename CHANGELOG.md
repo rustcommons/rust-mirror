@@ -16,6 +16,15 @@
   and Cargo reasons plus the recorded yank flip; qualify other cohort roots
   independently and preserve all selection, provenance and over-selection guards.
 
+- Update serde_json from 1.0.154 to 1.0.157 in the root and fuzz lockfiles for
+  RUSTSEC-2026-0649 and RUSTSEC-2026-0650. The standalone and fuzz dependency
+  graphs enable only serde_json's default/std features, not `raw_value`, and the
+  product source does not use RawValue. Published 0.6.1's standalone crate/CLI
+  and official binaries did not enable the affected feature and were not affected.
+  This does not cover library consumers whose other dependencies enable
+  `raw_value` through Cargo feature unification; no version bump or advisory
+  exception is included.
+
 - Refresh crate corpus expectations and live sparse-index observations from the
   full 2026-11-30 weekly run after reviewing upstream additions and Cargo agreement;
   preserve frozen historical inputs, declared roots and over-selection allowances.
