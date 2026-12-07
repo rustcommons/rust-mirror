@@ -287,7 +287,7 @@
       "default_features": true,
       "features": [],
       "name": "pin-project-lite",
-      "version": "0.2.18"
+      "version": "0.2.19"
     },
     {
       "default_features": true,
@@ -604,6 +604,16 @@
   ],
   "schema": 1,
   "source": {
+    "profile_overrides": [
+      {
+        "checked_at": "2026-12-07",
+        "name": "pin-project-lite",
+        "previous_version": "0.2.18",
+        "reason": "0.2.18 was yanked upstream; 0.2.19 is the nearest non-yanked patch pin, retaining the existing features and defaults. This is a reviewed profile override, not a ranking refresh.",
+        "source": "https://crates.io/api/v1/crates/pin-project-lite/0.2.19",
+        "version": "0.2.19"
+      }
+    ],
     "response_sha256": "b039b3d6f5347e2ca92d2b52617979f163d5cd9538f7dea9f4fc738fd79ff64c",
     "url": "https://crates.io/api/v1/crates?page=1&per_page=100&sort=downloads"
   }
