@@ -76,7 +76,9 @@ def full_index(cache, path, opener, offline=False):
         raise ValueError("invalid sparse index path")
     root = os.path.realpath(cache)
     target = os.path.realpath(os.path.join(root, path))
-    if not (target == root or target.startswith(root + os.sep)):
+    if target == root:
+        target = root
+    elif not target.startswith(root + os.sep):
         raise ValueError("sparse index path leaves cache")
     file = Path(target)
     if not file.exists():
