@@ -17,6 +17,8 @@ import tomllib
 import urllib.error
 import urllib.request
 
+from corpus_transport import valid_path
+
 ROOTS = [
     dict(name="tokio", version="1.48.0", features=["full"]),
     dict(name="serde", version="1.0.228", features=["derive"]),
@@ -70,7 +72,11 @@ def lock_ids(path):
 
 def full_index(cache, path, opener, offline=False):
     """Use the explicit metadata cache; historical mode never falls back upstream."""
-    file = cache / path
+    if not valid_path(path):
+        raise ValueError("invalid sparse index path")
+    file = (cache / path).resolve()
+    if not file.is_relative_to(cache.resolve()):
+        raise ValueError("sparse index path leaves cache")
     if not file.exists():
         if offline:
             raise FileNotFoundError("frozen sparse index cache miss: " + path)
@@ -163,6 +169,9 @@ def main():
                     data = full_index(cache, path, opener, args.offline_index)
                 except FileNotFoundError:
                     self.send_error(404, "frozen sparse index cache miss")
+                    return
+                except ValueError:
+                    self.send_error(400, "invalid sparse index path")
                     return
                 except urllib.error.HTTPError as error:
                     self.send_error(error.code)

@@ -42,6 +42,19 @@ class FrozenTop100(unittest.TestCase):
             self.assertEqual(oracle.full_index(cache, '1/x', opener, offline=True), data)
             opener.open.assert_not_called()
 
+    def test_cache_refuses_noncanonical_and_absolute_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            secret = root / 'secret'
+            secret.write_bytes(b'outside cache')
+            cache = root / 'cache'
+            cache.mkdir()
+            opener = Mock()
+            for path in [str(secret.resolve()), '../secret', '1/../secret', '1\\x', '3/X/X']:
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    oracle.full_index(cache, path, opener, offline=True)
+            opener.open.assert_not_called()
+
     def test_live_mode_still_fetches_and_caches_missing_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             opener = Mock()
