@@ -74,9 +74,11 @@ def full_index(cache, path, opener, offline=False):
     """Use the explicit metadata cache; historical mode never falls back upstream."""
     if not valid_path(path):
         raise ValueError("invalid sparse index path")
-    file = (cache / path).resolve()
-    if not file.is_relative_to(cache.resolve()):
+    root = os.path.realpath(cache)
+    target = os.path.realpath(os.path.join(root, path))
+    if not (target == root or target.startswith(root + os.sep)):
         raise ValueError("sparse index path leaves cache")
+    file = Path(target)
     if not file.exists():
         if offline:
             raise FileNotFoundError("frozen sparse index cache miss: " + path)

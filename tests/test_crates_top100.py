@@ -55,6 +55,22 @@ class FrozenTop100(unittest.TestCase):
                     oracle.full_index(cache, path, opener, offline=True)
             opener.open.assert_not_called()
 
+    def test_cache_refuses_symlink_to_sibling_with_same_prefix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache, sibling = root / 'cache', root / 'cache-other'
+            cache.mkdir()
+            sibling.mkdir()
+            (sibling / 'x').write_bytes(b'outside cache')
+            try:
+                (cache / '1').symlink_to(sibling, target_is_directory=True)
+            except OSError as error:
+                self.skipTest('directory symlinks unavailable: ' + str(error))
+            opener = Mock()
+            with self.assertRaisesRegex(ValueError, 'leaves cache'):
+                oracle.full_index(cache, '1/x', opener, offline=True)
+            opener.open.assert_not_called()
+
     def test_live_mode_still_fetches_and_caches_missing_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             opener = Mock()
