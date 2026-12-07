@@ -39,6 +39,10 @@
   Compare shared dependency membership per root; fast CI also qualifies
   every changed root with Cargo, keeping causal and over-selection guards intact.
 
+- Replay the historical MVP top-100 job against its pinned frozen index for both
+  native planning and Cargo, with no live fallback. Keep its verified archive
+  fetch and measured-byte gate, and preserve the original fixture and yank policy.
+
 - Freeze throwaway GnuPG test clocks so slow key generation cannot make the
   next simulated signing step run backwards in time.
 

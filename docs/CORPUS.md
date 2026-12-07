@@ -44,6 +44,38 @@ conditional HTTP 304s reuse original bytes. Within one run every observer, inclu
 Cargo, receives the same bytes. CI hosts are ephemeral and start with a fresh cache.
 No repeated ranking API crawl or archive download is hidden in ordinary runs.
 
+## Historical MVP archive qualification
+
+The `top100-conformance` job in [crates-mvp.yml](../.github/workflows/crates-mvp.yml)
+uses [prove_crates_top100.py](../scripts/prove_crates_top100.py) to plan the unchanged
+2026-11-13 roots against the same SHA-256-pinned frozen index bundle as this suite.
+Its historical pin-project-lite 0.2.17 observation predates the upstream yank; the
+maintained corpus's former 0.2.18 pin is a separate profile. No fixture line or
+production yank rule is changed to make either version eligible against today's
+live index.
+
+Both native planning and Cargo's full/filtered comparison use historical metadata.
+A missing frozen path fails closed: the native CONNECT fixture has no live-index
+fallback, and the Cargo oracle's `--offline-index` requires an explicit cache and
+frozen plan. The harness verifies all native observation hashes against the bundle
+and requires 100 roots, matching native/Cargo 186-version unions, and zero planning
+or oracle archive requests. Snapshot/fixture hash changes fail before planning.
+
+This job remains distinct from the metadata-only corpus: after planning and Cargo
+qualification it explicitly approves the frozen plan, downloads the historical
+archives from the official CDN, verifies their hashes and measures actual byte
+overfetch. It requires the recorded 45,125,358-byte archive union with zero extra
+bytes. It does not claim that those historical versions are currently unyanked or
+build their code. Plans, original index bytes, Cargo locks and the measured-byte
+report remain CI artifacts. The other native HTTPS client/resume/Nexus jobs remain
+separate coverage. No new dependency or production-code exception is involved.
+
+A local planning-only check (no Cargo or archive downloads) is available:
+
+```sh
+python3 scripts/prove_crates_top100.py --driver target/debug/examples/crates_mvp --oracle-driver target/debug/examples/crates_phase0 --work /tmp/top100-plan --plan-only
+```
+
 ## Reports and metrics
 
 `report.json` contains exact source/binary/corpus identities, per-case and per-root

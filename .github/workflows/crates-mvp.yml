@@ -7,6 +7,11 @@ on:
       - 'tests/fixtures/crates*'
       - 'examples/crates*'
       - 'scripts/*crates*'
+      - 'scripts/corpus.py'
+      - 'scripts/corpus_transport.py'
+      - 'tests/corpus/frozen-top100.json'
+      - 'tests/corpus/inputs/frozen-top100-20261113.json.gz'
+      - 'tests/test_crates_top100.py'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - '.github/workflows/crates-mvp.yml'
@@ -35,27 +40,19 @@ jobs:
         run: |
           cargo test --locked --test crates_phase0 --test crates_catalog --test crates_mirror
           cargo build --locked --example crates_phase0 --example crates_mvp
-      - name: Plan frozen top-100 catalog without archives
-        run: |
-          python scripts/prepare_crates_top100.py --output "$RUNNER_TEMP/top100.toml"
-          target/debug/examples/crates_mvp plan "$RUNNER_TEMP/top100.toml" "$RUNNER_TEMP/top100-plan.json" > "$RUNNER_TEMP/top100-preview.json"
-      - name: Real Cargo resolution against full and filtered indexes
-        run: python scripts/check_crates_phase0.py --driver target/debug/examples/crates_phase0 --work "$RUNNER_TEMP/crates-top100" --roots tests/fixtures/crates-top100-20261113.json --frozen-plan "$RUNNER_TEMP/top100-plan.json"
-      - name: Fetch approved corpus and measure actual archive-byte overfetch
-        shell: bash
-        run: |
-          APPROVED_CRATES_PLAN=$(python -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/top100-plan.json"))["plan_id"])')
-          target/debug/examples/crates_mvp fetch "$RUNNER_TEMP/top100-plan.json" "$RUNNER_TEMP/top100-run" "$APPROVED_CRATES_PLAN" > "$RUNNER_TEMP/top100-fetch.json"
-          python scripts/check_crates_archive_overfetch.py --mirror "$RUNNER_TEMP/top100-run/mirror" --conformance "$RUNNER_TEMP/crates-top100" --output "$RUNNER_TEMP/top100-archive-overfetch.json"
+      - name: Replay frozen top-100 metadata, qualify Cargo and verify archive bytes
+        run: python3 scripts/prove_crates_top100.py --driver target/debug/examples/crates_mvp --oracle-driver target/debug/examples/crates_phase0 --work "${{ runner.temp }}/top100-proof"
       - name: Save plans, observed metadata, Cargo locks and conformance evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: crates-top100-conformance
           path: |
-            ${{ runner.temp }}/crates-top100
-            ${{ runner.temp }}/top100*.json
-            ${{ runner.temp }}/top100.toml
+            ${{ runner.temp }}/top100-proof/crates-top100
+            ${{ runner.temp }}/top100-proof/top100*.json
+            ${{ runner.temp }}/top100-proof/top100.toml
+            ${{ runner.temp }}/top100-proof/top100*.stdout
+            ${{ runner.temp }}/top100-proof/top100-frozen-index
           if-no-files-found: warn
 
   cargo-https-clients:
