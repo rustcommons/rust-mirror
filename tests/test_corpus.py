@@ -54,9 +54,9 @@ class Classification(unittest.TestCase):
     def test_oracle_mismatch_always_fails_even_with_upstream_changes(self):
         self.assertEqual(self.classify(inputs={"1/x": encoded(rust_version="1.70")}, oracle=False), "regression")
 
-    def test_declared_root_yank_explains_refusal(self):
+    def test_declared_root_yank_without_explicit_agreement_stays_regression(self):
         self.assertEqual(self.classify(observed=dict(self.expected, status="refused",version_union=[]),
-                                      inputs={"1/x": encoded(yanked=True)}), "upstream_needs_review")
+                                      inputs={"1/x": encoded(yanked=True)}), "regression")
 
     def test_unrelated_new_version_does_not_excuse_refusal(self):
         self.assertEqual(self.classify(observed=dict(self.expected, status="refused"),
@@ -181,6 +181,156 @@ class Classification(unittest.TestCase):
     def test_protocol_null_normalization_preserves_false_zero_and_empty(self):
         self.assertEqual(corpus.protocol_value(dict(a=None, b=False, c=0, d=[], e={"x": None})),
                          dict(b=False, c=0, d=[], e={}))
+
+
+class YankRefusalAgreement(unittest.TestCase):
+    def setUp(self):
+        self.profile = dict(name="pin-project-lite", version="0.2.18", features=[], default_features=True)
+        identity = "pin-project-lite@0.2.18"
+        line = encoded(name="pin-project-lite", vers="0.2.18")
+        row = json.loads(line)
+        self.old = {"pi/n-/pin-project-lite": line}
+        self.new = {"pi/n-/pin-project-lite": encoded(name="pin-project-lite", vers="0.2.18", yanked=True)}
+        self.before = dict(status="ok", profiles=[self.profile], version_union=[identity],
+            roots=[dict(profile=self.profile, resolved_versions=[identity])], selected_rows={identity:row},
+            index_line_sha256={identity:corpus.digest(line)}, version_details={identity:dict(source_ordinal=31)})
+        self.after = dict(status="refused",profiles=[self.profile],version_union=[],roots=[],selected_rows={},
+                          refusal_kind="invalid",index_warnings=[],metadata_warnings=[])
+        self.error = dict(kind="invalid",report=dict(kind="no_matching_version",package="pin-project-lite",requirement="=0.2.18"))
+        self.prior = [dict(profile=self.profile,cargo_versions=[identity],filtered_versions=[identity],native_only=[])]
+        cargo = dict(profile=self.profile,ok=True,yanked_upstream=True,cargo_versions=[],filtered_versions=[],native_only=[])
+        self.proofs = [dict(profile=self.profile,baseline=copy.deepcopy(self.before),native=copy.deepcopy(self.after),refusal=self.error,oracle=cargo)]
+
+    def verdict(self, replay=None):
+        return corpus.classify_refused_cohort(self.before,self.after,replay or self.before,self.old,self.new,self.prior,self.proofs,self.error)
+
+    def test_pin_project_lite_018_refusal_agreement_is_upstream(self):
+        label, notes = self.verdict()
+        self.assertEqual(label,"upstream")
+        self.assertIn("yanked upstream",str(notes))
+
+    def test_no_yank_flip_is_regression(self):
+        self.new = self.old
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_already_yanked_is_not_a_flip(self):
+        self.old = self.new
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_unrelated_or_different_version_yank_is_regression(self):
+        for name,version in [("other","0.2.18"),("pin-project-lite","0.2.17")]:
+            with self.subTest(name=name,version=version):
+                path=corpus.shard(name)
+                self.old={"pi/n-/pin-project-lite":encoded(name="pin-project-lite",vers="0.2.18")}
+                prefix=self.old.get(path,b"")
+                self.old[path]=prefix+encoded(name=name,vers=version,yanked=False)
+                self.new=dict(self.old,**{path:prefix+encoded(name=name,vers=version,yanked=True)})
+                self.assertEqual(self.verdict()[0],"regression")
+
+    def test_other_refused_root_output_change_is_regression(self):
+        self.proofs[0]["native"]["metadata_warnings"]=[dict(name="pin-project-lite",unexpected=True)]
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_native_only_refusal_is_regression(self):
+        self.proofs[0]["oracle"].update(ok=False,yanked_upstream=False,cargo_versions=["pin-project-lite@0.2.18"])
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_cargo_only_refusal_is_regression(self):
+        self.proofs[0]["native"]=copy.deepcopy(self.before)
+        self.proofs[0]["oracle"].update(ok=False,cargo_versions=[],filtered_versions=[])
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_cargo_refusal_for_other_reason_is_regression(self):
+        self.proofs[0]["oracle"]["yanked_upstream"]=False
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_native_refusal_for_other_root_or_reason_is_regression(self):
+        for change in [dict(package="other"),dict(requirement="^0.2"),dict(kind="missing_feature")]:
+            with self.subTest(change=change):
+                self.proofs[0]["refusal"]=dict(self.error,report=dict(self.error["report"],**change))
+                self.assertEqual(self.verdict()[0],"regression")
+
+    def test_other_root_profile_or_feature_change_is_regression(self):
+        self.proofs[0]["profile"]=dict(self.profile,features=["different"])
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_yank_with_other_record_drift_is_regression(self):
+        self.new={"pi/n-/pin-project-lite":encoded(name="pin-project-lite",vers="0.2.18",yanked=True,rust_version="1.90")}
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_identity_mutation_still_refused(self):
+        self.new={"pi/n-/pin-project-lite":encoded(name="pin-project-lite",vers="0.2.18",yanked=True,cksum="1"*64)}
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_source_ordinal_drift_in_independent_replay_is_regression(self):
+        self.proofs[0]["baseline"]["version_details"]["pin-project-lite@0.2.18"]["source_ordinal"]=32
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_cross_context_lock_only_role_can_differ(self):
+        identity="pin-project-lite@0.2.18"
+        self.before["version_details"][identity]["lock_only"]=False
+        self.proofs[0]["baseline"]["version_details"][identity]["lock_only"]=True
+        self.assertEqual(self.verdict()[0],"upstream")
+
+    def test_same_context_lock_only_drift_stays_regression(self):
+        replay=copy.deepcopy(self.before)
+        replay["version_details"]["pin-project-lite@0.2.18"]["lock_only"]=True
+        self.assertEqual(self.verdict(replay)[0],"regression")
+
+    def test_aggregate_frozen_replay_drift_is_regression(self):
+        replay=copy.deepcopy(self.before)
+        replay["version_details"]["pin-project-lite@0.2.18"]["source_ordinal"]=32
+        self.assertEqual(self.verdict(replay)[0],"regression")
+
+    def other_root(self):
+        profile=dict(name="other",version="1.0.0",features=[],default_features=True)
+        line=encoded(name="other")
+        before=dict(status="ok",profiles=[profile],version_union=["other@1.0.0"],
+            roots=[dict(profile=profile,resolved_versions=["other@1.0.0"])],
+            selected_rows={"other@1.0.0":json.loads(line)},index_line_sha256={"other@1.0.0":corpus.digest(line)},
+            version_details={"other@1.0.0":dict(source_ordinal=0)})
+        self.old["ot/he/other"]=self.new["ot/he/other"]=line
+        self.before["profiles"].append(profile)
+        self.after["profiles"].append(profile)
+        self.before["roots"].extend(before["roots"])
+        self.before["version_union"].append("other@1.0.0")
+        for k in ("selected_rows","index_line_sha256","version_details"):
+            self.before[k].update(before[k])
+        cargo=dict(profile=profile,ok=True,cargo_versions=["other@1.0.0"],filtered_versions=["other@1.0.0"],native_only=[])
+        self.prior.append(copy.deepcopy(cargo))
+        self.proofs.append(dict(profile=profile,baseline=copy.deepcopy(before),native=copy.deepcopy(before),refusal=None,oracle=cargo))
+        return self.proofs[-1]
+
+    def test_yank_agreement_qualifies_other_roots_instead_of_assuming_all_refused(self):
+        self.other_root()
+        self.assertEqual(self.verdict()[0],"upstream")
+        self.assertTrue(all(p["classification"] in ("clean","upstream") for p in self.proofs))
+
+    def test_agreed_yank_does_not_excuse_unrelated_selection_change_c1(self):
+        p=self.other_root()
+        p["native"]["version_details"]["other@1.0.0"]["source_ordinal"]=1
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_agreed_yank_does_not_excuse_selection_change_with_formatting_only_c1(self):
+        p=self.other_root()
+        self.new["ot/he/other"]=b" " + self.old["ot/he/other"]
+        p["native"]["version_details"]["other@1.0.0"]["source_ordinal"]=1
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_other_root_cargo_disagreement_is_regression(self):
+        p=self.other_root();p["oracle"]["ok"]=False
+        self.assertEqual(self.verdict()[0],"regression")
+
+    def test_aggregate_refusal_for_unrelated_reason_is_regression(self):
+        error=dict(kind="invalid",report=dict(kind="no_matching_version",package="unrelated",requirement="=1.0.0"))
+        self.assertEqual(corpus.classify_refused_cohort(self.before,self.after,self.before,self.old,self.new,self.prior,self.proofs,error)[0],"regression")
+
+    def test_cargo_diagnostic_must_name_exact_pinned_root_and_yank(self):
+        good='error: failed to select a version for the requirement `pin-project-lite = "=0.2.18"`\n  version 0.2.18 is yanked\n'
+        self.assertTrue(corpus.cargo_yank_refusal(good,self.profile))
+        for bad in ["network error",good.replace("0.2.18","0.2.17"),good.replace(" is yanked"," was not found"),good.replace("=0.2.18","^0.2")]:
+            with self.subTest(bad=bad):
+                self.assertFalse(corpus.cargo_yank_refusal(bad,self.profile))
 
 
 class TransitiveUpstream(unittest.TestCase):

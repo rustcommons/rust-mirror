@@ -12,6 +12,10 @@
 
 ### Repository
 
+- Classify exact pinned-root yank refusals as upstream only with matching native
+  and Cargo reasons plus the recorded yank flip; qualify other cohort roots
+  independently and preserve all selection, provenance and over-selection guards.
+
 - Update serde_json from 1.0.154 to 1.0.157 in the root and fuzz lockfiles for
   RUSTSEC-2026-0649 and RUSTSEC-2026-0650. The standalone and fuzz dependency
   graphs enable only serde_json's default/std features, not `raw_value`, and the
