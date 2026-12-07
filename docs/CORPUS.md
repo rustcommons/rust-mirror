@@ -114,7 +114,29 @@ metadata changed concurrently.
   resolved closure and formatting-only changes cannot excuse resolver differences.
   Direct existing identity mutation/removal still fails conservatively. Exact
   nonidentity line provenance is reported separately; it never excuses a resolver
-  change or invented output. A new refusal additionally needs a declared-root yank.
+  change or invented output. A new refusal uses only the explicit agreement path below.
+- **Agreed upstream yank refusal:** a refused root is `upstream` only when
+  rust-mirror's typed `no_matching_version` context names the exact declared pin,
+  Cargo independently refuses that same exact pin with its explicit yank diagnostic,
+  and the baseline/live index records show that version changing from not-yanked
+  to yanked. The rest of that record and the entire declared profile (including
+  features/defaults) must be unchanged. An already-yanked, different-version or
+  unrelated-crate yank, another refusal reason, missing proof or one-sided refusal
+  stays `regression`. This path does not infer a Cargo reason from a nonzero exit.
+  The report and weekly issue explicitly say **yanked upstream**.
+
+  A cohort refusal does not mean every root refused. The runner independently
+  replays and plans every root, including all roots in a fast run when the cohort
+  refuses. Each frozen root must match the reviewed cohort's selected identities,
+  checksums, served bytes and `source_ordinal`, and its recorded Cargo selection.
+  Successful roots retain the ordinary C1/N1 causal/Cargo/provenance checks and
+  over-selection guard. The aggregate's typed refusal must name an agreed yanked
+  root; an unrelated aggregate error is still a regression. JSON `refusal_roots`
+  retains per-root frozen/live outputs, typed refusals, Cargo evidence and verdicts.
+  The aggregate remains refused: independent roots are evidence, not a published
+  cohort plan. No replacement aggregate baseline is proposed for it. Refresh the
+  affected profile in a separate reviewed data PR and qualify it with full Cargo
+  before accepting a new successful baseline; never copy the failed weekly's data.
 - **Upstream needs review (fail):** `upstream_needs_review` means **likely upstream;
   confirm with a full run**. A changed root has a meaningful closure change but
   lacks before/after Cargo proof, as on local runs or outside the PR fast subset.

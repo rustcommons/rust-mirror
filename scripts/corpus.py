@@ -283,6 +283,108 @@ def root_upstream_evidence(expected, observed, changed, meaningful, before_oracl
     return "upstream", []
 
 
+def cargo_yank_refusal(stderr, profile):
+    """Recognize only Cargo's exact pinned-root yank diagnostic, never any error."""
+    name, version = re.escape(profile["name"]), re.escape(profile["version"])
+    requirement = rf'error: failed to select a version for the requirement `{name} = "={version}"`'
+    yank = rf'  version {version} is yanked'
+    lines = stderr.splitlines()
+    return (any(re.fullmatch(requirement, line) for line in lines)
+            and any(re.fullmatch(yank, line) for line in lines))
+
+
+def yanked_root_agreement(profile, before, after, error, cargo, old_inputs, new_inputs):
+    """All evidence is mandatory, including exact root identity and a pure yank flip."""
+    if before.get("status") != "ok" or after.get("status") != "refused":
+        return False
+    if (after.get("version_union") != [] or after.get("roots") != [] or after.get("selected_rows") != {}
+            or before.get("profiles") != [profile] or after.get("profiles") != [profile]):
+        return False
+    if not cargo or not cargo.get("ok") or not cargo.get("yanked_upstream"):
+        return False
+    if cargo.get("profile") != profile or cargo.get("cargo_versions") or cargo.get("filtered_versions"):
+        return False
+    context = (error or {}).get("report", {})
+    if ((error or {}).get("kind") != "invalid" or context.get("kind") != "no_matching_version"
+            or context.get("package") != profile["name"] or context.get("requirement") != "=" + profile["version"]):
+        return False
+    identity = (profile["name"], profile["version"])
+    path = shard(profile["name"])
+    old = semantic_rows(old_inputs.get(path, b"")).get(identity)
+    new = semantic_rows(new_inputs.get(path, b"")).get(identity)
+    return (old is not None and new is not None and old.get("yanked", False) is False
+            and new.get("yanked") is True
+            and {k:v for k,v in old.items() if k != "yanked"} == {k:v for k,v in new.items() if k != "yanked"})
+
+
+def root_identity(value, identities):
+    """Project reviewed selection identity, including exact bytes and line order."""
+    value = selection_view(value)
+    return {key:{i:value.get(key, {}).get(i) for i in identities}
+            for key in ("selected_rows", "index_line_sha256", "version_details")}
+
+
+def classify_refused_cohort(expected, observed, replay, old_inputs, new_inputs, expected_oracle, proofs, aggregate_refusal):
+    """A refused aggregate never implies every root refused; qualify each separately."""
+    if (expected is None or expected.get("status") != "ok" or observed.get("status") != "refused"
+            or selection_view(replay) != selection_view(expected)
+            or expected.get("profiles") != observed.get("profiles")):
+        return "regression", ["refused cohort differs on frozen inputs or declared profiles"]
+    permitted, details = upstream_delta(old_inputs, new_inputs)
+    if not permitted:
+        return "regression", details
+    roots = expected.get("roots", [])
+    if len(roots) != len(proofs) or [r["profile"] for r in roots] != [p["profile"] for p in proofs]:
+        return "regression", ["missing or changed per-root refusal evidence"]
+    notes, labels, agreed = [], [], []
+    for root, proof in zip(roots, proofs, strict=True):
+        profile, before, after = proof["profile"], proof["baseline"], proof["native"]
+        ids = root["resolved_versions"]
+        prior = matching_oracle(expected_oracle, profile)
+        cargo = proof["oracle"]
+        if (before.get("status") != "ok" or before.get("profiles") != [profile]
+                or before.get("roots") != [root] or before.get("version_union") != ids or root_identity(before, ids) != root_identity(expected, ids)
+                or not prior or set(prior.get("cargo_versions", [])) != set(ids)
+                or set(prior.get("filtered_versions", [])) != set(ids)):
+            return "regression", [dict(profile=profile, reason="independent frozen root differs from reviewed selection/Cargo")]
+        if after["status"] == "refused":
+            if not yanked_root_agreement(profile, before, after, proof["refusal"], cargo, old_inputs, new_inputs):
+                return "regression", [dict(profile=profile, reason="refusal lacks exact pinned-root yank agreement")]
+            labels.append("upstream")
+            agreed.append(proof["refusal"])
+            proof["classification"] = "upstream"
+            notes.append(dict(profile=profile, kind="yanked_upstream", note="yanked upstream; rust-mirror and Cargo refuse this exact pinned version"))
+        else:
+            label, difference = classify(before, after, before, old_inputs, new_inputs,
+                                         cargo["ok"], [prior], [cargo])
+            if label == "regression":
+                return label, [dict(profile=profile, differences=difference)]
+            labels.append(label)
+            proof["classification"] = label
+            notes.extend(dict(profile=profile, difference=d) for d in difference)
+    def refusal_identity(error):
+        context = (error or {}).get("report", {})
+        return ((error or {}).get("kind"), context.get("kind"), context.get("package"), context.get("requirement"))
+    if not agreed or refusal_identity(aggregate_refusal) not in [refusal_identity(e) for e in agreed]:
+        return "regression", ["aggregate refusal does not name an agreed yanked root"]
+    if "upstream_needs_review" in labels:
+        return "upstream_needs_review", notes
+    return "upstream", [*notes, *details]
+
+
+def refused_cohort_proofs(case, binary, work, fixture, baseline_inputs, override):
+    proofs = []
+    for n, profile in enumerate(case["roots"]):
+        single = dict(case, roots=[profile])
+        fixture.override = override if override is not None else baseline_inputs
+        before, _, _, _, _ = native_case(binary, single, work / f"refusal-root-{n}-baseline", fixture)
+        fixture.override = override
+        after, plan, _, _, error = native_case(binary, single, work / f"refusal-root-{n}-live", fixture)
+        _, rows = oracle(single, plan, work / f"refusal-root-{n}-live", fixture, binary)
+        proofs.append(dict(profile=profile, baseline=before, native=after, refusal=error, oracle=rows[0]))
+    return proofs
+
+
 def classify(expected, observed, replay, old_inputs, new_inputs, oracle_ok=True, expected_oracle=None, observed_oracle=None):
     information = (explanatory_changes(expected, observed, "live") +
                    explanatory_changes(expected, replay, "frozen_replay"))
@@ -314,6 +416,8 @@ def classify_selection(expected, observed, replay, old_inputs, new_inputs, oracl
     ids = observed.get("version_union", [])
     if len(ids) != len(set(ids)) or any(not set(r["resolved_versions"]) <= set(ids) for r in observed.get("roots", [])):
         return "regression", ["invalid selected-version union or root membership"]
+    if expected["status"] == "ok" and observed["status"] != "ok":
+        return "regression", ["new refusal requires explicit pinned-root yank agreement"]
     changed = selection_changes(expected, observed)
     meaningful = meaningful_crates(old_inputs, new_inputs)
     upstream_label, evidence = root_upstream_evidence(expected, observed, changed, meaningful, expected_oracle, observed_oracle)
@@ -324,15 +428,6 @@ def classify_selection(expected, observed, replay, old_inputs, new_inputs, oracl
     if (observed.get("selected_rows") != expected.get("selected_rows") or
             observed.get("index_line_sha256") != expected.get("index_line_sha256")) and not provenance_matches(observed, new_inputs):
         return "regression", ["selected index provenance does not match upstream bytes"]
-    # Newly refused resolution is not excused by an unrelated version/backfill.
-    # Only a demonstrably yanked declared root receives the documented refusal exemption.
-    if expected["status"] == "ok" and observed["status"] != "ok":
-        roots = {(p["name"], p["version"]) for p in expected.get("profiles", [])}
-        yanked = {tuple(i) for d in details for i in d.get("yanks", [])}
-        if not roots & yanked:
-            return "regression", ["new refusal is not explained by a declared-root yank", *details]
-    if expected["status"] == "ok" and observed["status"] != "ok":
-        return upstream_label, [*evidence, *details]
     # Account for non-selection output too. Explanations were projected out;
     # exact provenance and named upstream metadata warnings remain checked.
     handled = {"version_union", "roots", "version_details", "selected_rows", "index_line_sha256"}
@@ -466,6 +561,7 @@ def oracle(case, plan, work, fixture, binary, root_indices=None):
         if root_indices is not None and n not in root_indices:
             continue
         choices = {}
+        yanked_upstream = False
         timings = {}
         per_root_ok = True
         if plan and len(case["roots"]) > 1:
@@ -483,6 +579,8 @@ def oracle(case, plan, work, fixture, binary, root_indices=None):
             timings[mode+"_seconds"] = time.monotonic()-started
             (work / f"cargo-{n}-{mode}.log").write_text(result.stdout + result.stderr)
             choices[mode] = lock_ids(p) if result.returncode == 0 else None
+            if mode == "full" and result.returncode != 0:
+                yanked_upstream = cargo_yank_refusal(result.stderr, root)
         coverage = {v["name"] + "@" + v["version"] for v in plan["versions"]
                     if any(r["root"] == n for r in v["reasons"])} if plan else set()
         if plan:
@@ -492,7 +590,7 @@ def oracle(case, plan, work, fixture, binary, root_indices=None):
             ok = choices["full"] is None
         all_ok &= ok
         cargo_ids = choices["full"] or set()
-        reports.append(dict(profile=root, ok=ok, timings=timings, cargo_versions=sorted(cargo_ids),
+        reports.append(dict(profile=root, ok=ok, timings=timings, yanked_upstream=yanked_upstream, cargo_versions=sorted(cargo_ids),
                             filtered_versions=sorted(choices.get("filtered") or []),
                             witness_versions=plan["witnesses"][n]["versions"] if plan else [],
                             native_only=sorted(coverage - cargo_ids), cargo_only=sorted(cargo_ids - coverage),
@@ -607,18 +705,28 @@ def run_suite(args):
                 # upstream deletion and must not become a false regression.
                 current_inputs = {p: fixture.full(p) for p in set(inputs) | set(replay_inputs)}
                 prior_inputs = {p: (override if override is not None else baseline_inputs)[p] for p in replay_inputs} if expected else current_inputs
-                ok, cargo = True, []
+                ok, cargo, refusal_proofs = True, [], []
                 if args.oracle:
                     # Keep original root indices: shared-version reasons refer to
                     # them, including changed roots outside the representative eight.
                     indices = fast_oracle_roots(expected, observed) if args.fast and plan and len(plan["roots"]) > 8 else None
-                    ok, cargo = oracle(case, plan, work / case["id"] / "live", fixture, binary, indices)
+                    if not plan and expected and expected["status"] == "ok" and not case.get("lock"):
+                        refusal_proofs = refused_cohort_proofs(case, binary, work / case["id"], fixture, baseline_inputs, override)
+                        cargo = [p["oracle"] for p in refusal_proofs]
+                        ok = all(row["ok"] for row in cargo)
+                        # Independent roots can consult new dependencies after the aggregate stopped.
+                        current_inputs = {p:fixture.full(p) for p in set(current_inputs) | set(cache.files)}
+                    else:
+                        ok, cargo = oracle(case, plan, work / case["id"] / "live", fixture, binary, indices)
                 if fixture.archive_requests or fixture.errors:
                     raise ValueError("metadata-only transport violation: " + repr(fixture.archive_requests + fixture.errors))
                 if args.record:
                     expected = observed
                     dump(work / "proposed-baseline" / "expected" / expected_file.name, dict(schema=1, created_at=datetime.date.today().isoformat(), source={"product_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO,text=True).strip(), "case":case["id"]}, expected=observed, oracle_native_only=proposal_oracle(expected_document, cargo if args.oracle else None)))
                     label, difference = "recorded", []
+                elif refusal_proofs:
+                    label, difference = classify_refused_cohort(expected, observed, replay, prior_inputs, current_inputs,
+                        expected_document.get("oracle_native_only"), refusal_proofs, error)
                 else:
                     label, difference = classify(expected, observed, replay, prior_inputs, current_inputs, ok,
                         expected_document.get("oracle_native_only") if expected_document else None, cargo if args.oracle else None)
@@ -638,11 +746,11 @@ def run_suite(args):
                     if {(v["name"], v["version"], v["cksum"]) for v in plan["versions"]} != lock_ids_expected:
                         label, difference = "regression", ["native lock union differs from original imported pins/checksums"]
                 rows.append(dict(id=case["id"], corpus=case["corpus"], classification=label,
-                                 differences=difference, native=observed, oracle=cargo, oracle_ok=ok,
+                                 differences=difference, native=observed, oracle=cargo, oracle_ok=ok, refusal_roots=refusal_proofs,
                                  timings={"plan_seconds":elapsed}, refusal=error, input_sha256=inputs))
                 if override is None:
                     observed_live.update(cache.files)
-                if label == "upstream":
+                if label == "upstream" and plan:
                     dump(work / "proposed-baseline" / "expected" / expected_file.name, dict(schema=1, created_at=datetime.date.today().isoformat(), source={"product_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO,text=True).strip(), "case":case["id"]}, expected=observed, oracle_native_only=proposal_oracle(expected_document, cargo if args.oracle else None)))
             except Exception as error:
                 rows.append(dict(id=case["id"], corpus=case["corpus"], classification="infrastructure_failure", error=str(error)))
@@ -676,7 +784,13 @@ def run_suite(args):
             "| Case | Classification | Versions | Explanatory changes (informational) |", "| --- | --- | --- | --- |"]
     for r in rows:
         information = sum(len(d.get("versions", {})) for d in r.get("differences", []) if isinstance(d, dict) and d.get("kind") == "informational")
-        text.append(f"| {r['id']} | {r['classification']} | {len(r.get('native',{}).get('version_union',[]))} | {information} |")
+        note = " (yanked upstream)" if any(d.get("kind") == "yanked_upstream" for d in r.get("differences", []) if isinstance(d, dict)) else ""
+        text.append(f"| {r['id']} | {r['classification']}{note} | {len(r.get('native',{}).get('version_union',[]))} | {information} |")
+    for row in rows:
+        for note in row.get("differences", []):
+            if isinstance(note, dict) and note.get("kind") == "yanked_upstream":
+                profile = note["profile"]
+                text.append(f"\nYanked upstream: `{profile['name']} ={profile['version']}`; rust-mirror and Cargo both refuse this exact pin after its recorded yank flip.")
     text += ["", report["limits"], "", "Frozen 2026-11-13 control requires 100 roots and 186 versions.",
              "", "upstream_needs_review: likely upstream; confirm with a full run. This label fails qualification.",
              "", "Upstream differences have a proposed-baseline artifact; refreshes require a reviewed PR, never auto-merge."]

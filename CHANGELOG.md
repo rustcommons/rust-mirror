@@ -12,6 +12,10 @@
 
 ### Repository
 
+- Classify exact pinned-root yank refusals as upstream only with matching native
+  and Cargo reasons plus the recorded yank flip; qualify other cohort roots
+  independently and preserve all selection, provenance and over-selection guards.
+
 - Refresh crate corpus expectations and live sparse-index observations from the
   full 2026-11-30 weekly run after reviewing upstream additions and Cargo agreement;
   preserve frozen historical inputs, declared roots and over-selection allowances.
