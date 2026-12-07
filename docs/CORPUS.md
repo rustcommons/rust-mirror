@@ -129,6 +129,9 @@ metadata changed concurrently.
   replays and plans every root, including all roots in a fast run when the cohort
   refuses. Each frozen root must match the reviewed cohort's selected identities,
   checksums, served bytes and `source_ordinal`, and its recorded Cargo selection.
+  The derived `lock_only` role can differ between a single-root plan and a
+  combined cohort; only that cross-context comparison accounts for it. It remains
+  checked on exact aggregate replay and each root's before/after comparison.
   Successful roots retain the ordinary C1/N1 causal/Cargo/provenance checks and
   over-selection guard. The aggregate's typed refusal must name an agreed yanked
   root; an unrelated aggregate error is still a regression. JSON `refusal_roots`

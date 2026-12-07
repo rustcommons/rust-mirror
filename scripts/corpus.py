@@ -365,8 +365,13 @@ def classify_refused_cohort(expected, observed, replay, old_inputs, new_inputs, 
             proof["classification"] = "upstream"
             notes.append(dict(profile=profile, kind="yanked_upstream", note="yanked upstream; rust-mirror and Cargo refuse this exact pinned version"))
         else:
-            label, difference = classify(before, after, before, old_inputs, new_inputs,
-                                         cargo["ok"], [prior], [cargo])
+            # Global identity mutations were checked above. Scope causal evidence
+            # to this root's old/new closure, also avoiding repeated whole-index parsing.
+            paths = {shard(i.split("@", 1)[0]) for i in set(ids) | set(after.get("version_union", []))}
+            paths.add(shard(profile["name"]))
+            label, difference = classify(before, after, before,
+                {p:old_inputs[p] for p in paths if p in old_inputs},
+                {p:new_inputs[p] for p in paths if p in new_inputs}, cargo["ok"], [prior], [cargo])
             if label == "regression":
                 return label, [dict(profile=profile, differences=difference)]
             labels.append(label)
