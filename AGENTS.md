@@ -714,6 +714,13 @@ are authorized by this task. The Repository Review Agent reviews before merge;
 report green PR and PR/full-dispatch run IDs, then stop. Never merge/mainpush or
 poll CI in a loop.
 
+Owner amendment, 2026-12-07: after metadata-only qualification, scheduled and full
+dispatched corpus runs sample live top-crates archives through the native approved
+fetch path. Keep PR/local planning archive-free, bound payload bytes/concurrency,
+verify index checksums and report timing/bytes. Fail unexplained errors; require
+exact fresh CDN/index evidence before classifying a yank/removal as upstream.
+No new dependency, version bump or release is authorized.
+
 ## OpenPGP manifest verification and 0.7.0 authorization
 
 Owner authorization, 2026-11-22: implement default-on independent OpenPGP

@@ -42,7 +42,73 @@ The existing product User-Agent/contact is used for upstream requests. An option
 private `--cache DIRECTORY` preserves ETags and Last-Modified values across runs;
 conditional HTTP 304s reuse original bytes. Within one run every observer, including
 Cargo, receives the same bytes. CI hosts are ephemeral and start with a fresh cache.
-No repeated ranking API crawl or archive download is hidden in ordinary runs.
+No repeated ranking API crawl runs here. PR and local runs remain archive-free;
+full scheduled/dispatched CI adds the explicit live archive phase below.
+
+## Sampled live archive qualification
+
+Scheduled and full `workflow_dispatch` runs add an explicit native fetch phase
+**after** metadata planning and Cargo qualification. PRs, pushes and local runs do
+not download archives, even if `--fast` is omitted. No Cargo fetch or compilation
+is involved. [The sampler](../scripts/corpus_archives.py) uses the checkout CLI's
+real `crates plan` and `crates fetch`, with explicit approval of each frozen plan.
+
+The sample targets eight live top-crates roots, with a minimum of five when
+budgets allow. Only roots whose current selected closure is exactly that root are
+eligible; no dependencies are cut from a plan. The eligible set is ordered by
+SHA-256 of `ISO-year-Wweek:name@version`, making a week's selection reproducible
+and rotating it across weeks. If a cohort refused an agreed upstream-yanked root,
+independently successful live-root proofs remain eligible. The sample tests
+currently selected versions, not an automatic latest-version or ranking refresh.
+Large/feature-heavy closures and unsampled archives remain outside this probe;
+the separate full Cargo suite covers their resolver behavior.
+
+Admission uses official-CDN HEAD lengths, at most 24 candidates, with the existing
+product User-Agent/contact, no redirects and concurrency one. Unknown lengths,
+archives above 8 MiB and candidates exceeding the remaining 32 MiB payload budget
+are recorded as skipped. At least five archives must be fully verified, even if
+other candidates disappeared upstream; fewer always fails coverage. Each
+sample plan preserves the exact selected version, checksum and live index-line
+bytes. Native transfer policy enforces 8 MiB per archive, 32 MiB across the sample,
+concurrency one and one attempt. A confirmed unavailable archive consumes no
+verified-sample slot. After a native 404/410, continuation requires its matching
+workspace receipt to show zero transferred bytes and all private payload files to
+be empty. The sampler continues toward eight verified archives, or until its
+24-candidate or byte limit is reached. Other failed streams stop the sample so an
+uncertain remaining allowance is never spent twice. HEAD/HTTP framing and metadata
+bytes are outside the payload budget.
+
+Only the sampler retries transient HEAD 5xx/connection errors once after 0.25 s.
+Native fetch 5xx/connection errors get one sampler retry with `--resume` on the same
+approved plan **only** when the matching receipt and payload files prove zero
+bytes were transferred. Product `attempts=1` is unchanged. A partial stream, TLS or
+checksum error, 404/410, or upstream backoff is never retried. A second failure is a
+regression. Per-candidate HEAD/fetch attempt counts and the first native fetch
+error are recorded; at most two admission HEAD attempts per candidate are made.
+
+The native fetch verifies each archive against its index checksum. Python then
+independently checks the completed archive's path, length and SHA-256 against the
+same live index record and checks the native byte/completion receipt. JSON
+`live_archives` and the Markdown summary report the week, eligible/sample roots,
+HEAD estimates and skips, actual verified bytes, per-root plan/fetch/total timing,
+checksums, approval identities and failures. Failed streams have a conservative
+transfer-byte upper bound, not invented successful-byte counts. Plans and CLI
+logs are artifacts; downloaded archives are not uploaded.
+
+Failures are `regression` unless the **exact** object returns HTTP 404/410 and a
+fresh independent HEAD confirms 404/410. A fresh sparse-index request must also
+confirm that this exact row is now yanked (with its identity/checksum unchanged),
+that this version's row is gone, or HTTP 404/410 for that crate's index. A listed,
+unyanked version must remain downloadable: its 404/410 is a regression, even with
+a metadata backfill or a yank of another version/crate. The report retains the
+URL, both statuses, fresh index hash/record and original selected record, and says
+**yanked upstream** or **removed upstream**. An unrelated yank, checksum/dependency
+mutation, checksum failure, TLS/auth error, generic network outage or missing
+evidence cannot earn this exemption. Proven upstream disappearance is reported
+individually; it never waives the five-verified-archive minimum.
+Archive-only upstream changes update the weekly issue without proposing resolver
+baseline changes. Existing C1/N1, over-selection and source-ordinal rules stay in
+force for all metadata cases.
 
 ## Historical MVP archive qualification
 
@@ -99,10 +165,11 @@ zero, empty arrays and every non-null field remain significant.
 Version overfetch is the native-only set divided by the Cargo set. CI fails any
 new per-root native-only version beyond its reviewed baseline allowance. `known_archive_bytes`
 and `unknown_archives` explicitly distinguish known lengths from missing estimates.
-Sparse index records do not provide archive lengths; this suite deliberately makes
-no CDN HEAD/GET calls, so current byte estimates can be zero-known/all-unknown and
-byte overfetch is null, never claimed as 0%. The historical 45,125,358-byte measurement
-is separately labeled as evidence from the original qualification, not remeasured.
+Sparse index records do not provide archive lengths; planning/oracle stages make
+no CDN HEAD/GET calls, so their estimates can be zero-known/all-unknown and byte
+overfetch is null, never claimed as 0%. The live sample reports its own verified
+bytes separately. The historical 45,125,358-byte measurement is labeled as original
+qualification evidence here; the separate MVP job remeasures that historical set.
 
 ## Baseline and classification rules
 

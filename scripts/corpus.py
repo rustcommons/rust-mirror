@@ -17,6 +17,7 @@ import tomllib
 import urllib.request
 import urllib.error
 
+import corpus_archives
 from corpus_transport import CONTACT, IndexCache, MetadataFixture, NoRedirect, shard
 from check_crates_phase0 import cargo_environment, project, lock_ids
 from crates_phase0_fixtures import cases as synthetic_cases, dep, record
@@ -465,7 +466,9 @@ def classify_selection(expected, observed, replay, old_inputs, new_inputs, oracl
     return upstream_label, [*evidence, *details]
 
 
-def invoke(binary, args, work, label, network=()):
+def invoke(binary, args, work, label, network=(), archive_fetch=False):
+    if archive_fetch and args[0] != "fetch":
+        raise ValueError("only explicit archive fetches may enable payload events")
     started = time.monotonic()
     result = subprocess.run([str(binary), "--events", "jsonl", "crates", *map(str, args), *network],
                             text=True, capture_output=True, timeout=600)
@@ -478,7 +481,7 @@ def invoke(binary, args, work, label, network=()):
         raise ValueError("missing or duplicate CLI result")
     if bool(result.returncode == 0) != events[-1]["ok"]:
         raise ValueError("CLI exit status disagrees with typed result")
-    if any(e.get("type") == "artifact" and e.get("path", "").endswith(".crate") for e in events):
+    if not archive_fetch and any(e.get("type") == "artifact" and e.get("path", "").endswith(".crate") for e in events):
         raise ValueError("planning attempted an archive operation")
     return events[-1], time.monotonic() - started
 
@@ -769,6 +772,11 @@ def run_suite(args):
                     dump(work / "proposed-baseline" / "expected" / expected_file.name, dict(schema=1, created_at=datetime.date.today().isoformat(), source={"product_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO,text=True).strip(), "case":case["id"]}, expected=observed, oracle_native_only=proposal_oracle(expected_document, cargo if args.oracle else None)))
             except Exception as error:
                 rows.append(dict(id=case["id"], corpus=case["corpus"], classification="infrastructure_failure", error=str(error)))
+    archive_sample = dict(classification="not_run", reason="schedule/full dispatch only; PR and local runs stay archive-free")
+    if corpus_archives.enabled(args.fast, os.environ.get("GITHUB_EVENT_NAME"), os.environ.get("GITHUB_ACTIONS")):
+        top = next((r for r in rows if r["id"] == "top-crates"), {})
+        archive_sample = corpus_archives.run_sample(binary, top, cache, work / "live-archives",
+            datetime.datetime.now(datetime.timezone.utc).strftime("%G-W%V"), cache.user_agent, invoke, catalog)
     guards = []
     if args.oracle:
         for guard in corpus(CORPUS / "tricky.json")["ci_guards"]:
@@ -780,9 +788,11 @@ def run_suite(args):
             (work / (test + ".log")).write_text(p.stdout + p.stderr)
             guards.append(dict(test=test, reason=guard["reason"], ok=p.returncode == 0 and "1 passed" in p.stdout))
     failed = any(r["classification"] not in ("clean", "upstream", "recorded") for r in rows) or any(not g["ok"] for g in guards)
-    changed = any(r["classification"] == "upstream" for r in rows)
+    metadata_changed = any(r["classification"] == "upstream" for r in rows)
+    failed = failed or archive_sample["classification"] == "regression"
+    changed = metadata_changed or archive_sample["classification"] == "upstream"
     needs_review = any(r["classification"] == "upstream_needs_review" for r in rows)
-    if observed_live and (changed or args.record):
+    if observed_live and (metadata_changed or args.record):
         save_bundle(work / "proposed-baseline/inputs/baseline.json.gz", baseline_inputs | observed_live)
     report = dict(schema=1, created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   commit=subprocess.check_output(["git","rev-parse","HEAD"], cwd=REPO, text=True).strip(),
@@ -790,9 +800,9 @@ def run_suite(args):
                   corpus_sha256={str(p.relative_to(CORPUS)):digest(p.read_bytes()) for p in sorted(CORPUS.rglob("*")) if p.is_file()},
                   binary_sha256=digest(binary.read_bytes()), fast=args.fast, cargo_oracle=args.oracle,
                   failed=failed, changed=changed, upstream_needs_review=needs_review, cases=rows, guards=guards,
-                  registry_requests=cache.requests, archive_requests=fixture.archive_requests,
+                  registry_requests=cache.requests, archive_requests=fixture.archive_requests, live_archives=archive_sample,
                   frozen_historical_measured_archive_bytes=45125358,
-                  limits="Archive sizes are unknown without archive HEAD/GET; sparse-only planning does not measure payload bytes.")
+                  limits="Planning/oracles stay archive-free. Live archive bytes/timing cover only the bounded weekly/dispatch sample; unsampled sizes and byte overfetch remain unknown.")
     dump(work / "report.json", report)
     text = ["# Crate corpus report", "", f"Commit: `{report['commit']}`", "",
             f"Result: {'FAIL' if failed else 'upstream differences' if changed else 'clean'}; Cargo oracle: {args.oracle}.", "",
@@ -806,12 +816,28 @@ def run_suite(args):
             if isinstance(note, dict) and note.get("kind") == "yanked_upstream":
                 profile = note["profile"]
                 text.append(f"\nYanked upstream: `{profile['name']} ={profile['version']}`; rust-mirror and Cargo both refuse this exact pin after its recorded yank flip.")
+    text += ["", "## Live archive sample", "", f"Classification: {archive_sample['classification']}."]
+    if archive_sample["classification"] != "not_run":
+        text += [f"ISO week {archive_sample['week']}; {archive_sample['verified_archives']} verified archives; "
+                 f"{archive_sample['verified_bytes']} payload bytes in {archive_sample['seconds']:.3f}s; "
+                 f"budget {archive_sample['budget_bytes']} bytes; {archive_sample['heads']} admission candidates.", "",
+                 "| Crate | Classification | Verified bytes | Seconds |", "| --- | --- | --- | --- |"]
+        for item in archive_sample["samples"]:
+            text.append(f"| {item['profile']['name']}@{item['profile']['version']} | {item['classification']} | {item['verified_bytes']} | {item['seconds']:.3f} |")
+            if item.get("note"):
+                text.append(f"\n{item['note']}: {item['url']}; confirmed CDN HTTP {item['evidence']['cdn']['status']}, "
+                            f"index HTTP {item['evidence']['index_status']}; exact index evidence is in report.json.\n")
+            if item.get("error"):
+                text.append(f"\nArchive failure for {item['profile']['name']}@{item['profile']['version']}: {item['error'].get('kind')}; inspect report.json and fetch.jsonl.\n")
+        if archive_sample.get("error"):
+            text += ["", "Archive sample failure: " + archive_sample["error"]]
     text += ["", report["limits"], "", "Frozen 2026-11-13 control requires 100 roots and 186 versions.",
              "", "upstream_needs_review: likely upstream; confirm with a full run. This label fails qualification.",
-             "", "Upstream differences have a proposed-baseline artifact; refreshes require a reviewed PR, never auto-merge."]
+             "", "Metadata upstream differences have a proposed-baseline artifact; archive-only unavailability has evidence instead. Refreshes require a reviewed PR, never auto-merge."]
     (work / "summary.md").write_text("\n".join(text) + "\n")
     (work / "baseline-update.md").write_text("# Proposed baseline-update PR\n\n" +
         ("Do not update baselines: resolve regressions or unconfirmed upstream differences first; likely upstream changes need a full run.\n" if failed else
+         "Archive-only upstream unavailability: inspect exact CDN/index evidence; no resolver baseline update is proposed.\n" if changed and not metadata_changed and not args.record else
          "No baseline update is needed.\n" if not changed and not args.record else
          "Review every metadata delta in report.json. Require a FULL CI validation (without --record) before copying proposed-baseline into tests/corpus and opening a reviewed PR. Fast proposals are incomplete. Never auto-merge.\n"))
     patches=[]
