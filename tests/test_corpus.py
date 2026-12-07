@@ -882,7 +882,7 @@ class LiveArchives(unittest.TestCase):
             self.assertEqual(result['heads'], 9)
 
     def test_sampler_retries_zero_byte_transient_fetch_once_with_resume(self):
-        errors = [dict(kind='network'), dict(kind='network', report=dict(status=502)),
+        errors = [dict(kind='network'), dict(kind='network', report=None), dict(kind='network', report=dict(status=502)),
                   dict(kind='network', report=dict(retry_kind='unavailable'))]
         for error in errors:
             with self.subTest(error=error), tempfile.TemporaryDirectory() as directory, patch.object(self.sample.time, 'sleep') as pause:

@@ -83,7 +83,7 @@ def head(profile, user_agent):
 def transient_fetch(error):
     if error.get("kind") != "network":
         return False
-    context = error.get("report", {})
+    context = (error.get("report") or {})
     if context.get("wait_seconds"):
         return False  # Respect upstream backoff rather than retrying early.
     status = context.get("status")
@@ -93,7 +93,7 @@ def transient_fetch(error):
 
 def failure_verdict(before, error, evidence):
     """A 404/410 must be independently confirmed for this exact CDN object."""
-    if error.get("kind") != "network" or error.get("report", {}).get("status") not in (404, 410):
+    if error.get("kind") != "network" or (error.get("report") or {}).get("status") not in (404, 410):
         return "regression"
     if evidence.get("cdn", {}).get("status") not in (404, 410):
         return "regression"
@@ -228,7 +228,7 @@ def run_sample(binary, top, cache, work, week, user_agent, invoke, catalog):
                         item["error"] = error
                         # Never turn integrity, TLS, budget or generic network failures into upstream changes.
                         retried_failure = (item.get("fetch_attempts", 1) > 1 if fetching else item["head"].get("attempts", 1) > 1)
-                        if not retried_failure and error.get("kind") == "network" and error.get("report", {}).get("status") in (404, 410):
+                        if not retried_failure and error.get("kind") == "network" and (error.get("report") or {}).get("status") in (404, 410):
                             item["evidence"] = failure_evidence(candidate, directory, user_agent)
                             item["classification"] = failure_verdict(candidate["index_row"], error, item["evidence"])
                             if item["classification"] == "upstream":
