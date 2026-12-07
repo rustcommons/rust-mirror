@@ -9,6 +9,7 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/corpus.py'
+      - 'scripts/corpus_archives.py'
       - 'scripts/corpus_transport.py'
       - 'scripts/check_crates_phase0.py'
       - 'scripts/crates_phase0_fixtures.py'
@@ -42,7 +43,7 @@ jobs:
           cargo build --locked --bin rust-mirror
           cargo test --locked --test crates_mirror --no-run
           python3 -m unittest discover -s tests -p test_corpus.py
-      - name: Plan corpus and compare with real Cargo (PR subset; full weekly/dispatch)
+      - name: Plan corpus, compare Cargo and sample live archives (full weekly/dispatch only)
         env:
           EVENT: ${{ github.event_name }}
         run: |
@@ -60,6 +61,10 @@ jobs:
             ${{ runner.temp }}/corpus/baseline-update.md
             ${{ runner.temp }}/corpus/baseline.patch
             ${{ runner.temp }}/corpus/proposed-baseline
+            ${{ runner.temp }}/corpus/live-archives/*/plan.json
+            ${{ runner.temp }}/corpus/live-archives/*/catalog.toml
+            ${{ runner.temp }}/corpus/live-archives/*/*.jsonl
+            ${{ runner.temp }}/corpus/live-archives/*/*.stderr
             ${{ runner.temp }}/corpus/**/*.log
             ${{ runner.temp }}/corpus/**/cargo-*/Cargo.lock
           if-no-files-found: warn

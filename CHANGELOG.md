@@ -12,6 +12,10 @@
 
 ### Repository
 
+- Sample current live corpus archives weekly and on full dispatch through native
+  approved fetches, with rotating roots, checksum verification, byte/time reports
+  and bounded transfer budgets; require exact evidence for upstream disappearance.
+
 - Classify exact pinned-root yank refusals as upstream only with matching native
   and Cargo reasons plus the recorded yank flip; qualify other cohort roots
   independently and preserve all selection, provenance and over-selection guards.
