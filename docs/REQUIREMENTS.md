@@ -186,3 +186,11 @@ no release records are fabricated.
   preserving reviewed head `6706689c997ab1f442af857771aa98eb16c08a54`.
 - Shared-link checks after the central conventions merge were completed on
   2026-11-01 as recorded above; recheck affected links when documentation targets change.
+
+## Pending 0.7.0 manifest authentication
+
+| ID | Requirement | Implementation | Evidence | Status and limits |
+| --- | --- | --- | --- | --- |
+| ROM-REQ-071 | Verify original channel manifests with the pinned Rust key before trusting hashes; retain sidecars; reject bad or expired/revoked-at-signing signers. | src/signatures.rs; selection; publish; [contract](SIGNATURES.md). | Real Rust 1.10/1.40 fixtures; genuine key/subkey revocation and expiry tests. | Branch implementation; blocked on a published pgp and final qualification. Not shipped in 0.6.1. |
+| ROM-REQ-072 | Explicit recorded unsigned policy; revalidate old caches, resume, assembly and publication. | selection; CLI; signatures; [contract](SIGNATURES.md). | tests/signatures.rs and synthetic opt-out fetch/sync/assembly/publish tests. | Branch implementation; blocked on a published pgp and final qualification. Not shipped in 0.6.1. |
+| ROM-REQ-073 | No shell/keyserver; MSRV 1.90; no new advisory/license exceptions; bounded parser fuzzing. | fuzz/fuzz_targets/openpgp.rs; Cargo.lock; [contract](SIGNATURES.md). | Dependency inventory and branch CI report. | Branch implementation; blocked on a published pgp and final qualification. Not shipped in 0.6.1. |

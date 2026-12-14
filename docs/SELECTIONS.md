@@ -152,8 +152,8 @@ and [actual Nexus boundaries](NEXUS-INTEGRATION.md).
   initialization may require a fresh path. Resume uses an output lock, not a shared
   cache, hostile-filesystem defense or concurrent publication guarantee.
 - Only official `https://static.rust-lang.org/` downloads are accepted. SHA-256 and
-  original signature files are retained; independent OpenPGP verification is not
-  implemented. Plan hashes detect inconsistency, not an attacker rewriting a whole
+  original signature files are retained and authenticated as described in
+  [SIGNATURES.md](SIGNATURES.md). Plan hashes detect inconsistency, not an attacker rewriting a whole
   plan. Treat transferred plans/snapshots as trusted administrative inputs.
 - Native lifecycle qualification is tracked separately in the [current record](evals/2026-11-11-rustup-lifecycle.md);
   metadata availability never proves an untested host works. Native prerequisites,

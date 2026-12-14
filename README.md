@@ -88,3 +88,5 @@ Upstream signatures are preserved, not independently verified. Native SDKs and
 production server policy remain administrator responsibilities. See the guides for
 trust/platform limits. Inspired by [Panamax](https://github.com/panamax-rs/panamax).
 Licensed under [Apache-2.0](https://github.com/rustcommons/rust-mirror/blob/main/LICENSE).
+
+The blocked 0.7.0 feature branch adds [pinned-key toolchain manifest authentication](docs/SIGNATURES.md); see its [assurance boundaries](docs/SECURITY-ASSURANCE.md). Published 0.6.1 is unchanged.

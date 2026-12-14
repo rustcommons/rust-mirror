@@ -7,9 +7,11 @@ license = "Apache-2.0"
 description = "Prepare verified Rust toolchain and crate mirrors for offline static hosting"
 repository = "https://github.com/rustcommons/rust-mirror"
 readme = "README.md"
-include = ["src/**", "examples/**", "Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/**", "examples/**", "tests/fixtures/openpgp/**", "Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
+# TEMPORARY: blocked from merge until a crates.io release clears both RustSec advisories.
+pgp = { git = "https://github.com/rpgp/rpgp", rev = "4113869140cae807474ce8c1be5a0618c35aeaee", default-features = false }
 semver = "1.0"
 serde_json = "1.0"
 hex = "0.4"

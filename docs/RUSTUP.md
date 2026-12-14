@@ -155,8 +155,8 @@ image in an owned isolated container and never accepts license agreements.
 The original legacy proof remains historical. The [current qualification record](evals/2026-11-11-rustup-lifecycle.md#final-prepublication-qualification)
 records the four native hosts, schema 2/3 Nexus cases and exact evidence boundaries.
 
-HTTPS/upstream checksum and administrative inventory trust are required. Original
-OpenPGP signatures are retained; independent signature verification is not added
+HTTPS/upstream checksum and administrative inventory trust are required.
+Toolchain manifest signatures are verified before metadata is trusted (see SIGNATURES.md); bootstrap authentication is not added
 by this finishing command. All supported selections are mirrored, not every
 historical release or unavailable upstream component. Native results establish only
 the host/version/server combinations actually recorded. No Cargo registry mirroring,

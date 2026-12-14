@@ -37,11 +37,13 @@ impl Observer for CancelOn {
     }
 }
 fn config() -> Config {
-    Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{HOST}\"]\nprofile=\"minimal\"\n")).unwrap()
+    Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]
+allow_unsigned_manifest = true\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{HOST}\"]\nprofile=\"minimal\"\n")).unwrap()
 }
 fn snapshot(t: &std::path::Path) -> std::path::PathBuf {
     rust_mirror::prepare(
         &rust_mirror::Options {
+            allow_unsigned_manifest: true,
             release: "1.90.0".into(),
             rustup_version: "1.28.2".into(),
             host: HOST.into(),

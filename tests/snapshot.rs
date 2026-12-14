@@ -3,6 +3,7 @@ use common::{hash, Fixture, HOST, ORIGIN};
 use rust_mirror::{prepare, Options, Snapshot};
 fn options(dir: &std::path::Path) -> Options {
     Options {
+        allow_unsigned_manifest: true,
         release: "1.90.0".into(),
         host: HOST.into(),
         rustup_version: "1.28.2".into(),
@@ -21,7 +22,12 @@ fn complete_snapshot_preserves_metadata_and_hashes_every_file() {
     );
     let snapshot: Snapshot =
         toml::from_str(&std::fs::read_to_string(root.join("snapshot.toml")).unwrap()).unwrap();
-    assert_eq!(snapshot.files.len(), 8);
+    assert_eq!(snapshot.files.len(), 7);
+    assert!(snapshot.allow_unsigned_manifest);
+    assert_eq!(
+        snapshot.verification.as_ref().unwrap().result,
+        rust_mirror::signatures::VerificationResult::AllowedUnsigned
+    );
     for file in snapshot.files {
         let data = std::fs::read(root.join(file.path)).unwrap();
         assert_eq!(hash(&data), file.sha256);

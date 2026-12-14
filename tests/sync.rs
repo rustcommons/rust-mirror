@@ -15,6 +15,7 @@ fn config() -> Config {
         selections: vec!["project-a", "project-b"]
             .into_iter()
             .map(|name| Selection {
+                allow_unsigned_manifest: true,
                 name: name.into(),
                 toolchain: "1.90.0".into(),
                 hosts: vec![HOST.into()],

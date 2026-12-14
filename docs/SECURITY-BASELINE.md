@@ -260,3 +260,14 @@ creates the release with all assets itself; there is no release wait or recovery
 dispatch. (Up to 0.6.0 binary automation waited ten minutes for a hand-created
 release; 0.6.0 needed an exact-tag dispatch after that wait expired.)
 The former manual publish-then-tag process is not an available fallback.
+
+## Toolchain manifest signature assurance
+
+The pending 0.7.0 feature on this branch verifies toolchain manifest signatures
+before trusting their hashes, with primary fingerprint
+`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
+bootstrap installers, crates.io metadata or release discovery. See
+[SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
+`--allow-unsigned-manifest` and per-selection configuration, old-cache and online
+repair behavior, public API changes and the temporary dependency merge gate.
+Published 0.6.1 retains its earlier behavior.

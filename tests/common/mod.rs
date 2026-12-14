@@ -11,10 +11,14 @@ pub struct Fixture {
 }
 impl Source for Fixture {
     fn fetch(&self, url: &str, out: &mut dyn Write, limit: u64) -> Result<()> {
-        let bytes = self
-            .files
-            .get(url)
-            .ok_or(format!("unexpected request: {url}"))?;
+        let bytes = self.files.get(url).ok_or_else(|| {
+            let mut error =
+                rust_mirror::Error::new(rust_mirror::ErrorKind::Network, "fixture object missing");
+            error.report = Some(
+                toml::Value::try_from(std::collections::BTreeMap::from([("status", 404)])).unwrap(),
+            );
+            error
+        })?;
         if bytes.len() as u64 > limit {
             return Err("fixture exceeds budget".into());
         }
@@ -46,10 +50,7 @@ impl Fixture {
             hash(b"bootstrap").into_bytes(),
         );
         f.files.insert(bootstrap, b"bootstrap".to_vec());
-        f.files.insert(
-            format!("{ORIGIN}dist/channel-rust-1.90.0.toml.asc"),
-            b"preserved unverified signature".to_vec(),
-        );
+
         f
     }
     pub fn manifest() -> String {

@@ -223,6 +223,7 @@ fn retention_input(root: &Path) -> Result<collection::Input> {
             (
                 f.path.clone(),
                 collection::Entry {
+                    _cache: None,
                     source: root.join(&f.path),
                     sha256: f.sha256,
                     bytes: f.bytes,

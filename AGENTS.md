@@ -785,6 +785,20 @@ Preserve the prototype on `feat/openpgp-manifests` without a PR. Resume by updat
 still hold, finishing integration/qualification, then opening the feature PR.
 No version bump or 0.7.0 release PR while the dependency gate remains blocked.
 
+Owner authorization, 2026-12-14: finish the feature on the existing shared
+`feat/openpgp-manifests` branch using temporary exact rPGP git revision
+`4113869140cae807474ce8c1be5a0618c35aeaee` (merged upstream PR #573).
+Default features stay disabled; no other direct dependency, exception or release
+is authorized. Option B still governs merge: no advisory exceptions, no merge
+until a published `pgp` clears both advisories. This branch is explicitly blocked
+and only a draft feature PR may be opened. Record full CI outcomes, including the
+expected git-source refusal and git-only Cargo packaging refusal; do not bypass
+either by weakening policy or selecting the vulnerable registry release. Keep
+MSRV 1.90, list every added transitive crate/license, preserve original cohort
+proofs and finish the boundaries/tests in [SIGNATURES.md](docs/SIGNATURES.md).
+The independent OpenPGP gap is closed only for authenticated toolchain manifests
+on this branch, not bootstrap installers, crates, discovery or published 0.6.1.
+
 ## User-facing documentation
 
 The owner authorized docs-only 0.1.1 publication on 2026-11-11. Keep README and docs.rs concise: purpose/install/short quick start and links to

@@ -15,30 +15,19 @@ rustls removes ring. Owner decision, 2026-12-13: retain explicit ring selection 
 one narrowly allowed helper for now; never inherit a process-wide provider or
 disable certificate verification. See [NETWORK.md](NETWORK.md#http-client-and-explicit-tls-provider).
 
-## OpenPGP manifest verification: blocked on upstream dependencies
+## OpenPGP manifest verification: blocked on a published dependency
 
-OpenPGP manifest verification: implemented on branch
-[feat/openpgp-manifests](https://github.com/rustcommons/rust-mirror/tree/feat/openpgp-manifests);
-blocked until rPGP depends on rsa >= 0.10 and crypto-bigint >= 0.7.6; resume by
-updating pgp, confirming cargo-deny is clean with no exceptions, then opening the
-feature PR.
-
-The branch currently contains a verification prototype and dependency assessment,
-not completed product integration. Plan/inventory, opt-out, migration, negative
-and fuzz tests, documentation and full qualification remain unfinished. Main's
-existing toolchain behavior is unchanged. Owner decision, 2026-11-22, option B:
-NO advisory exceptions; the `pgp` dependency and pinned-key approvals still stand.
-Wait for a released compatible graph, then recheck MSRV 1.90, licenses and the
-full resolved graph as well as both named advisories. Never select a yanked fix.
-
-Existing upstream tracker: [rPGP PR #573, Adopt RustCrypto new releases](https://github.com/rpgp/rpgp/pull/573)
-(open when checked 2026-11-23; its inspected diff proposes rsa 0.10 and
-crypto-bigint 0.7.11). [Issue #257](https://github.com/rpgp/rpgp/issues/257) tracks
-the RSA advisory. No upstream issue or PR was opened. See the
-[dependency/key assessment](evals/2026-11-23-openpgp-dependency-assessment.md) and
-[owner authorization](../AGENTS.md#openpgp-manifest-verification-and-070-authorization).
-The preserved branch has no feature PR; 0.7.0 preparation remains separate after
-feature review and merge.
+The owner authorized completing [feat/openpgp-manifests](https://github.com/rustcommons/rust-mirror/tree/feat/openpgp-manifests)
+against exact rPGP git revision `4113869140cae807474ce8c1be5a0618c35aeaee`
+on 2026-12-14. [Upstream PR #573](https://github.com/rpgp/rpgp/pull/573) merged
+2026-12-12 with rsa 0.10 and crypto-bigint 0.7.11 requirements. Published pgp
+0.22.1 still uses rsa 0.9 and is not eligible. No advisory exception is authorized.
+The temporary git dependency blocks merge and registry packaging. Resume by
+switching to a published `pgp` with rsa >=0.10 and crypto-bigint >=0.7.6, confirming
+cargo-deny is clean with no exceptions, and repeating full qualification. A draft
+feature PR is permitted; feature review/merge and the separately authorized 0.7.0
+release PR remain distinct. See [policy and migration](SIGNATURES.md) and the
+[dependency inventory](evals/2026-12-14-openpgp-dependencies.md).
 
 ## Maintained crate corpus
 

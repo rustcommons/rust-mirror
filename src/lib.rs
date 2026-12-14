@@ -11,6 +11,7 @@ pub mod publish;
 pub use error::{error_kind, Error, ErrorKind};
 mod resume;
 pub mod selection;
+pub mod signatures;
 mod tls_provider;
 mod workspace_lock;
 pub use resume::Transfer;
@@ -38,6 +39,9 @@ const ARTIFACT_LIMIT: u64 = 512 * 1024 * 1024;
 ///
 /// Use [`selection::Config`] for multi-host selections, components and targets.
 pub struct Options {
+    /// Explicitly allow a missing signature for unsigned historical releases only.
+    pub allow_unsigned_manifest: bool,
+
     /// Full numeric Rust release, for example `1.90.0`.
     pub release: String,
     /// Compiler host; this legacy route accepts only `x86_64-unknown-linux-gnu`.
@@ -226,6 +230,13 @@ fn copy_bounded(mut input: impl Read, output: &mut dyn Write, limit: u64) -> Res
 /// For selected or combined generations see [`selection::SelectionSnapshot`] and
 /// [`selection::collection::CollectionSnapshot`]. Parsing alone does not verify files.
 pub struct Snapshot {
+    /// Explicit unsigned-historical policy; absent old inventories default to strict.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub allow_unsigned_manifest: bool,
+    /// Recomputed manifest authentication evidence.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verification: Option<signatures::ManifestVerification>,
+
     /// Inventory schema number; the legacy route writes `1`.
     pub schema: u32,
     /// Pinned numeric Rust compiler release.
@@ -564,6 +575,12 @@ pub fn prepare(options: &Options, source: &impl Source) -> Result<PathBuf> {
     let manifest_path = format!("dist/channel-rust-{}.toml", options.release);
     let upstream_hash = bytes(source, &format!("{manifest_path}.sha256"), 4096)?;
     let raw = bytes(source, &manifest_path, METADATA_LIMIT)?;
+    let signature = signatures::fetch(
+        source,
+        &manifest_path,
+        &raw,
+        options.allow_unsigned_manifest,
+    )?;
     if sha256(&raw) != checksum(&upstream_hash)? {
         return Err(crate::Error::new(
             crate::ErrorKind::Integrity,
@@ -572,7 +589,6 @@ pub fn prepare(options: &Options, source: &impl Source) -> Result<PathBuf> {
         .into());
     }
     let artifacts = plan(&raw, options)?;
-    let signature = bytes(source, &format!("{manifest_path}.asc"), 64 * 1024)?;
     let bootstrap = format!(
         "rustup/archive/{}/{}/rustup-init",
         options.rustup_version, options.host
@@ -607,14 +623,22 @@ pub fn prepare(options: &Options, source: &impl Source) -> Result<PathBuf> {
         &upstream_hash,
         &mut files,
     )?;
-    save(
-        staging.path(),
-        &format!("{manifest_path}.asc"),
-        &signature,
-        &mut files,
-    )?;
+    if !signature.is_empty() {
+        save(
+            staging.path(),
+            &format!("{manifest_path}.asc"),
+            &signature,
+            &mut files,
+        )?;
+    }
     files.sort_by(|a, b| a.path.cmp(&b.path));
     let snapshot = Snapshot {
+        allow_unsigned_manifest: options.allow_unsigned_manifest,
+        verification: Some(signatures::verify(
+            &raw,
+            &signature,
+            options.allow_unsigned_manifest,
+        )?),
         schema: 1,
         release: options.release.clone(),
         host: options.host.clone(),

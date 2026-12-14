@@ -55,6 +55,10 @@ pub struct Config {
 #[serde(deny_unknown_fields)]
 /// One named compiler/platform/component choice within a [`Config`].
 pub struct Selection {
+    /// Explicitly allow a missing signature for unsigned historical manifests only.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub allow_unsigned_manifest: bool,
+
     /// Unique nonblank selection label, at most 80 UTF-8 bytes with no control characters.
     pub name: String,
     /// Full numeric release, channel or dated channel; for example `1.90.0` or `stable-2025-09-18`.
@@ -309,6 +313,10 @@ pub struct Artifact {
 /// Use [`resolve`] to construct it and [`ResolvedPlan::save`] to persist its original
 /// metadata. [`load_plan`] revalidates saved metadata and reconstructs the plan.
 pub struct Plan {
+    /// Recomputed OpenPGP evidence; absent only in pre-verification saved plans.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verification: Option<crate::signatures::ManifestVerification>,
+
     /// Saved-plan schema number; currently `1`.
     pub schema: u32,
     /// Planner recipe revision checked when replaying a saved plan.
@@ -433,6 +441,11 @@ fn build_plan(selection: &Selection, rustup: &str, budget: u64, meta: &Metadata)
     selection.validate()?;
     version(rustup)?;
     let spec = Toolchain::parse(&selection.toolchain)?;
+    let verification = crate::signatures::verify(
+        &meta.manifest,
+        &meta.signature,
+        selection.allow_unsigned_manifest,
+    )?;
     let m = parsed(&meta.manifest, &spec)?;
     if sha256(&meta.manifest) != checksum(&meta.checksum)? {
         return Err(
@@ -553,6 +566,7 @@ fn build_plan(selection: &Selection, rustup: &str, budget: u64, meta: &Metadata)
         )?;
     }
     Ok(Plan {
+        verification: Some(verification),
         schema: 1,
         planner_revision: 1,
         rustup_version: rustup.into(),
@@ -588,11 +602,12 @@ fn bootstrap_path(version: &str, host: &str) -> String {
         }
     )
 }
-fn metadata(toolchain: &str, source: &impl Source) -> Result<Metadata> {
+fn metadata(toolchain: &str, source: &impl Source, allow_unsigned: bool) -> Result<Metadata> {
     let spec = Toolchain::parse(toolchain)?;
     let path = spec.manifest_path();
     let hash = bytes(source, &format!("{path}.sha256"), 4096)?;
     let raw = bytes(source, &path, METADATA_LIMIT)?;
+    let sig = crate::signatures::fetch(source, &path, &raw, allow_unsigned)?;
     if sha256(&raw) != checksum(&hash)? {
         return Err(crate::Error::new(
             crate::ErrorKind::Integrity,
@@ -601,7 +616,6 @@ fn metadata(toolchain: &str, source: &impl Source) -> Result<Metadata> {
         .into());
     }
     parsed(&raw, &spec)?;
-    let sig = bytes(source, &format!("{path}.asc"), 64 * 1024)?;
     Ok(Metadata {
         manifest: raw,
         checksum: hash,
@@ -621,7 +635,11 @@ fn metadata(toolchain: &str, source: &impl Source) -> Result<Metadata> {
 pub fn resolve(config: &Config, name: &str, source: &impl Source) -> Result<ResolvedPlan> {
     config.validate()?;
     let selected = config.get(name)?;
-    let mut meta = metadata(&selected.toolchain, source)?;
+    let mut meta = metadata(
+        &selected.toolchain,
+        source,
+        selected.allow_unsigned_manifest,
+    )?;
     // Validate the component/host closure before asking for bootstrap metadata.
     for host in &selected.hosts {
         meta.bootstraps
@@ -679,7 +697,9 @@ impl ResolvedPlan {
         fs::create_dir(output)?;
         write_new(&output.join("manifest.toml"), &self.metadata.manifest)?;
         write_new(&output.join("manifest.sha256"), &self.metadata.checksum)?;
-        write_new(&output.join("manifest.asc"), &self.metadata.signature)?;
+        if !self.metadata.signature.is_empty() {
+            write_new(&output.join("manifest.asc"), &self.metadata.signature)?;
+        }
         for (i, host) in self.plan.selection.hosts.iter().enumerate() {
             write_new(
                 &output.join(format!("bootstrap-{i}.sha256")),
@@ -709,6 +729,14 @@ fn cache_read(root: &Path, name: &str, limit: u64) -> Result<Vec<u8>> {
 /// Refuses linked/missing/oversized files, unsupported schema/revision, invalid hashes
 /// or a saved plan that disagrees with its reconstructed metadata.
 pub fn load_plan(root: &Path) -> Result<ResolvedPlan> {
+    load_plan_inner(root, None)
+}
+/// Replay old cached metadata, fetching only a missing signature from the fixed
+/// official origin. Original manifests and payload identity are never refreshed.
+pub fn load_plan_with_source(root: &Path, source: &impl Source) -> Result<ResolvedPlan> {
+    load_plan_inner(root, Some(source))
+}
+fn load_plan_inner(root: &Path, source: Option<&dyn Source>) -> Result<ResolvedPlan> {
     if fs::symlink_metadata(root)?.file_type().is_symlink() || !root.is_dir() {
         return Err("plan must be a real directory".into());
     }
@@ -732,18 +760,44 @@ pub fn load_plan(root: &Path) -> Result<ResolvedPlan> {
     let mut meta = Metadata {
         manifest: cache_read(root, "manifest.toml", METADATA_LIMIT)?,
         checksum: cache_read(root, "manifest.sha256", 4096)?,
-        signature: cache_read(root, "manifest.asc", 64 * 1024)?,
+        signature: if root.join("manifest.asc").try_exists()? {
+            let signature = cache_read(root, "manifest.asc", 64 * 1024)?;
+            if signature.is_empty() {
+                return Err(crate::signatures::invalid(
+                    "empty cached manifest signature",
+                ));
+            }
+            signature
+        } else {
+            Vec::new()
+        },
         bootstraps: BTreeMap::new(),
     };
-    let mut expected: BTreeSet<String> = [
-        "plan.toml",
-        "manifest.toml",
-        "manifest.sha256",
-        "manifest.asc",
-    ]
-    .iter()
-    .map(|s| s.to_string())
-    .collect();
+    if meta.signature.is_empty()
+        && !plan
+            .verification
+            .as_ref()
+            .is_some_and(|v| v.result == crate::signatures::VerificationResult::AllowedUnsigned)
+    {
+        if let Some(source) = source {
+            // Frozen moving channels must recover the historical sidecar, never
+            // today's root alias. Numeric selectors retain their canonical path.
+            let signature_source = Toolchain::parse(&plan.pinned_toolchain)?.manifest_path();
+            meta.signature = crate::signatures::fetch(
+                source,
+                &signature_source,
+                &meta.manifest,
+                plan.selection.allow_unsigned_manifest,
+            )?;
+        }
+    }
+    let mut expected: BTreeSet<String> = ["plan.toml", "manifest.toml", "manifest.sha256"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    if root.join("manifest.asc").try_exists()? {
+        expected.insert("manifest.asc".into());
+    }
     for (i, host) in plan.selection.hosts.iter().enumerate() {
         let name = format!("bootstrap-{i}.sha256");
         meta.bootstraps
@@ -763,19 +817,28 @@ pub fn load_plan(root: &Path) -> Result<ResolvedPlan> {
     if !expected.is_empty() {
         return Err("incomplete plan directory".into());
     }
-    if build_plan(
+    let mut reconstructed = build_plan(
         &plan.selection,
         &plan.rustup_version,
         plan.max_download_bytes,
         &meta,
-    )? != plan
-    {
+    )?;
+    if plan.verification.is_none() {
+        reconstructed.verification = None;
+    }
+    if reconstructed != plan {
         return Err(crate::Error::new(
             crate::ErrorKind::Integrity,
             "frozen plan differs from cached metadata; resolve a new plan",
         )
         .into());
     }
+    let mut plan = plan;
+    plan.verification = Some(crate::signatures::verify(
+        &meta.manifest,
+        &meta.signature,
+        plan.selection.allow_unsigned_manifest,
+    )?);
     Ok(ResolvedPlan {
         plan,
         metadata: meta,
@@ -789,6 +852,9 @@ pub fn load_plan(root: &Path) -> Result<ResolvedPlan> {
 /// Written as `snapshot.toml`; input validation additionally checks file hashes and
 /// the selected manifest closure. Deserialization alone does not establish readiness.
 pub struct SelectionSnapshot {
+    /// Authentication evidence, revalidated from original files at every boundary.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verification: Option<crate::signatures::ManifestVerification>,
     /// Inventory schema number; selected snapshots use `2`.
     pub schema: u32,
     /// Resolved full numeric compiler release.
@@ -815,7 +881,9 @@ fn snapshot_metadata(resolved: &ResolvedPlan) -> Result<BTreeMap<String, &Vec<u8
     ] {
         files.insert(path.clone(), &meta.manifest);
         files.insert(format!("{path}.sha256"), &meta.checksum);
-        files.insert(format!("{path}.asc"), &meta.signature);
+        if !meta.signature.is_empty() {
+            files.insert(format!("{path}.asc"), &meta.signature);
+        }
     }
     for host in &plan.selection.hosts {
         files.insert(
@@ -827,6 +895,7 @@ fn snapshot_metadata(resolved: &ResolvedPlan) -> Result<BTreeMap<String, &Vec<u8
 }
 fn snapshot(plan: &Plan, files: Vec<SnapshotFile>) -> SelectionSnapshot {
     SelectionSnapshot {
+        verification: plan.verification.clone(),
         schema: 2,
         release: plan.resolved_release.clone(),
         date: plan.date.clone(),
@@ -878,7 +947,7 @@ fn fetch_with_resume(
     resume: bool,
     limit: Option<u64>,
 ) -> Result<PathBuf> {
-    let resolved = load_plan(plan_dir)?;
+    let resolved = load_plan_with_source(plan_dir, source)?;
     let plan = &resolved.plan;
     let metadata = snapshot_metadata(&resolved)?;
     let expected: BTreeSet<PathBuf> = plan
@@ -891,8 +960,13 @@ fn fetch_with_resume(
     let session = crate::resume::Session::open(output, plan, resume)?;
     let completed = output.join("mirror");
     if fs::symlink_metadata(&completed).is_ok() {
+        for path in metadata.keys().filter(|path| path.ends_with(".asc")) {
+            if !completed.join(path).try_exists()? {
+                return Err(crate::signatures::invalid("completed snapshot lacks its manifest .asc; use online assembly to create a repaired generation"));
+            }
+        }
         crate::resume::validate_tree(&completed, &expected)?;
-        let actual: SelectionSnapshot = toml::from_str(std::str::from_utf8(&read_file(
+        let mut actual: SelectionSnapshot = toml::from_str(std::str::from_utf8(&read_file(
             &completed.join("snapshot.toml"),
             SMALL_LIMIT,
         )?)?)?;
@@ -933,6 +1007,9 @@ fn fetch_with_resume(
             });
         }
         files.sort_by(|a, b| a.path.cmp(&b.path));
+        if actual.verification.is_none() {
+            actual.verification = plan.verification.clone();
+        }
         if actual != snapshot(plan, files) {
             return Err(crate::Error::new(
                 crate::ErrorKind::Integrity,
@@ -1021,6 +1098,8 @@ fn fetch_with_resume(
 ///
 /// Availability describes upstream metadata, not native execution or SDK qualification.
 pub struct Catalog {
+    /// Authentication evidence and explicit unsigned-historical policy.
+    pub verification: crate::signatures::ManifestVerification,
     /// Requested selector.
     pub toolchain: String,
     /// Resolved compiler release from the selected manifest.
@@ -1070,7 +1149,17 @@ pub struct ComponentAvailability {
 /// Refuses unsupported selectors, malformed/hash-invalid metadata, unknown hosts
 /// or upstream transport/size failures.
 pub fn catalog(toolchain: &str, host: Option<&str>, source: &impl Source) -> Result<Catalog> {
-    let meta = metadata(toolchain, source)?;
+    catalog_with_policy(toolchain, host, source, false)
+}
+/// List metadata under an explicit unsigned-historical policy. Invalid present
+/// signatures are refused even with the opt-out.
+pub fn catalog_with_policy(
+    toolchain: &str,
+    host: Option<&str>,
+    source: &impl Source,
+    allow_unsigned: bool,
+) -> Result<Catalog> {
+    let meta = metadata(toolchain, source, allow_unsigned)?;
     let m = parsed(&meta.manifest, &Toolchain::parse(toolchain)?)?;
     let root = m.pkg.get("rust").ok_or("missing rust metapackage")?;
     let hosts = root
@@ -1127,6 +1216,7 @@ pub fn catalog(toolchain: &str, host: Option<&str>, source: &impl Source) -> Res
         }
     }
     Ok(Catalog {
+        verification: crate::signatures::verify(&meta.manifest, &meta.signature, allow_unsigned)?,
         toolchain: toolchain.into(),
         release: root.version.clone(),
         date: m.date,
@@ -1197,6 +1287,7 @@ pub fn import_toolchain(
         return Err("local custom toolchain paths cannot be mirrored".into());
     }
     let selection = Selection {
+        allow_unsigned_manifest: false,
         name: name.into(),
         toolchain: imported
             .channel
@@ -1322,4 +1413,10 @@ pub fn measure_sizes(
         report.exceeds_budget = report.known_bytes > plan.plan.max_download_bytes;
         Ok(report)
     })
+}
+
+pub(crate) fn plan_identity(plan: &Plan) -> Result<String> {
+    let mut identity = plan.clone();
+    identity.verification = None;
+    Ok(sha256(toml::to_string_pretty(&identity)?.as_bytes()))
 }

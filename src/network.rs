@@ -696,15 +696,29 @@ pub(crate) fn header<'a>(
 /// Sanitize transport failures at the credential-bearing transport boundary.
 pub(crate) fn transport_error(e: ureq::Error) -> Box<dyn std::error::Error + Send + Sync> {
     let kind = crate::error_kind(&e);
-    Error::new(
+    let status = if let ureq::Error::StatusCode(code) = e {
+        Some(code)
+    } else {
+        None
+    };
+    let mut error = Error::new(
         kind,
         match kind {
             ErrorKind::Auth => "network authentication was refused",
             ErrorKind::Tls => "TLS verification or handshake failed",
             _ => "network request failed; check routing, proxy authentication and timeouts",
         },
-    )
-    .into()
+    );
+    if let Some(status) = status {
+        error.report = Some(
+            toml::Value::try_from(std::collections::BTreeMap::from([(
+                "status",
+                status as i64,
+            )]))
+            .expect("HTTP status is serializable"),
+        );
+    }
+    error.into()
 }
 
 /// Result of an individual ordered connection check.

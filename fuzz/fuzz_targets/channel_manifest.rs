@@ -12,7 +12,9 @@ impl Source for Input<'_> {
                 hex::encode(Sha256::digest(self.0)).into_bytes()
             }
             "https://static.rust-lang.org/dist/channel-rust-1.90.0.toml.asc" => {
-                b"fixture signature".to_vec()
+                let mut error = rust_mirror::Error::new(rust_mirror::ErrorKind::Network, "unsigned fuzz fixture");
+                error.report = Some(toml::Value::try_from(std::collections::BTreeMap::from([("status", 404)])).unwrap());
+                return Err(error.into());
             }
             _ => return Err("outside fuzz fixture".into()),
         };
@@ -27,5 +29,5 @@ fuzz_target!(|data: &[u8]| {
     if data.len() > rust_mirror_fuzz::MAX_INPUT {
         return;
     }
-    let _ = selection::catalog("1.90.0", Some("x86_64-unknown-linux-gnu"), &Input(data));
+    let _ = selection::catalog_with_policy("1.90.0", Some("x86_64-unknown-linux-gnu"), &Input(data), true);
 });

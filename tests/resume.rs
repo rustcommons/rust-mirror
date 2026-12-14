@@ -14,6 +14,7 @@ fn config() -> Config {
         rustup_version: "1.28.2".into(),
         max_download_bytes: 10 * 1024 * 1024,
         selections: vec![Selection {
+            allow_unsigned_manifest: true,
             name: "test".into(),
             toolchain: "1.90.0".into(),
             hosts: vec![HOST.into()],

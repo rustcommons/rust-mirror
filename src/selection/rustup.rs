@@ -145,6 +145,9 @@ pub fn prepare(
         };
         if !input.files.contains_key(&canonical) {
             for suffix in ["", ".sha256", ".asc"] {
+                if suffix == ".asc" && !input.files.contains_key(&format!("{stem}{suffix}")) {
+                    continue;
+                }
                 let name = format!("{stem}{suffix}");
                 let entry = input
                     .files
@@ -166,6 +169,9 @@ pub fn prepare(
     let mut alias_catalog = BTreeMap::new();
     for (alias, (_, release, stem)) in minor {
         for suffix in ["", ".sha256", ".asc"] {
+            if suffix == ".asc" && !input.files.contains_key(&format!("{stem}{suffix}")) {
+                continue;
+            }
             let entry = input
                 .files
                 .get(&format!("{stem}{suffix}"))
@@ -206,6 +212,9 @@ pub fn prepare(
         for suffix in ["", ".sha256", ".asc"] {
             let from = format!("dist/{date}/channel-rust-{}.toml{suffix}", spec.channel);
             let to = format!("dist/channel-rust-{}.toml{suffix}", spec.channel);
+            if suffix == ".asc" && !input.files.contains_key(&from) {
+                continue;
+            }
             let item = input
                 .files
                 .get(&from)

@@ -149,6 +149,7 @@ impl Drop for Server {
 fn snapshot(root: &std::path::Path) -> std::path::PathBuf {
     prepare(
         &rust_mirror::Options {
+            allow_unsigned_manifest: true,
             release: "1.90.0".into(),
             host: HOST.into(),
             rustup_version: "1.28.2".into(),
@@ -270,6 +271,7 @@ fn native_preflight_checks_all_paths_without_uploading() {
     let t = tempfile::tempdir().unwrap();
     let root = prepare(
         &rust_mirror::Options {
+            allow_unsigned_manifest: true,
             release: "1.90.0".into(),
             host: HOST.into(),
             rustup_version: "1.28.2".into(),

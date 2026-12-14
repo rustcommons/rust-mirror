@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- Authenticate Rust toolchain manifests with the compiled-in pinned Rust release
+  key before trusting component hashes. Retain original signatures, record
+  verification evidence and explicit historical unsigned opt-outs, and revalidate
+  replay, assembly and publication boundaries. Intended for 0.7.0; public
+  policy/evidence fields and the new signature error kind require API migration.
+  This branch is blocked on a published rPGP with an advisory-clean graph; its
+  temporary exact git dependency cannot merge or be packaged for crates.io.
+
 ### Fixed
 
 - Request identity encoding for publication verification GETs and refuse any
@@ -19,6 +29,10 @@
   the original intermittent failure has no diagnostic proving its cause.
 
 ### Repository
+
+- Preserve both CI platform results after a packaging refusal. Return legacy
+  Nexus proof evidence to the runner before uploading it, keeping private modes;
+  the source-built proof can retain its successful protocol results.
 
 - Migrate the HTTP client from ureq 2 to 3.6, preserving fixed origins, explicit
   proxies, credential redaction, additive CA roots, TLS verification, Range/resume

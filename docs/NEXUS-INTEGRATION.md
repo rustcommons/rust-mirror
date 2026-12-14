@@ -63,7 +63,7 @@ the network-disabled proof. It does not establish Community Edition qualificatio
 
 The proof first creates a Raw hosted repository with strict MIME validation enabled
 and redeployment disabled (`ALLOW_ONCE`). The unchanged Rust channel `.asc` file is
-the original upstream armored signature (not independently OpenPGP-verified here), but the tested Nexus MIME detector identifies
+the original upstream armored signature (verified for toolchain manifests on the pending 0.7.0 branch; see SIGNATURES.md), but the tested Nexus MIME detector identifies
 it as text/plain and expects application/pgp-signature based on its extension.
 This results in HTTP 400; changing a Content-Type request header does not repair the
 content/name comparison. We do not alter the signature, convert it or skip it.
@@ -88,7 +88,7 @@ No TLS verification or authentication is disabled by this flag.
 The publisher now accepts:
 
 ```sh
-python3 scripts/publish_raw.py \
+rust-mirror publish \
   --source ./snapshot/mirror \
   --base-url https://nexus.example.local/repository/rust-toolchains/snapshot-001 \
   --ca-file /path/to/internal-ca-bundle.pem

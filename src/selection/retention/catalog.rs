@@ -166,6 +166,7 @@ fn generation(path: &Path) -> Result<GenerationInfo> {
             (
                 2,
                 vec![ToolchainRecord {
+                    verification: None,
                     selection: s.selection,
                     release: s.release,
                     date: s.date,

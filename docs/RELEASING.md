@@ -468,9 +468,10 @@ Nexus/proxy/TLS/auth policies change, or download/publication/selection code cha
 An unchanged excluded-doc correction needs only its narrow checks. A new untested
 host or server stays unqualified until native evidence is recorded.
 
-The mirror retains upstream signatures but does not independently verify OpenPGP.
-TLS/upstream checksums and trusted administrative transfers are the stated trust
-model. No evidence certifies arbitrary offline Cargo dependencies, OS SDKs, ancient
+The pending 0.7.0 branch authenticates toolchain manifest signatures under the
+pinned Rust release key; see [SIGNATURES.md](SIGNATURES.md). Bootstrap installers,
+crates and release discovery remain outside that guarantee. TLS/upstream checksums
+and trusted administrative transfers remain necessary. No evidence certifies arbitrary offline Cargo dependencies, OS SDKs, ancient
 pre-v2 Rustup releases, hostile filesystems, production configuration or globally
 atomic in-flight group switching. Use the [current gates](RELEASE-0.1.0-PLAN.md) and
 [dated evidence](evals/2026-11-11-rustup-lifecycle.md), not a blanket coverage claim.

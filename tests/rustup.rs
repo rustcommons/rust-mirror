@@ -10,6 +10,7 @@ fn config(toolchain: &str) -> Config {
         rustup_version: "1.28.2".into(),
         max_download_bytes: 10_000_000,
         selections: vec![Selection {
+            allow_unsigned_manifest: true,
             name: "test".into(),
             toolchain: toolchain.into(),
             hosts: vec![HOST.into()],
@@ -120,7 +121,7 @@ fn bad_installer_hash_budget_nested_output_and_bad_promotion_refuse() {
 fn promote_only_an_existing_dated_channel_preserving_original_metadata() {
     let t = tempfile::tempdir().unwrap();
     let mut f = source();
-    for suffix in ["", ".sha256", ".asc"] {
+    for suffix in ["", ".sha256"] {
         let data = f.files[&format!("{ORIGIN}dist/channel-rust-1.90.0.toml{suffix}")].clone();
         f.files.insert(
             format!("{ORIGIN}dist/2025-09-18/channel-rust-stable.toml{suffix}"),
@@ -144,7 +145,7 @@ fn promote_only_an_existing_dated_channel_preserving_original_metadata() {
         &f,
     )
     .unwrap();
-    for suffix in ["", ".sha256", ".asc"] {
+    for suffix in ["", ".sha256"] {
         assert_eq!(
             fs::read(new.join(format!("dist/channel-rust-stable.toml{suffix}"))).unwrap(),
             fs::read(
@@ -205,10 +206,6 @@ fn minor_alias_chooses_highest_selected_stable_patch_and_retains_exact_versions(
     f.files.insert(
         format!("{ORIGIN}dist/channel-rust-1.90.1.toml.sha256"),
         hash(body.as_bytes()).into_bytes(),
-    );
-    f.files.insert(
-        format!("{ORIGIN}dist/channel-rust-1.90.1.toml.asc"),
-        b"original fixture signature".to_vec(),
     );
     for (key, data) in f.files.clone() {
         if key.contains("dist/2025-09-18/") {

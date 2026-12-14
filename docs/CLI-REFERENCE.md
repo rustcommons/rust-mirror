@@ -488,7 +488,7 @@ Unknown sizes can cause a later refusal rather than exposing a completed tree.
 
 Inventory schemas 1/2/3 are generated file/data descriptions, not cryptographic
 signatures. Hashes detect mismatched bytes, not an administrator replacing a whole
-inventory/plan. Retained upstream OpenPGP signatures are not independently checked.
+inventory/plan. Toolchain manifest signatures are independently checked on this branch; see [SIGNATURES.md](SIGNATURES.md).
 Use trusted private local parents/transfers; hostile concurrent changes, NFS/shared
 multi-machine caches and power-loss durability are not certified.
 
@@ -690,3 +690,14 @@ inputs remain readable. Old prune previews require regeneration. Keep protocol 1
 structured `keep_sources` explains lock/manual/pinned protection. A validated
 completed run with no mirror is `pruned`, so a second prune does not mistake it for
 paused work. Private workspaces remain intact. No remote pruning is added.
+
+## Manifest signature policy
+
+The pending 0.7.0 feature on this branch verifies toolchain manifest signatures
+before trusting their hashes, with primary fingerprint
+`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
+bootstrap installers, crates.io metadata or release discovery. See
+[SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
+`--allow-unsigned-manifest` and per-selection configuration, old-cache and online
+repair behavior, public API changes and the temporary dependency merge gate.
+Published 0.6.1 retains its earlier behavior.

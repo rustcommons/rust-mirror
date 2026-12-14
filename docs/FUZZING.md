@@ -1,8 +1,7 @@
 # Parser fuzzing
 
 The independent [fuzz workspace](../fuzz/Cargo.toml) is unpublished and excluded
-from the distributed crate by the root package's explicit include list. The shipped
-crate's manifest, lock and dependency graph are unchanged. The owner approved
+from the distributed crate by the root package's explicit include list. The fuzz-only dependencies do not enter the shipped graph. The owner approved
 libfuzzer-sys and its arbitrary dependency for fuzzing only on 2026-11-17.
 
 | Target | Production entry points / scope | Small seed sources |
@@ -17,7 +16,8 @@ libfuzzer-sys and its arbitrary dependency for fuzzing only on 2026-11-17.
 
 Seeds are small synthetic variants of those tests, not copyrighted archive payloads
 or credentials. The in-memory index source refuses other crate names; the channel
-source supplies the matching checksum/signature and refuses all other requests.
+source supplies the matching checksum and an explicit unsigned-fixture opt-out,
+while the separate OpenPGP target exercises real signature parsing.
 Targets neither access upstream nor resolve environment credentials. Inventory
 checks use a disposable temporary directory, removed on every iteration. No target
 publishes, runs external Cargo, or writes to user homes. Invalid input is normally a
@@ -60,7 +60,7 @@ engine budgets shared among targets, not 300/1800 seconds for each target.
 [The builder](../.clusterfuzzlite/Dockerfile) is digest-pinned, contains the dated
 nightly/cargo-fuzz, and builds with address sanitizer through
 [build.sh](../.clusterfuzzlite/build.sh). The script freezes the fuzz lock, includes
-per-target options and zipped seeds, and exports all seven executables. Upstream
+per-target options and zipped seeds, and exports all eight executables. Upstream
 ClusterFuzzLite engine actions are SHA-pinned; their internal runtime images remain
 managed by that upstream action, a transitive supply-chain limit. Crash artifacts
 are retained by ClusterFuzzLite. SARIF is uploaded from cifuzz-sarif/results.sarif
@@ -72,3 +72,8 @@ remain run artifacts, and reviewed small seeds live in Git.
 References: [official Rust integration](https://google.github.io/clusterfuzzlite/build-integration/rust-lang/),
 [GitHub Actions modes](https://google.github.io/clusterfuzzlite/running-clusterfuzzlite/github_actions/),
 [Scorecard check definitions](https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md).
+
+The `openpgp` target feeds bounded arbitrary bytes to the pinned public-key and
+armored detached-signature parsers. Seeds include the official Rust certificate,
+a real historical Rust signature and malformed armor. It uses no keyserver or
+external process. Signature policy/binding tests also exercise genuine test keys.

@@ -46,6 +46,9 @@ pub struct Report {
 #[derive(Debug, Serialize)]
 /// Frozen identity of one selection in a synchronization report.
 pub struct SelectionStatus {
+    /// Per-manifest authentication result and the explicitly recorded opt-out.
+    pub verification: Option<crate::signatures::ManifestVerification>,
+
     /// Configuration selection label.
     pub name: String,
     /// Originally requested selector, which may be a moving channel.
@@ -335,10 +338,11 @@ fn named(names: &[&str]) -> BTreeSet<PathBuf> {
     names.iter().map(PathBuf::from).collect()
 }
 fn plan_hash(p: &Plan) -> Result<String> {
-    Ok(sha256(toml::to_string_pretty(p)?.as_bytes()))
+    super::plan_identity(p)
 }
 fn record(p: &Plan) -> ToolchainRecord {
     ToolchainRecord {
+        verification: p.verification.clone(),
         selection: p.selection.clone(),
         release: p.resolved_release.clone(),
         date: p.date.clone(),
@@ -362,7 +366,9 @@ fn checked_total(input: &Input) -> Result<u64> {
 fn preflight(plans: &[ResolvedPlan], old: Option<&Input>, budget: u64) -> Result<bool> {
     let mut desired = BTreeMap::new();
     let mut records = old.map(|i| i.records.clone()).unwrap_or_default();
-    let mut unchanged = old.is_some();
+    // Repaired sidecars live only in private storage, not in the old mirror.
+    // Materialize a new generation even when its requested closure is identical.
+    let mut unchanged = old.is_some_and(|i| i.files.values().all(|e| e._cache.is_none()));
     for resolved in plans {
         let p = &resolved.plan;
         let r = record(p);
@@ -437,6 +443,7 @@ fn result(
             frozen: plans
                 .iter()
                 .map(|p| SelectionStatus {
+                    verification: p.plan.verification.clone(),
                     name: p.plan.selection.name.clone(),
                     requested: p.plan.selection.toolchain.clone(),
                     pinned_toolchain: p.plan.pinned_toolchain.clone(),
@@ -494,7 +501,7 @@ pub fn run_forced(
             if prior.starts_with(&target) || target.starts_with(&prior) {
                 return Err("force output and previous mirror must not overlap".into());
             }
-            collection::read_input(previous)?;
+            collection::read_input_with_source(previous, source)?;
         }
         let guard = lock(output)?;
         // Validate the full destructive scope before deleting anything. Never follow
@@ -610,7 +617,9 @@ fn run_inner(
     } else {
         "start new mirror"
     })?;
-    let old = previous.map(collection::read_input).transpose()?;
+    let old = previous
+        .map(|p| collection::read_input_with_source(p, source))
+        .transpose()?;
     if old
         .as_ref()
         .is_some_and(|i| i.rustup != config.rustup_version)
@@ -670,7 +679,7 @@ fn run_inner(
         children(&plan_root, &allowed_indices)?;
         let mut plans = Vec::new();
         for (index, selected) in config.selections.iter().enumerate() {
-            let p = super::load_plan(&plan_root.join(index.to_string()))?;
+            let p = super::load_plan_with_source(&plan_root.join(index.to_string()), source)?;
             if p.plan.selection != *selected
                 || p.plan.rustup_version != config.rustup_version
                 || p.plan.max_download_bytes != config.max_download_bytes
@@ -859,11 +868,16 @@ fn run_inner(
         inputs.push(mirror);
     }
     stage("verify and assemble generation")?;
-    let (inventory, files) = collection::prepare(&inputs, previous, config.max_download_bytes)?;
+    let (inventory, files) =
+        collection::prepare(&inputs, previous, config.max_download_bytes, source)?;
     let completed = output.join("mirror");
     let status = if exists(&completed)? {
-        collection::read_input(&completed)?;
-        if read_inventory(&completed)? != inventory {
+        let authenticated = collection::read_input(&completed)?;
+        let mut actual = read_inventory(&completed)?;
+        // Pre-feature inventories have no derived evidence. Recompute it without
+        // rewriting a completed generation or changing any original proof bytes.
+        actual.toolchains = authenticated.records;
+        if actual != inventory {
             return Err(
                 "completed sync generation differs from frozen run; refusing overwrite".into(),
             );
@@ -985,5 +999,93 @@ mod lock_lifetime_tests {
             .expect("completed sync must unlock before closing its own descriptor");
         drop(next);
         drop(inherited);
+    }
+}
+
+#[cfg(test)]
+mod signature_repair_tests {
+    use super::*;
+    struct Metadata;
+    impl crate::Source for Metadata {
+        fn fetch(&self, url: &str, output: &mut dyn std::io::Write, _: u64) -> Result<()> {
+            let manifest = include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml");
+            let bytes = if url.ends_with(".toml.asc") {
+                include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml.asc").to_vec()
+            } else if url.ends_with(".toml") {
+                manifest.to_vec()
+            } else if url.contains("channel-rust-") {
+                sha256(manifest).into_bytes()
+            } else {
+                "0".repeat(64).into_bytes()
+            };
+            output.write_all(&bytes)?;
+            Ok(())
+        }
+    }
+    #[test]
+    fn repaired_previous_sidecar_requires_a_new_generation_even_with_identical_closure() {
+        let config = Config::parse(
+            r#"schema=1
+rustup_version="1.28.2"
+[[selections]]
+name="signed"
+toolchain="1.40.0"
+hosts=["x86_64-unknown-linux-gnu"]
+profile="minimal"
+"#,
+        )
+        .unwrap();
+        let plan = super::super::resolve(&config, "signed", &Metadata).unwrap();
+        let cache = std::sync::Arc::new(tempfile::tempdir().unwrap());
+        let mut files: BTreeMap<String, collection::Entry> = plan
+            .plan
+            .artifacts
+            .iter()
+            .map(|a| {
+                (
+                    a.path.clone(),
+                    collection::Entry {
+                        source: PathBuf::from(&a.path),
+                        _cache: None,
+                        bytes: 0,
+                        sha256: a.sha256.clone(),
+                    },
+                )
+            })
+            .collect();
+        for (path, data) in super::super::snapshot_metadata(&plan).unwrap() {
+            files.insert(
+                path.clone(),
+                collection::Entry {
+                    source: PathBuf::from(&path),
+                    _cache: None,
+                    bytes: data.len() as u64,
+                    sha256: sha256(data),
+                },
+            );
+        }
+        let mut previous = Input {
+            rustup: config.rustup_version.clone(),
+            records: vec![record(&plan.plan)],
+            files,
+            identity: "0".repeat(64),
+        };
+        assert!(preflight(
+            std::slice::from_ref(&plan),
+            Some(&previous),
+            config.max_download_bytes
+        )
+        .unwrap());
+        let entry = previous
+            .files
+            .iter_mut()
+            .find(|(path, _)| path.ends_with(".asc"))
+            .unwrap()
+            .1;
+        entry._cache = Some(cache);
+        assert!(
+            !preflight(&[plan], Some(&previous), config.max_download_bytes).unwrap(),
+            "returning the old generation would lose the repaired sidecar"
+        );
     }
 }

@@ -57,6 +57,7 @@ fn make(
         rustup_version: rustup.into(),
         max_download_bytes: BUDGET,
         selections: vec![Selection {
+            allow_unsigned_manifest: true,
             name: name.into(),
             toolchain: selector.into(),
             hosts: vec![HOST.into()],

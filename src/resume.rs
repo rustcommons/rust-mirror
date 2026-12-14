@@ -2,7 +2,7 @@
 use crate::workspace_lock::WorkspaceLock;
 use crate::{
     selection::{Artifact, Plan},
-    sha256, Result, Source, ARTIFACT_LIMIT, ORIGIN,
+    Result, Source, ARTIFACT_LIMIT, ORIGIN,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -273,7 +273,7 @@ impl Session {
         let root = output.join(".download");
         let state = State {
             schema: 1,
-            plan_sha256: sha256(toml::to_string_pretty(plan)?.as_bytes()),
+            plan_sha256: crate::selection::plan_identity(plan)?,
         };
         if resume {
             directory(&root)?;

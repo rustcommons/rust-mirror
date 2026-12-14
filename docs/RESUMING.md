@@ -75,7 +75,7 @@ for a large mirror because existence alone does not prove integrity.
   remain disabled. A server unable to supply valid ranges falls back only for
   `200`/`416`; protocol errors are reported explicitly.
 - This is per-output resume, not a global/shared artifact cache, retention/pruning,
-  channel update, independent signature verification or resumable upload feature.
+  channel update, signature freshness service or resumable upload feature.
 
 ## Validation
 
@@ -92,3 +92,14 @@ It interrupts its own official-origin downloader, seeds the other archives from
 verified baseline bytes, resumes the interrupted transfer and compares every
 completed file/inventory hash. It does not repeat installation tests, install
 system tools, write to Nexus or change the user's Rustup/Cargo homes.
+
+## Manifest authentication on replay
+
+The pending 0.7.0 feature on this branch verifies toolchain manifest signatures
+before trusting their hashes, with primary fingerprint
+`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
+bootstrap installers, crates.io metadata or release discovery. See
+[SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
+`--allow-unsigned-manifest` and per-selection configuration, old-cache and online
+repair behavior, public API changes and the temporary dependency merge gate.
+Published 0.6.1 retains its earlier behavior.

@@ -19,6 +19,9 @@ const FILE_LIMIT: usize = 4096;
 #[serde(deny_unknown_fields)]
 /// One retained selection/release in a combined generation.
 pub struct ToolchainRecord {
+    /// Authentication evidence for this original manifest, always revalidated.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verification: Option<crate::signatures::ManifestVerification>,
     /// Original named selection and its platforms/components.
     pub selection: Selection,
     /// Resolved full numeric compiler release.
@@ -49,6 +52,7 @@ pub struct CollectionSnapshot {
 #[derive(Clone)]
 pub(super) struct Entry {
     pub(super) source: PathBuf,
+    pub(super) _cache: Option<std::sync::Arc<tempfile::TempDir>>,
     pub(super) sha256: String,
     pub(super) bytes: u64,
 }
@@ -70,15 +74,29 @@ pub(super) fn rolling(path: &str) -> bool {
     })
 }
 pub(super) fn read_input(root: &Path) -> Result<Input> {
+    read_input_inner(root, None)
+}
+pub(super) fn read_input_with_source(root: &Path, source: &impl crate::Source) -> Result<Input> {
+    let cache = std::sync::Arc::new(tempfile::tempdir()?);
+    let mut input = read_input_inner(root, Some((source, cache.path())))?;
+    for entry in input.files.values_mut() {
+        if entry.source.starts_with(cache.path()) {
+            entry._cache = Some(cache.clone());
+        }
+    }
+    Ok(input)
+}
+fn read_input_inner(root: &Path, repair: Option<(&dyn crate::Source, &Path)>) -> Result<Input> {
     let raw = read_file(&root.join("snapshot.toml"), INVENTORY_LIMIT)?;
     let value: toml::Value = toml::from_str(std::str::from_utf8(&raw)?)?;
-    let (rustup, records, files) =
+    let (rustup, mut records, files) =
         match value.get("schema").and_then(toml::Value::as_integer) {
             Some(2) => {
                 let s: SelectionSnapshot = toml::from_str(std::str::from_utf8(&raw)?)?;
                 (
                     s.rustup_version,
                     vec![ToolchainRecord {
+                        verification: s.verification,
                         selection: s.selection,
                         release: s.release,
                         date: s.date,
@@ -125,11 +143,95 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
         entries.insert(
             item.path.clone(),
             Entry {
+                _cache: None,
                 source: root.join(item.path),
                 sha256: item.sha256,
                 bytes: item.bytes,
             },
         );
+    }
+    // Before validating the old tree, repair only absent signature sidecars into
+    // private storage. A claimed old hash/length must still match exactly.
+    for record in &records {
+        let spec = Toolchain::parse(&record.selection.toolchain)?;
+        let path = format!("dist/{}/channel-rust-{}.toml", record.date, spec.channel);
+        let name = format!("{path}.asc");
+        let missing = match entries.get(&name) {
+            Some(entry) => !entry.source.try_exists()?,
+            None => true,
+        };
+        if missing {
+            expected.remove(&PathBuf::from(&name));
+            if let Some((source, cache)) = repair.filter(|_| {
+                !record.verification.as_ref().is_some_and(|v| {
+                    v.result == crate::signatures::VerificationResult::AllowedUnsigned
+                })
+            }) {
+                let manifest = read_file(
+                    &entries
+                        .get(&path)
+                        .ok_or("missing original manifest")?
+                        .source,
+                    METADATA_LIMIT,
+                )?;
+                let signature = crate::signatures::fetch(
+                    source,
+                    &path,
+                    &manifest,
+                    record.selection.allow_unsigned_manifest,
+                )?;
+                if !signature.is_empty() {
+                    let digest = sha256(&signature);
+                    if entries.get(&name).is_some_and(|old| {
+                        old.sha256 != digest || old.bytes != signature.len() as u64
+                    }) {
+                        return Err(crate::signatures::invalid(
+                            "refetched signature differs from old inventory",
+                        ));
+                    }
+                    let cached = cache.join(&digest);
+                    if !cached.try_exists()? {
+                        super::write_new(&cached, &signature)?;
+                    }
+                    entries.insert(
+                        name,
+                        Entry {
+                            source: cached,
+                            sha256: digest,
+                            bytes: signature.len() as u64,
+                            _cache: None,
+                        },
+                    );
+                } else {
+                    entries.remove(&name);
+                }
+            } else if record.selection.allow_unsigned_manifest {
+                entries.remove(&name);
+            } else {
+                return Err(crate::signatures::invalid(
+                    "missing manifest .asc; use online assembly/resume to refetch",
+                ));
+            }
+        }
+    }
+    let mut missing_alias_claims = BTreeMap::new();
+    if repair.is_some() {
+        let missing: Vec<_> = entries
+            .iter()
+            .filter(|(name, entry)| {
+                name.rsplit('/')
+                    .next()
+                    .is_some_and(|n| n.starts_with("channel-rust-") && n.ends_with(".toml.asc"))
+                    && !entry.source.exists()
+            })
+            .map(|(name, _)| name.clone())
+            .collect();
+        for name in missing {
+            expected.remove(&PathBuf::from(&name));
+            if let Some(entry) = entries.remove(&name) {
+                missing_alias_claims.insert(name, entry);
+            }
+        }
     }
     crate::resume::validate_tree(root, &expected)?;
     for entry in entries.values() {
@@ -139,7 +241,7 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
             return Err("input snapshot bytes differ from its inventory".into());
         }
     }
-    for record in &records {
+    for record in &mut records {
         record.selection.validate()?;
         let spec = Toolchain::parse(&record.selection.toolchain)?;
         // Historical moving-channel records bind to dated metadata, never today's root alias.
@@ -151,20 +253,42 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
                 "missing dated toolchain manifest",
             )
         })?;
-        let hash = entries.get(&format!("{path}.sha256")).ok_or_else(|| {
-            crate::Error::new(
-                crate::ErrorKind::Integrity,
-                "missing dated manifest checksum",
-            )
-        })?;
-        if !entries.contains_key(&format!("{path}.asc")) {
-            return Err(crate::Error::new(
-                crate::ErrorKind::Integrity,
-                "missing original signature file",
-            )
-            .into());
-        }
+        let hash = entries
+            .get(&format!("{path}.sha256"))
+            .ok_or_else(|| {
+                crate::Error::new(
+                    crate::ErrorKind::Integrity,
+                    "missing dated manifest checksum",
+                )
+            })?
+            .clone();
         let bytes = read_file(&manifest.source, METADATA_LIMIT)?;
+        let signature = if let Some(entry) = entries.get(&format!("{path}.asc")) {
+            let data = read_file(&entry.source, 64 * 1024)?;
+            if data.is_empty() {
+                return Err(crate::signatures::invalid(
+                    "empty stored manifest signature",
+                ));
+            }
+            data
+        } else {
+            Vec::new()
+        };
+        let evidence = crate::signatures::verify(
+            &bytes,
+            &signature,
+            record.selection.allow_unsigned_manifest,
+        )?;
+        if record
+            .verification
+            .as_ref()
+            .is_some_and(|claimed| claimed != &evidence)
+        {
+            return Err(crate::signatures::invalid(
+                "stored manifest verification claim differs from original bytes",
+            ));
+        }
+        record.verification = Some(evidence);
         if checksum(&read_file(&hash.source, 4096)?)? != sha256(&bytes) {
             return Err(crate::Error::new(
                 crate::ErrorKind::Integrity,
@@ -175,7 +299,7 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
         let metadata = super::Metadata {
             manifest: bytes.clone(),
             checksum: read_file(&hash.source, 4096)?,
-            signature: read_file(&entries[&format!("{path}.asc")].source, 64 * 1024)?,
+            signature,
             bootstraps: record
                 .selection
                 .hosts
@@ -230,6 +354,78 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
             .into());
         }
     }
+    // Alias metadata has identical original manifest bytes. Reuse an authenticated
+    // original signature for missing aliases; never fetch today's moving channel.
+    if repair.is_some() {
+        let originals: Vec<_> = records
+            .iter()
+            .filter_map(|record| {
+                let spec = Toolchain::parse(&record.selection.toolchain).ok()?;
+                let path = format!("dist/{}/channel-rust-{}.toml", record.date, spec.channel);
+                Some((
+                    entries.get(&path)?.sha256.clone(),
+                    entries.get(&format!("{path}.asc"))?.clone(),
+                ))
+            })
+            .collect();
+        let aliases: Vec<_> = entries
+            .iter()
+            .filter(|(name, _)| {
+                name.rsplit('/')
+                    .next()
+                    .is_some_and(|n| n.starts_with("channel-rust-") && n.ends_with(".toml"))
+            })
+            .map(|(name, entry)| (name.clone(), entry.sha256.clone()))
+            .collect();
+        for (name, manifest_hash) in aliases {
+            let signature_name = format!("{name}.asc");
+            if let std::collections::btree_map::Entry::Vacant(slot) = entries.entry(signature_name)
+            {
+                if let Some((_, signature)) =
+                    originals.iter().find(|(hash, _)| hash == &manifest_hash)
+                {
+                    if missing_alias_claims.get(slot.key()).is_some_and(|old| {
+                        old.sha256 != signature.sha256 || old.bytes != signature.bytes
+                    }) {
+                        return Err(crate::signatures::invalid(
+                            "repaired alias signature differs from old inventory",
+                        ));
+                    }
+                    slot.insert(signature.clone());
+                }
+            }
+        }
+    }
+    for (name, entry) in &entries {
+        if name
+            .rsplit('/')
+            .next()
+            .is_some_and(|n| n.starts_with("channel-rust-") && n.ends_with(".toml"))
+        {
+            let manifest = read_file(&entry.source, METADATA_LIMIT)?;
+            if let Some(signature) = entries.get(&format!("{name}.asc")) {
+                let signature = read_file(&signature.source, 64 * 1024)?;
+                if signature.is_empty() {
+                    return Err(crate::signatures::invalid("empty alias manifest signature"));
+                }
+                crate::signatures::verify(&manifest, &signature, false)?;
+            } else if !records.iter().any(|r| {
+                r.selection.allow_unsigned_manifest
+                    && Toolchain::parse(&r.selection.toolchain).is_ok_and(|spec| {
+                        entries
+                            .get(&format!(
+                                "dist/{}/channel-rust-{}.toml",
+                                r.date, spec.channel
+                            ))
+                            .is_some_and(|original| original.sha256 == entry.sha256)
+                    })
+            }) {
+                return Err(crate::signatures::invalid(
+                    "unsigned manifest alias lacks recorded opt-out",
+                ));
+            }
+        }
+    }
     // A replacement root channel is a complete original triplet, never mixed metadata.
     for channel in ["stable", "beta", "nightly"] {
         let path = format!("dist/channel-rust-{channel}.toml");
@@ -240,7 +436,15 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
         ];
         let present = names.iter().filter(|p| entries.contains_key(*p)).count();
         if present != 0 {
-            if present != 3 {
+            let unsigned = records.iter().any(|r| {
+                r.selection.allow_unsigned_manifest
+                    && Toolchain::parse(&r.selection.toolchain).is_ok_and(|s| s.channel == channel)
+                    && entries
+                        .get(&format!("dist/{}/channel-rust-{channel}.toml", r.date))
+                        .zip(entries.get(&path))
+                        .is_some_and(|(a, b)| a.sha256 == b.sha256)
+            });
+            if present != 3 && !(present == 2 && unsigned && !entries.contains_key(&names[2])) {
                 return Err(crate::Error::new(
                     crate::ErrorKind::Integrity,
                     "incomplete moving-channel metadata triplet",
@@ -374,7 +578,10 @@ pub(super) fn read_input(root: &Path) -> Result<Input> {
                     )
                 })?;
                 if checksum(&read_file(&side.source, 4096)?)? != original.sha256
-                    || !entries.contains_key(&format!("{name}.asc"))
+                    || (!entries.contains_key(&format!("{name}.asc"))
+                        && !records
+                            .iter()
+                            .any(|r| r.release == full && r.selection.allow_unsigned_manifest))
                 {
                     return Err("invalid numeric alias metadata triplet".into());
                 }
@@ -418,6 +625,33 @@ pub fn assemble(
     output: &Path,
     max_bytes: u64,
 ) -> Result<PathBuf> {
+    assemble_inner(inputs, previous, output, max_bytes, None)
+}
+/// Assemble a new generation, refetching only missing manifest signatures from
+/// the fixed official origin. Original input trees remain immutable.
+pub fn assemble_with_source(
+    inputs: &[PathBuf],
+    previous: Option<&Path>,
+    output: &Path,
+    max_bytes: u64,
+    source: &impl crate::Source,
+) -> Result<PathBuf> {
+    let cache = tempfile::tempdir()?;
+    assemble_inner(
+        inputs,
+        previous,
+        output,
+        max_bytes,
+        Some((source, cache.path())),
+    )
+}
+fn assemble_inner(
+    inputs: &[PathBuf],
+    previous: Option<&Path>,
+    output: &Path,
+    max_bytes: u64,
+    repair: Option<(&dyn crate::Source, &Path)>,
+) -> Result<PathBuf> {
     if inputs.is_empty()
         || inputs.len() > 32
         || max_bytes == 0
@@ -443,7 +677,7 @@ pub fn assemble(
             return Err("output must not be inside an input snapshot".into());
         }
     }
-    let (inventory, files) = prepare(inputs, previous, max_bytes)?;
+    let (inventory, files) = prepare_inner(inputs, previous, max_bytes, repair)?;
     fs::create_dir(output)?;
     let staging = tempfile::Builder::new()
         .prefix(".assembling-")
@@ -462,6 +696,23 @@ pub(super) fn prepare(
     inputs: &[PathBuf],
     previous: Option<&Path>,
     max_bytes: u64,
+    source: &impl crate::Source,
+) -> Result<(CollectionSnapshot, BTreeMap<String, Entry>)> {
+    let cache = std::sync::Arc::new(tempfile::tempdir()?);
+    let (inventory, mut files) =
+        prepare_inner(inputs, previous, max_bytes, Some((source, cache.path())))?;
+    for entry in files.values_mut() {
+        if entry.source.starts_with(cache.path()) {
+            entry._cache = Some(cache.clone());
+        }
+    }
+    Ok((inventory, files))
+}
+fn prepare_inner(
+    inputs: &[PathBuf],
+    previous: Option<&Path>,
+    max_bytes: u64,
+    repair: Option<(&dyn crate::Source, &Path)>,
 ) -> Result<(CollectionSnapshot, BTreeMap<String, Entry>)> {
     if inputs.is_empty()
         || inputs.len() > 32
@@ -472,10 +723,10 @@ pub(super) fn prepare(
             crate::Error::new(crate::ErrorKind::Budget, "invalid collection input/budget").into(),
         );
     }
-    let old = previous.map(read_input).transpose()?;
+    let old = previous.map(|p| read_input_inner(p, repair)).transpose()?;
     let sources: Vec<_> = inputs
         .iter()
-        .map(|p| read_input(p))
+        .map(|p| read_input_inner(p, repair))
         .collect::<Result<_>>()?;
     let rustup = sources[0].rustup.clone();
     let mut files = BTreeMap::new();

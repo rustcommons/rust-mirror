@@ -606,7 +606,7 @@ Rustup downgrade: keep pinned toolchains or plan a supported reinstall/rollback.
 - Coverage is selected modern distributions, not every historical/custom toolchain,
   unavailable nightly component or every Rustup selector spelling.
 - Trust is HTTPS/upstream hashes plus trusted administrative inventories. Original
-  OpenPGP files are retained, not independently verified.
+  Toolchain manifest OpenPGP files are retained and verified; bootstrap checksums are outside this guarantee.
 - Execution proof covers four hosts and the exact recorded versions. Other advertised
   architectures/musl hosts remain unqualified.
 - Actual server proof used isolated legacy OSS 3.76.1-01, not a production deployment
@@ -714,3 +714,14 @@ Git/path/workspace entries are reported, never mirrored; provision those sources
 independently for client builds. See [formats, refusals and client evidence](LOCK-IMPORT.md).
 This feature ships in 0.5.0 and is absent from 0.4.0. See the
 [publication record](evals/2026-11-13-publication-0.5.0.md) for bounded installed evidence.
+
+## Toolchain manifest authentication
+
+The pending 0.7.0 feature on this branch verifies toolchain manifest signatures
+before trusting their hashes, with primary fingerprint
+`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
+bootstrap installers, crates.io metadata or release discovery. See
+[SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
+`--allow-unsigned-manifest` and per-selection configuration, old-cache and online
+repair behavior, public API changes and the temporary dependency merge gate.
+Published 0.6.1 retains its earlier behavior.

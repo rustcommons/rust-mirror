@@ -63,9 +63,10 @@ pub(super) fn prepare(
             clean.push(arg);
         }
     }
-    let command = clean.first().and_then(|v| v.to_str()).unwrap_or("");
+    let mut command_args = clean.iter().filter(|v| *v != "--allow-unsigned-manifest");
+    let command = command_args.next().and_then(|v| v.to_str()).unwrap_or("");
     let network_command = if command == "crates" {
-        clean.get(1).and_then(|v| v.to_str()).unwrap_or("")
+        command_args.next().and_then(|v| v.to_str()).unwrap_or("")
     } else {
         command
     };
@@ -81,6 +82,7 @@ pub(super) fn prepare(
             "sync",
             "list",
             "fetch",
+            "assemble",
             "rustup",
             "fetch-toolchain",
             "publish",
@@ -244,7 +246,8 @@ pub(super) fn command(args: &[std::ffi::OsString]) -> String {
                 "--proxy-from-env"
                 | "--proxy-password-stdin"
                 | "--estimate-sizes"
-                | "--cancel-stdin",
+                | "--cancel-stdin"
+                | "--allow-unsigned-manifest",
             ) => {}
             Some(name) if crate_namespace => {
                 return match name {

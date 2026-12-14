@@ -49,8 +49,8 @@ rust-mirror rustup --snapshot MIRROR --version VERSION --output NEW_DIRECTORY [-
 rust-mirror assemble --snapshot MIRROR [--snapshot MIRROR ...] [--previous MIRROR] --output NEW_DIRECTORY [--max-bytes BYTES]
 rust-mirror fetch-toolchain --release VERSION --host x86_64-unknown-linux-gnu --rustup-version VERSION --output NEW_DIRECTORY
 
-Choose versions, hosts, components and targets in saved TOML selections. Plan reads metadata only; fetch replays a frozen plan. The legacy fetch-toolchain route remains minimal Linux only. Crate registry commands are experimental; see crates --help. Upstream network flags: --proxy URL | --proxy-from-env, --no-proxy LIST, --proxy-username-env NAME, --proxy-password-env NAME | --proxy-password-stdin, --extra-ca-file PEM, --connect-timeout SECONDS, --read-timeout SECONDS, --network-config FILE. Plan/sync accept --estimate-sizes.";
-fn legacy(args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
+Choose versions, hosts, components and targets in saved TOML selections. Plan reads metadata only; fetch replays a frozen plan. The legacy fetch-toolchain route remains minimal Linux only. Crate registry commands are experimental; see crates --help. Upstream network flags: --proxy URL | --proxy-from-env, --no-proxy LIST, --proxy-username-env NAME, --proxy-password-env NAME | --proxy-password-stdin, --extra-ca-file PEM, --connect-timeout SECONDS, --read-timeout SECONDS, --network-config FILE. Plan/sync accept --estimate-sizes. Toolchain list/plan/sync/fetch-toolchain accept --allow-unsigned-manifest for missing signatures on unsigned historical manifests only; the opt-out is recorded.";
+fn legacy(args: impl Iterator<Item = std::ffi::OsString>, allow_unsigned: bool) -> Result<()> {
     let mut args = args;
     let mut values = BTreeMap::new();
     while let Some(key) = args.next() {
@@ -72,6 +72,7 @@ fn legacy(args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
             .map_err(|_| "version/host must be UTF-8")?)
     };
     let options = Options {
+        allow_unsigned_manifest: allow_unsigned,
         release: text("--release")?,
         host: text("--host")?,
         rustup_version: text("--rustup-version")?,
@@ -103,13 +104,29 @@ fn run(args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
     let (args, _reset) = network_options::prepare(args)?;
     run_prepared(args.into_iter())
 }
-fn run_prepared(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
+fn run_prepared(args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
     use crate::selection;
+    let mut allow_unsigned = false;
+    let mut filtered = Vec::new();
+    for arg in args {
+        if arg == "--allow-unsigned-manifest" {
+            if allow_unsigned {
+                return Err("duplicate --allow-unsigned-manifest".into());
+            }
+            allow_unsigned = true;
+        } else {
+            filtered.push(arg);
+        }
+    }
+    let mut args = filtered.into_iter();
     let command = args
         .next()
         .unwrap_or_else(|| "--help".into())
         .into_string()
         .map_err(|_| "command must be UTF-8")?;
+    if allow_unsigned && !["list", "plan", "sync", "fetch-toolchain"].contains(&command.as_str()) {
+        return Err("--allow-unsigned-manifest is a list/plan/sync/fetch-toolchain policy; fetch and publication use the recorded inventory policy".into());
+    }
     if command == "crates" {
         return self::crates::run(args);
     }
@@ -118,7 +135,7 @@ fn run_prepared(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()
         return Ok(());
     }
     if command == "fetch-toolchain" {
-        return legacy(args);
+        return legacy(args, allow_unsigned);
     }
     if command == "--version" || command == "-V" {
         output!("rust-mirror {}", env!("CARGO_PKG_VERSION"))?;
@@ -211,7 +228,7 @@ fn run_prepared(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()
         return prune(args);
     }
     if command == "sync" {
-        return sync(args);
+        return sync(args, allow_unsigned);
     }
     let allowed: &[&str] = match command.as_str() {
         "init" => &["--config"],
@@ -279,7 +296,7 @@ fn run_prepared(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()
                 .get("--host")
                 .map(|v| v.to_str().ok_or("host must be UTF-8"))
                 .transpose()?;
-            let data = selection::catalog(&toolchain, host, &source)?;
+            let data = selection::catalog_with_policy(&toolchain, host, &source, allow_unsigned)?;
             output!("{}", toml::to_string_pretty(&data)?)?;
         }
         "import" => {
@@ -297,7 +314,12 @@ fn run_prepared(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()
         "plan" => {
             let output = path("--output")?;
             new_output(&output)?;
-            let config = selection::Config::read(&path("--config")?)?;
+            let mut config = selection::Config::read(&path("--config")?)?;
+            if allow_unsigned {
+                for selection in &mut config.selections {
+                    selection.allow_unsigned_manifest = true;
+                }
+            }
             let source = network_options::source(config.network.as_ref())?;
             let resolved = selection::resolve(&config, &text("--selection")?, &source)?;
             let sizes = if network_options::estimate() {
@@ -377,8 +399,13 @@ fn assemble(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
         .map(|v| -> Result<u64> { Ok(v.to_str().ok_or("byte count must be UTF-8")?.parse()?) })
         .transpose()?
         .unwrap_or(10 * 1024 * 1024 * 1024);
-    let path =
-        crate::selection::collection::assemble(&inputs, previous.as_deref(), &output, budget)?;
+    let path = crate::selection::collection::assemble_with_source(
+        &inputs,
+        previous.as_deref(),
+        &output,
+        budget,
+        &network_options::source(None)?,
+    )?;
     output!("{}", path.display())?;
     Ok(())
 }
@@ -518,7 +545,7 @@ fn rustup_generation(mut args: impl Iterator<Item = std::ffi::OsString>) -> Resu
     Ok(())
 }
 
-fn sync(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
+fn sync(mut args: impl Iterator<Item = std::ffi::OsString>, allow_unsigned: bool) -> Result<()> {
     let mut values = BTreeMap::new();
     let mut resume = false;
     let mut force = false;
@@ -552,9 +579,14 @@ fn sync(mut args: impl Iterator<Item = std::ffi::OsString>) -> Result<()> {
     if resume && force {
         return Err("--resume and --force are mutually exclusive".into());
     }
-    let config = crate::selection::Config::read(&PathBuf::from(
+    let mut config = crate::selection::Config::read(&PathBuf::from(
         values.remove("--config").ok_or("--config is required")?,
     ))?;
+    if allow_unsigned {
+        for selection in &mut config.selections {
+            selection.allow_unsigned_manifest = true;
+        }
+    }
     let output = PathBuf::from(values.remove("--output").ok_or("--output is required")?);
     let previous = values.remove("--previous").map(PathBuf::from);
     let source = network_options::source(config.network.as_ref())?;

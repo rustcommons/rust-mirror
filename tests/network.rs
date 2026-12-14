@@ -365,7 +365,8 @@ impl Observer for Seen {
     }
 }
 fn config() -> selection::Config {
-    selection::Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{}\"]\nprofile=\"minimal\"",common::HOST)).unwrap()
+    selection::Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]
+allow_unsigned_manifest = true\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{}\"]\nprofile=\"minimal\"",common::HOST)).unwrap()
 }
 #[test]
 fn inspect_connect_auth_trust_chain_head_and_refusals() {
@@ -1029,4 +1030,64 @@ fn registry_index_requests_require_identity() {
 #[test]
 fn phase_zero_index_requests_require_identity() {
     check_index_identity(true);
+}
+
+#[test]
+fn manifest_signature_refusal_is_typed_in_events_and_explicit_opt_out_is_frozen() {
+    let _serial = SERIAL.lock().unwrap_or_else(|p| p.into_inner());
+    let proxy = Proxy::new();
+    let t = tempfile::tempdir().unwrap();
+    let mut cfg = config();
+    cfg.selections[0].allow_unsigned_manifest = false;
+    let file = t.path().join("config.toml");
+    fs::write(&file, toml::to_string(&cfg).unwrap()).unwrap();
+    for allow in [false, true] {
+        let root = t.path().join(if allow { "unsigned" } else { "strict" });
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_rust-mirror"));
+        cmd.args(["--events", "jsonl"]);
+        if allow {
+            cmd.arg("--allow-unsigned-manifest");
+        }
+        cmd.args(["plan", "--config"])
+            .arg(&file)
+            .args(["--selection", &cfg.selections[0].name, "--output"])
+            .arg(&root)
+            .args([
+                "--proxy",
+                &format!("http://{}", proxy.addr),
+                "--proxy-username-env",
+                "FIXTURE_PROXY_USER",
+                "--proxy-password-env",
+                "FIXTURE_PROXY_PASS",
+                "--extra-ca-file",
+            ])
+            .arg(proxy.dir.path().join("ca.pem"))
+            .env("FIXTURE_PROXY_USER", "proxy-user")
+            .env("FIXTURE_PROXY_PASS", "proxy-secret");
+        let output = cmd.output().unwrap();
+        let events: Vec<serde_json::Value> = String::from_utf8(output.stdout)
+            .unwrap()
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert_eq!(
+            output.status.success(),
+            allow,
+            "{:?}; {}",
+            events.last(),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(events.first().unwrap()["command"], "plan");
+        if allow {
+            let plan = selection::load_plan(&root).unwrap().plan;
+            assert!(plan.selection.allow_unsigned_manifest);
+            assert_eq!(
+                plan.verification.unwrap().result,
+                rust_mirror::signatures::VerificationResult::AllowedUnsigned
+            );
+        } else {
+            assert_eq!(events.last().unwrap()["error"]["kind"], "signature");
+            assert!(!root.exists());
+        }
+    }
 }

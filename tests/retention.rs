@@ -53,6 +53,7 @@ fn make(root: &Path, name: &str, release: &str, date: &str, selector: &str) -> P
         retention: None,
         network: None,
         selections: vec![Selection {
+            allow_unsigned_manifest: true,
             name: name.into(),
             toolchain: selector.into(),
             hosts: vec![HOST.into()],
@@ -540,7 +541,7 @@ fn optional_numeric_lookup_capabilities_are_not_lost_to_raw_equivalent() {
     ];
     let mut snapshot: rust_mirror::selection::SelectionSnapshot =
         toml::from_str(std::str::from_utf8(&inventory(&roots[1])).unwrap()).unwrap();
-    for suffix in ["", ".sha256", ".asc"] {
+    for suffix in ["", ".sha256"] {
         let bytes =
             fs::read(roots[1].join(format!("dist/channel-rust-1.90.0.toml{suffix}"))).unwrap();
         let path = format!("dist/channel-rust-1.90.toml{suffix}");
@@ -649,6 +650,9 @@ fn discovery_lists_generations_completed_sync_and_paused_runs_without_writes() {
     // Same synthetic release and bootstrap as Fixture; retain the actual sync layout.
     let mut cfg = cfg;
     cfg.rustup_version = "1.28.2".into();
+    for selection in &mut cfg.selections {
+        selection.allow_unsigned_manifest = true;
+    }
     let complete =
         rust_mirror::selection::sync::run(&cfg, None, &store.join("sync"), false, &Fixture::new())
             .unwrap();

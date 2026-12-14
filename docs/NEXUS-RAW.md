@@ -140,12 +140,13 @@ snapshots from cleanup. Use trusted HTTPS and an internal CA trusted by Python
 and Rustup; do not disable certificate verification. Keep write permissions separate
 from client read access where possible.
 
-Python 3.11+ is needed for the publication helper. Supply `NEXUS_USERNAME` and
+Use the native Rust publisher for manifest authentication. The legacy Python
+helper remains a historical HTTP proof transport, without OpenPGP verification. Supply `NEXUS_USERNAME` and
 `NEXUS_PASSWORD` through your secret manager/environment if authentication is
 required. Do not put passwords into command arguments, URLs, Git or documentation.
 
 ```sh
-python3 scripts/publish_raw.py \
+rust-mirror publish \
   --source ./snapshot-1.90.0/mirror \
   --base-url https://nexus.example.local/repository/rust-toolchains/rust-1.90.0-linux-001
 ```

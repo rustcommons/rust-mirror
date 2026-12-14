@@ -241,3 +241,14 @@ Keep passwords in process-scoped environment variables, or supply the one passwo
 line with `--proxy-password-stdin`; never put values into argv or saved TOML. GUI
 workers construct `ProxyCredentials` directly from their private stdin channel.
 Do not save it with settings or include raw authenticated URLs in diagnostics.
+
+## Manifest sidecars and trust
+
+The pending 0.7.0 feature on this branch verifies toolchain manifest signatures
+before trusting their hashes, with primary fingerprint
+`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
+bootstrap installers, crates.io metadata or release discovery. See
+[SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
+`--allow-unsigned-manifest` and per-selection configuration, old-cache and online
+repair behavior, public API changes and the temporary dependency merge gate.
+Published 0.6.1 retains its earlier behavior.

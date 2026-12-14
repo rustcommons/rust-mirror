@@ -69,3 +69,10 @@ path = "fuzz_targets/inventory.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "openpgp"
+path = "fuzz_targets/openpgp.rs"
+test = false
+doc = false
+bench = false

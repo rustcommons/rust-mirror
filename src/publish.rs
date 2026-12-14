@@ -138,12 +138,33 @@ fn files(root: &Path, destination: &str) -> Result<(u32, Vec<SnapshotFile>, Stri
         {
             return Err("legacy manifest checksum mismatch".into());
         }
-        read(&root.join(format!("{manifest}.asc")), 64 * 1024)?;
+        let signature_path = root.join(format!("{manifest}.asc"));
+        let signature = if signature_path.try_exists()? {
+            let signature = read(&signature_path, 64 * 1024)?;
+            if signature.is_empty() {
+                return Err(crate::signatures::invalid(
+                    "empty stored manifest signature",
+                ));
+            }
+            signature
+        } else {
+            Vec::new()
+        };
+        let evidence = crate::signatures::verify(&data, &signature, s.allow_unsigned_manifest)?;
+        if s.verification
+            .as_ref()
+            .is_some_and(|claimed| claimed != &evidence)
+        {
+            return Err(crate::signatures::invalid(
+                "stored manifest verification claim differs from original bytes",
+            ));
+        }
         let options = crate::Options {
             release: s.release.clone(),
             host: s.host.clone(),
             rustup_version: s.rustup_version.clone(),
             output: PathBuf::new(),
+            allow_unsigned_manifest: s.allow_unsigned_manifest,
         };
         let mut expected = crate::plan(&data, &options)?
             .into_iter()
@@ -157,8 +178,10 @@ fn files(root: &Path, destination: &str) -> Result<(u32, Vec<SnapshotFile>, Stri
             format!("{bootstrap}.sha256"),
             manifest.clone(),
             format!("{manifest}.sha256"),
-            format!("{manifest}.asc"),
         ]);
+        if !signature.is_empty() {
+            required.insert(format!("{manifest}.asc"));
+        }
         if required != map.keys().cloned().collect()
             || expected.iter().any(|(p, h)| map.get(p) != Some(h))
         {

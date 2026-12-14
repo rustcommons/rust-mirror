@@ -10,6 +10,7 @@ fn config() -> Config {
         rustup_version: "1.28.2".into(),
         max_download_bytes: 10 * 1024 * 1024,
         selections: vec![Selection {
+            allow_unsigned_manifest: true,
             name: "dev".into(),
             toolchain: "1.90.0".into(),
             hosts: vec![HOST.into()],
@@ -158,7 +159,7 @@ fn supports_multiple_hosts_and_windows_bootstrap_suffix() {
 #[test]
 fn catalog_reports_aliases_and_unavailable_entries() {
     let source = extended();
-    let catalog = catalog("1.90.0", Some(HOST), &source).unwrap();
+    let catalog = catalog_with_policy("1.90.0", Some(HOST), &source, true).unwrap();
     assert!(catalog.hosts.iter().any(|h| h.name == HOST && h.available));
     assert!(catalog
         .components
@@ -279,7 +280,7 @@ fn imports_project_files_without_guessing_hosts_or_local_builds() {
 #[test]
 fn frozen_moving_channel_has_dated_install_alias() {
     let mut source = extended();
-    for ext in ["toml", "toml.sha256", "toml.asc"] {
+    for ext in ["toml", "toml.sha256"] {
         let data = source.files[&format!("{ORIGIN}dist/channel-rust-1.90.0.{ext}")].clone();
         source
             .files

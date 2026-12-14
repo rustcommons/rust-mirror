@@ -212,8 +212,8 @@ def publisher_fixture(root):
         files[name]=body
     bootstrap=f"rustup/archive/1.28.2/{host}/rustup-init"
     files[bootstrap]=body;files[bootstrap+".sha256"]=h.encode()
-    name="dist/channel-rust-1.90.0.toml";files[name]=manifest.encode();files[name+".sha256"]=hashlib.sha256(manifest.encode()).hexdigest().encode();files[name+".asc"]=b"synthetic signature"
-    inventory=f'schema=1\nrelease="1.90.0"\nhost="{host}"\nrustup_version="1.28.2"\nprofile="minimal"\n'
+    name="dist/channel-rust-1.90.0.toml";files[name]=manifest.encode();files[name+".sha256"]=hashlib.sha256(manifest.encode()).hexdigest().encode()
+    inventory=f'schema=1\nallow_unsigned_manifest=true\nrelease="1.90.0"\nhost="{host}"\nrustup_version="1.28.2"\nprofile="minimal"\n'
     for name,data in files.items():
         path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
         inventory+=f'[[files]]\npath="{name}"\nbytes={len(data)}\nsha256="{hashlib.sha256(data).hexdigest()}"\n'

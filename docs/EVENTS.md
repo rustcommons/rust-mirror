@@ -83,7 +83,7 @@ An unsuccessful result has `report: null` and:
 
 `error.kind` is a stable machine identifier: `output_exists`, `resume_mismatch`,
 `locked`, `network`, `integrity`, `budget`, `remote_exists`, `auth`, `tls`, `cancelled`,
-`invalid`, `io`, or `internal`. Unknown future kinds are generic failures.
+`invalid`, `io`, `signature`, or `internal`. Unknown future kinds are generic failures.
 `message` is human context, never a field to parse. `error.report` optionally carries
 partial-operation evidence (not success), notably the successful prefix of pruning.
 Credentials, authorization headers and private key bytes never belong in events.
@@ -299,3 +299,8 @@ including these command-report fields. This rule does not relax the strict saved
 plan schema. Persist the plan file produced by the command, not an enriched CLI
 report. Library callers obtain typed warnings through the method; `FrozenPlan`,
 `ExplainReport` and `SyncReport` gain no fields. See [crate semantics](CRATES.md).
+
+Manifest authentication adds typed result error kind `signature`. Plan/catalog
+and sync reports include per-manifest verification evidence and the explicit
+unsigned policy; evidence is recomputed from original bytes, not trusted as a
+claim. See [SIGNATURES.md](SIGNATURES.md).
