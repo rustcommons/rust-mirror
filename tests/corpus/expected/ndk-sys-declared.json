@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-11-23",
+  "created_at": "2026-12-28",
   "expected": {
     "index_line_sha256": {
       "jni-sys-macros@0.4.1": "4d3435e6fbf7c20ef06fdaa949e3b5440cb10792ea89dc90b3995e888295cdc1",
       "jni-sys@0.3.1": "5d536b62811033150ddd544759411ea4423dbf36352e92c908e45dd2b6551818",
       "jni-sys@0.4.1": "c1bb70ebbbd08a11a67ea91a9f1082bf1a49e60630a7c5c32b0b75d3e9c2de24",
       "ndk-sys@0.6.0+11769913": "5b610bc245f024cedc3b2efb3b1528ea4124811592f4c4fb2477c122665fea18",
-      "proc-macro2@1.0.107": "8a59650e19a615bee5ce7c0e9aab30f6b6aa3c3d86fbb88cde865fde9458480f",
+      "proc-macro2@1.0.113": "f6484f4b88d4ff49bc18bea4202b40b9717b123cd555c7b5b2c6f94aa56b2705",
       "quote@1.0.47": "fcb27cbd471a5bcb4766aac9ea557e5c7358802de8ba4652d46cee7d653f09e8",
       "syn@2.0.119": "9f9d11d266ac77bbbf5c2258a15801a0e550788cfa51af48c970b3b5cc80f5e4",
       "unicode-ident@1.0.27": "2568bf9220c0000a7c0fdbea9061c758f01604af2dd14507d018cde60d93eb63"
@@ -53,7 +53,7 @@
           "jni-sys@0.3.1",
           "jni-sys@0.4.1",
           "ndk-sys@0.6.0+11769913",
-          "proc-macro2@1.0.107",
+          "proc-macro2@1.0.113",
           "quote@1.0.47",
           "syn@2.0.119",
           "unicode-ident@1.0.27"
@@ -179,8 +179,8 @@
         "vers": "0.6.0+11769913",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "deps": [
           {
             "default_features": true,
@@ -246,9 +246,9 @@
           "span-locations": []
         },
         "name": "proc-macro2",
-        "pubtime": "2026-07-19T00:18:25Z",
+        "pubtime": "2026-12-27T18:43:48Z",
         "rust_version": "1.71",
-        "vers": "1.0.107",
+        "vers": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -758,8 +758,8 @@
         "version": "0.6.0+11769913",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "expected_bytes": null,
         "lock_only": false,
         "name": "proc-macro2",
@@ -819,7 +819,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 162,
+        "source_ordinal": 168,
         "sources": [
           {
             "digest": null,
@@ -827,7 +827,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.0.107",
+        "version": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -970,7 +970,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "proc-macro2@1.0.107",
+          "parent": "proc-macro2@1.0.113",
           "requirement": "^1.0",
           "root": 0,
           "target": null
@@ -982,7 +982,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "proc-macro2@1.0.107",
+            "parent": "proc-macro2@1.0.113",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -1029,7 +1029,7 @@
       "jni-sys@0.3.1",
       "jni-sys@0.4.1",
       "ndk-sys@0.6.0+11769913",
-      "proc-macro2@1.0.107",
+      "proc-macro2@1.0.113",
       "quote@1.0.47",
       "syn@2.0.119",
       "unicode-ident@1.0.27"
@@ -1046,7 +1046,7 @@
         "jni-sys@0.3.1",
         "jni-sys@0.4.1",
         "ndk-sys@0.6.0+11769913",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "syn@2.0.119",
         "unicode-ident@1.0.27"
@@ -1056,7 +1056,7 @@
         "jni-sys@0.3.1",
         "jni-sys@0.4.1",
         "ndk-sys@0.6.0+11769913",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "syn@2.0.119",
         "unicode-ident@1.0.27"
@@ -1072,8 +1072,7 @@
   ],
   "schema": 1,
   "source": {
-    "cargo_baseline_run": 45112301249,
     "case": "ndk-sys-declared",
-    "product_commit": "da8671fb4b658ac3ddab9a4abeda827c36525a6f"
+    "product_commit": "63befa13b385b6640c8861f93e219aeb71601f58"
   }
 }

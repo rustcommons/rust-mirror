@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-21",
+  "created_at": "2026-12-28",
   "expected": {
     "index_line_sha256": {
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
@@ -12,14 +12,14 @@
       "parking_lot@0.12.5": "3745bc6ee4fd4ede78d601fa671200807614b4dd13586585c7596f09d701f483",
       "parking_lot_core@0.9.12": "42ef8a5792de8d4d8187bd6c69ef1f08fa68653d652c76604dbb92478e48af36",
       "pin-project-lite@0.2.19": "ba150e4d28ef4d7b3bd40bc4a63916e03a697e45258e6b320629e637d5d29fba",
-      "proc-macro2@1.0.107": "8a59650e19a615bee5ce7c0e9aab30f6b6aa3c3d86fbb88cde865fde9458480f",
+      "proc-macro2@1.0.113": "f6484f4b88d4ff49bc18bea4202b40b9717b123cd555c7b5b2c6f94aa56b2705",
       "quote@1.0.47": "fcb27cbd471a5bcb4766aac9ea557e5c7358802de8ba4652d46cee7d653f09e8",
       "redox_syscall@0.5.18": "e02f5bbeea7846b76117eebb4275711a15e73ea2d0188adf99e4ea535e1bacd1",
       "scopeguard@1.2.0": "01e7bdbbbcce9eb8e061366b6ac3cf7874af2f94a109d1de7265b600f495bc69",
       "signal-hook-registry@1.4.9": "5a7e662110ee106b83c9917469d8a9bceb2772a94567e98ed5c9670d6df2e551",
       "smallvec@1.16.7": "945054c1f0a7da243df96a507e2c69515b6f4a04e47dfee680e6ee393c46d58f",
       "socket2@0.6.7": "808079a1f5dcdf294f77021140d31e87e31bd5bc09c604ba791f411cf9c497b7",
-      "syn@3.0.10": "e5e62c634c3f0bcb443e2c5e5975c92fc9fb78a8b7f854f924719579efcc3bc1",
+      "syn@3.0.12": "2a27e37c216e4126aebcf1f9e89593ebf84de67ce0bf31a23136c91e517f1d1e",
       "tokio-macros@2.7.2": "9ed69a3f296c6179ce9cc0d635fe6c1a7f1c42be30c3ec7bd0f04be141a22b75",
       "tokio@1.54.1": "87b09e7187b0247a4ad13231d559077a43908452c675c6665d3c9894b3a0c21b",
       "unicode-ident@1.0.27": "2568bf9220c0000a7c0fdbea9061c758f01604af2dd14507d018cde60d93eb63",
@@ -61,14 +61,14 @@
           "parking_lot@0.12.5",
           "parking_lot_core@0.9.12",
           "pin-project-lite@0.2.19",
-          "proc-macro2@1.0.107",
+          "proc-macro2@1.0.113",
           "quote@1.0.47",
           "redox_syscall@0.5.18",
           "scopeguard@1.2.0",
           "signal-hook-registry@1.4.9",
           "smallvec@1.16.7",
           "socket2@0.6.7",
-          "syn@3.0.10",
+          "syn@3.0.12",
           "tokio-macros@2.7.2",
           "tokio@1.54.1",
           "unicode-ident@1.0.27",
@@ -685,8 +685,8 @@
         "vers": "0.2.19",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "deps": [
           {
             "default_features": true,
@@ -752,9 +752,9 @@
           "span-locations": []
         },
         "name": "proc-macro2",
-        "pubtime": "2026-07-19T00:18:25Z",
+        "pubtime": "2026-12-27T18:43:48Z",
         "rust_version": "1.71",
-        "vers": "1.0.107",
+        "vers": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -1023,8 +1023,8 @@
         "vers": "0.6.7",
         "yanked": false
       },
-      "syn@3.0.10": {
-        "cksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "syn@3.0.12": {
+        "cksum": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
         "deps": [
           {
             "default_features": true,
@@ -1160,7 +1160,7 @@
             "kind": "dev",
             "name": "walkdir",
             "optional": false,
-            "req": "^2.3.2",
+            "req": "^3",
             "target": "cfg(not(miri))"
           }
         ],
@@ -1194,10 +1194,10 @@
           ]
         },
         "name": "syn",
-        "pubtime": "2026-11-09T05:53:12Z",
+        "pubtime": "2026-12-28T01:22:05Z",
         "rust_version": "1.71",
         "v": 2,
-        "vers": "3.0.10",
+        "vers": "3.0.12",
         "yanked": false
       },
       "tokio-macros@2.7.2": {
@@ -3221,8 +3221,8 @@
         "version": "0.2.19",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "expected_bytes": null,
         "lock_only": false,
         "name": "proc-macro2",
@@ -3261,7 +3261,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1.0.91",
             "root": 0,
             "target": null
@@ -3293,7 +3293,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 162,
+        "source_ordinal": 168,
         "sources": [
           {
             "digest": null,
@@ -3301,7 +3301,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.0.107",
+        "version": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -3317,7 +3317,7 @@
             "proc-macro"
           ],
           "lock_only": false,
-          "parent": "syn@3.0.10",
+          "parent": "syn@3.0.12",
           "requirement": "^1.0.35",
           "root": 0,
           "target": null
@@ -3331,7 +3331,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1.0.35",
             "root": 0,
             "target": null
@@ -3645,8 +3645,8 @@
         "version": "0.6.7",
         "yanked": false
       },
-      "syn@3.0.10": {
-        "cksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "syn@3.0.12": {
+        "cksum": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
         "expected_bytes": null,
         "lock_only": false,
         "name": "syn",
@@ -3693,7 +3693,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 362,
+        "source_ordinal": 364,
         "sources": [
           {
             "digest": null,
@@ -3701,7 +3701,7 @@
             "name": "r0000"
           }
         ],
-        "version": "3.0.10",
+        "version": "3.0.12",
         "yanked": false
       },
       "tokio-macros@2.7.2": {
@@ -3829,7 +3829,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "proc-macro2@1.0.107",
+          "parent": "proc-macro2@1.0.113",
           "requirement": "^1.0",
           "root": 0,
           "target": null
@@ -3841,7 +3841,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "proc-macro2@1.0.107",
+            "parent": "proc-macro2@1.0.113",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -3852,7 +3852,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "proc-macro2@1.0.107",
+            "parent": "proc-macro2@1.0.113",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -3863,7 +3863,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1",
             "root": 0,
             "target": null
@@ -4144,14 +4144,14 @@
       "parking_lot@0.12.5",
       "parking_lot_core@0.9.12",
       "pin-project-lite@0.2.19",
-      "proc-macro2@1.0.107",
+      "proc-macro2@1.0.113",
       "quote@1.0.47",
       "redox_syscall@0.5.18",
       "scopeguard@1.2.0",
       "signal-hook-registry@1.4.9",
       "smallvec@1.16.7",
       "socket2@0.6.7",
-      "syn@3.0.10",
+      "syn@3.0.12",
       "tokio-macros@2.7.2",
       "tokio@1.54.1",
       "unicode-ident@1.0.27",
@@ -4177,14 +4177,14 @@
         "parking_lot@0.12.5",
         "parking_lot_core@0.9.12",
         "pin-project-lite@0.2.19",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
         "signal-hook-registry@1.4.9",
         "smallvec@1.16.7",
         "socket2@0.6.7",
-        "syn@3.0.10",
+        "syn@3.0.12",
         "tokio-macros@2.7.2",
         "tokio@1.54.1",
         "unicode-ident@1.0.27",
@@ -4203,14 +4203,14 @@
         "parking_lot@0.12.5",
         "parking_lot_core@0.9.12",
         "pin-project-lite@0.2.19",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
         "signal-hook-registry@1.4.9",
         "smallvec@1.16.7",
         "socket2@0.6.7",
-        "syn@3.0.10",
+        "syn@3.0.12",
         "tokio-macros@2.7.2",
         "tokio@1.54.1",
         "unicode-ident@1.0.27",
@@ -4232,6 +4232,6 @@
   "schema": 1,
   "source": {
     "case": "tokio-full",
-    "product_commit": "4d05bfc09ec6ff80c5df5b7bfe2a65bc3351186b"
+    "product_commit": "63befa13b385b6640c8861f93e219aeb71601f58"
   }
 }

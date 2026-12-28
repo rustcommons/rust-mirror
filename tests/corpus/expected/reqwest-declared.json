@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-21",
+  "created_at": "2026-12-28",
   "expected": {
     "index_line_sha256": {
       "atomic-waker@1.1.2": "e6e5344255c0ebf14c00bb2567986aaa55f25e0287b42cbc4364d3f85f0d08d3",
@@ -8,7 +8,7 @@
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
       "bumpalo@3.20.4": "590ffac2754f62d7ad858a741e193c5e4f706d374e6e56e9318307e5dec860f9",
       "bytes@1.12.2": "0f8cee52f22757223577bb8d5785c84cc9580b861fceabffe5d0421141c9362a",
-      "cc@1.15.0": "b98176a04f852aac4902168db80d0879fb533f1d0c9ee182eabe8f51ded55782",
+      "cc@1.16.0": "65ed2a1a64579b9a43a594974c941da49d95beae8239c8cc0496de19911814c1",
       "cfg-if@1.0.5": "f550e8d5946ee852b8f07725532772c7e6b2d4b5c15990738c83b8a6222fdea3",
       "core-foundation-sys@0.8.7": "4ad33161d71dcc6f28e6853bbe6a0dbcb0b0832bf0d591574ebe76180be3e8d2",
       "core-foundation@0.10.1": "7ea16bf966aefba550c243ba2a8c1e1bb0ac966952f2712b5a600eafa15f6f39",
@@ -52,7 +52,7 @@
       "indexmap@2.15.0": "c332d28eedbfc3462ee844c0e05cc7027d63267d7837488fce044be5e472e855",
       "ipnet@2.12.3": "2846ddb6aef0129df865b14cf72c66909452d64958be362b69756fb9ea3a3359",
       "itoa@1.0.19": "bcc2729e9a9cd67dc37de68bc830d65a061e753f63bcf051a8f7f71720bd9f0e",
-      "js-sys@0.3.107": "ac759e9f50421c5bfc609b28f95705536904bcdf48b847780611153c0f1e2ae2",
+      "js-sys@0.3.108": "e760765311f58858f65a5e803b713496bfe78472e7e08eed1f3fabfcb6a51513",
       "libc@0.2.192": "2090366919340360fac48f22fcedcb79ed2c4aaf825e6c5a21893dd914bbd108",
       "linux-raw-sys@0.12.1": "9c6a8529e271d7a4abf911b35519750a5b5a3135b176421569cdd2739fa48dc9",
       "litemap@0.8.3": "27613c85a4b437334c6e79a88489824385d388e4ef21ee99a488e8483c1b4c2b",
@@ -71,12 +71,12 @@
       "pin-project-lite@0.2.19": "ba150e4d28ef4d7b3bd40bc4a63916e03a697e45258e6b320629e637d5d29fba",
       "pkg-config@0.3.34": "723939b5e1dc27619461ea73498bbee881763cccf42ab9cdddded84ffadbf0cb",
       "potential_utf@0.1.6": "4ccd09ef35d3d2b9663d02ee2850a8b7d415be58d78b77591e293ef5991876b0",
-      "proc-macro2@1.0.107": "8a59650e19a615bee5ce7c0e9aab30f6b6aa3c3d86fbb88cde865fde9458480f",
+      "proc-macro2@1.0.113": "f6484f4b88d4ff49bc18bea4202b40b9717b123cd555c7b5b2c6f94aa56b2705",
       "quote@1.0.47": "fcb27cbd471a5bcb4766aac9ea557e5c7358802de8ba4652d46cee7d653f09e8",
       "r-efi@7.2.0": "58d0a1d493f281969da9b36a789c7fbb0748ebbb589ab3999b89ebb12f2ed010",
       "reqwest@0.12.24": "36309addea6edf87cc25a49d1a0f2c595c036ff3337f8ae12152472e754d120b",
       "ring@0.17.14": "05c343d7ecd0d501b89ee2abfb6bb2c18233cdada68673c6220affe8dc79305b",
-      "rustix@1.1.6": "776e451c478ebf1138e5a20da157e40fe1359c52e29f803dca637bc98d37c99f",
+      "rustix@1.1.7": "76adcd4a25a061c8d100d16b7bfab6f5dd5eaa746bb97e2ba5575efcfae44c91",
       "rustls-pki-types@1.16.0": "82bf2ead6b232328877f1ddea5b4eb79699c1b12e544388b2ba30ae0f6692c5b",
       "rustls-webpki@0.103.17": "a5fcedf09de7551e9168a5d1d89d95593f37f9f600b0b59d7518001eca2a5927",
       "rustls@0.23.49": "c97da0f485dad24037238dc19581e5a9b88ce2a1740aa38bf7dd19d940f1173b",
@@ -98,7 +98,7 @@
       "socket2@0.6.7": "808079a1f5dcdf294f77021140d31e87e31bd5bc09c604ba791f411cf9c497b7",
       "stable_deref_trait@1.2.1": "6663b0c70a35663308f6ee3f779ae51009fdc4ff69a266a245d92b24fbf843b1",
       "subtle@2.6.1": "3468bd356446db27ef74961a9bc8e7cb812efbc6c07fff971af65ac23fe0ace0",
-      "syn@3.0.10": "e5e62c634c3f0bcb443e2c5e5975c92fc9fb78a8b7f854f924719579efcc3bc1",
+      "syn@3.0.12": "2a27e37c216e4126aebcf1f9e89593ebf84de67ce0bf31a23136c91e517f1d1e",
       "sync_wrapper@1.0.3": "86a24010cbbb59a7b88d97fb622b38a65f8df21633e73b3d29926fb01aae16fa",
       "synstructure@0.14.0": "cc07494d7f015abfb0e59e2d237085c5a4650c14b749d172724bb1d919b4dfb9",
       "system-configuration-sys@0.6.0": "84805b7555f027d05e91327128677821778c8b83e76ec36a4fc6eb616dd70a63",
@@ -108,7 +108,7 @@
       "tokio-native-tls@0.3.1": "5389362ab624d94d509381fefaf6c21dcf1e67eba596cde998d197f9324bfa17",
       "tokio-rustls@0.26.6": "f6f6011b3a06832b9e8b1c9cb38a678a313260e34698aab5d9576785641f5f40",
       "tokio-util@0.7.20": "08c60be238a823f671aedf0b338724409c58eadcfdb9059e66af6f7005c146ee",
-      "tokio@1.55.0": "975109b40c6ddafbe9a9fe09c62ca7c0ddd568a0d4f7cf2a105e91a2af0f7bee",
+      "tokio@1.55.1": "13b0aac1a74ff8247928300bb1a0b58233eda454b4147a3c8b60265511ecb101",
       "tower-http@0.6.11": "e9d2324ba294d0762e2e476d0cdd7f420c1a5f61b273f0488d23307eddf492a2",
       "tower-layer@0.3.3": "4dfac0a48ede5d70f8c48fdac8ec2b15b463e68eb48f4e1f06bf979d9d19801e",
       "tower-service@0.3.3": "f82740dd16a9e154fe8e9517a4b520de32d4315ff4b5b04328364c46afa9e7cb",
@@ -124,17 +124,18 @@
       "vcpkg@0.2.15": "14d8c73446af15179753e6b71c5367efcc96f2600f3fb11613fd1554615881b8",
       "want@0.3.2": "03427da9683d9a294f51964ae044e56ba52dd45aaeb48256d7ca8e742561347c",
       "wasi@0.11.1+wasi-snapshot-preview1": "c5dd8f0f03c0dce0baf2d7bde29515be85520a089f531a05ce3c9e13982b1000",
-      "wasm-bindgen-futures@0.4.80": "4801c7fb228c81cb627a213007424a749a7fe3853dc82c223272a5a0cd94052a",
-      "wasm-bindgen-macro-support@0.2.130": "3836afe69734848aca5608e302f772d0e7aded3d342901b47b9f819a023ea0a1",
-      "wasm-bindgen-macro@0.2.130": "87aca37134cf81a646bd4a2a14a93b2a0000421e7b9ebba5e86876195f00cdae",
-      "wasm-bindgen-shared@0.2.130": "c84f0eff212c34e5191badfed25ed9e3cdd1ddfa61be965e0ddb9edd876d7cff",
-      "wasm-bindgen@0.2.130": "cbc4c5e0e758d401dd45709bbfead0fef6bd0bc62787e7839ebe7e849ad6831c",
-      "web-sys@0.3.107": "77ca0b40cf540dddcd3283b247a739f1dbf4f8156974dd9532aa716c6b1e98bf",
+      "wasm-bindgen-futures@0.4.81": "777b1a90f001b5b20f5c7d4ccefbc2f2dbd010ba799ce5db2ccf0ef52a615c3d",
+      "wasm-bindgen-macro-support@0.2.131": "ea0d73770be513b79a248fd141b724432886ef54a6b93edf16115e3c95094a1b",
+      "wasm-bindgen-macro@0.2.131": "69c63c58d78b22f097fe006bae710ade0b50ac85503ee53c016c02217cf16b33",
+      "wasm-bindgen-shared@0.2.131": "8f50ff78df8634634b2a7dcca27c1b6f87b73027fab4f448f8791c6ed778d1fc",
+      "wasm-bindgen@0.2.131": "f21c1749da665a8120785164cfb6a3a12d7e1981ddfda139f9905793d9dff45c",
+      "web-sys@0.3.108": "652fd31bab56cda7c8fbd4c72805419c2198e5be69386c8881d86c743bb4ca9c",
       "windows-link@0.101.0": "107deb9b9eade3aeb77ce710ac29041fa90f228c22382c2b817df74f11dd90c1",
       "windows-link@0.2.1": "c5124554114d200f2e551951a932844a089a37bcf0b56e95fd3d6abf21fba1f1",
       "windows-registry@0.101.0": "c4ed0a90a863cd52746d878f77ed8d00828703e4e2f5196f63bf117dd2710b9a",
       "windows-result@0.101.0": "90bd18532efc6cda462e7341c088e569fd3837a06bc44ff00ab5088ae72f3889",
       "windows-strings@0.101.0": "5dbadc3593495de15086e70ce68f99773a554e7f5b06403a97dd8aea220e24fd",
+      "windows-sys@0.101.0": "69f8452ce462f06dd078aa7db748f5e9055b23cfcfec56df2b23b5c3e9ce0de2",
       "windows-sys@0.52.0": "7e2e05fa296e2fd159ddc77de835ab0a27d1bc88fba7fd445d0db0245dc4c8c4",
       "windows-sys@0.61.2": "71a3125049c805f3c9498bfc8ad5e050fdc413df916b98fb9cad213ee548366e",
       "windows-targets@0.52.6": "ec7fa28806c0b96ba598c16a60c1ff593fc08492aecd99b0d05f521bdd3738eb",
@@ -183,7 +184,7 @@
           "bitflags@2.13.2",
           "bumpalo@3.20.4",
           "bytes@1.12.2",
-          "cc@1.15.0",
+          "cc@1.16.0",
           "cfg-if@1.0.5",
           "core-foundation-sys@0.8.7",
           "core-foundation@0.10.1",
@@ -227,7 +228,7 @@
           "indexmap@2.15.0",
           "ipnet@2.12.3",
           "itoa@1.0.19",
-          "js-sys@0.3.107",
+          "js-sys@0.3.108",
           "libc@0.2.192",
           "linux-raw-sys@0.12.1",
           "litemap@0.8.3",
@@ -246,12 +247,12 @@
           "pin-project-lite@0.2.19",
           "pkg-config@0.3.34",
           "potential_utf@0.1.6",
-          "proc-macro2@1.0.107",
+          "proc-macro2@1.0.113",
           "quote@1.0.47",
           "r-efi@7.2.0",
           "reqwest@0.12.24",
           "ring@0.17.14",
-          "rustix@1.1.6",
+          "rustix@1.1.7",
           "rustls-pki-types@1.16.0",
           "rustls-webpki@0.103.17",
           "rustls@0.23.49",
@@ -273,7 +274,7 @@
           "socket2@0.6.7",
           "stable_deref_trait@1.2.1",
           "subtle@2.6.1",
-          "syn@3.0.10",
+          "syn@3.0.12",
           "sync_wrapper@1.0.3",
           "synstructure@0.14.0",
           "system-configuration-sys@0.6.0",
@@ -283,7 +284,7 @@
           "tokio-native-tls@0.3.1",
           "tokio-rustls@0.26.6",
           "tokio-util@0.7.20",
-          "tokio@1.55.0",
+          "tokio@1.55.1",
           "tower-http@0.6.11",
           "tower-layer@0.3.3",
           "tower-service@0.3.3",
@@ -299,17 +300,18 @@
           "vcpkg@0.2.15",
           "want@0.3.2",
           "wasi@0.11.1+wasi-snapshot-preview1",
-          "wasm-bindgen-futures@0.4.80",
-          "wasm-bindgen-macro-support@0.2.130",
-          "wasm-bindgen-macro@0.2.130",
-          "wasm-bindgen-shared@0.2.130",
-          "wasm-bindgen@0.2.130",
-          "web-sys@0.3.107",
+          "wasm-bindgen-futures@0.4.81",
+          "wasm-bindgen-macro-support@0.2.131",
+          "wasm-bindgen-macro@0.2.131",
+          "wasm-bindgen-shared@0.2.131",
+          "wasm-bindgen@0.2.131",
+          "web-sys@0.3.108",
           "windows-link@0.101.0",
           "windows-link@0.2.1",
           "windows-registry@0.101.0",
           "windows-result@0.101.0",
           "windows-strings@0.101.0",
+          "windows-sys@0.101.0",
           "windows-sys@0.52.0",
           "windows-sys@0.61.2",
           "windows-targets@0.52.6",
@@ -852,8 +854,8 @@
         "vers": "1.12.2",
         "yanked": false
       },
-      "cc@1.15.0": {
-        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+      "cc@1.16.0": {
+        "cksum": "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4",
         "deps": [
           {
             "default_features": true,
@@ -912,10 +914,10 @@
           ]
         },
         "name": "cc",
-        "pubtime": "2026-12-18T08:28:29Z",
+        "pubtime": "2026-12-25T11:43:28Z",
         "rust_version": "1.65.0",
         "v": 2,
-        "vers": "1.15.0",
+        "vers": "1.16.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -5249,8 +5251,8 @@
         "vers": "1.0.19",
         "yanked": false
       },
-      "js-sys@0.3.107": {
-        "cksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+      "js-sys@0.3.108": {
+        "cksum": "33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849",
         "deps": [
           {
             "default_features": true,
@@ -5308,11 +5310,23 @@
           },
           {
             "default_features": false,
+            "features": [
+              "rt",
+              "time"
+            ],
+            "kind": "normal",
+            "name": "tokio",
+            "optional": false,
+            "req": "^1",
+            "target": "cfg(all(target_os = \"emscripten\", wasm_bindgen_unstable_tokio))"
+          },
+          {
+            "default_features": false,
             "features": [],
             "kind": "normal",
             "name": "wasm-bindgen",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -5335,10 +5349,10 @@
           ]
         },
         "name": "js-sys",
-        "pubtime": "2026-10-30T06:15:06Z",
+        "pubtime": "2026-12-24T21:22:25Z",
         "rust_version": "1.81",
         "v": 2,
-        "vers": "0.3.107",
+        "vers": "0.3.108",
         "yanked": false
       },
       "libc@0.2.192": {
@@ -6529,8 +6543,8 @@
         "vers": "0.1.6",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "deps": [
           {
             "default_features": true,
@@ -6596,9 +6610,9 @@
           "span-locations": []
         },
         "name": "proc-macro2",
-        "pubtime": "2026-07-19T00:18:25Z",
+        "pubtime": "2026-12-27T18:43:48Z",
         "rust_version": "1.71",
-        "vers": "1.0.107",
+        "vers": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -7626,8 +7640,8 @@
         "vers": "0.17.14",
         "yanked": false
       },
-      "rustix@1.1.6": {
-        "cksum": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+      "rustix@1.1.7": {
+        "cksum": "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51",
         "deps": [
           {
             "default_features": false,
@@ -7672,7 +7686,7 @@
             "kind": "normal",
             "name": "libc",
             "optional": false,
-            "req": "^0.2.182",
+            "req": "^0.2.192",
             "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
           },
           {
@@ -7681,7 +7695,7 @@
             "kind": "normal",
             "name": "libc",
             "optional": true,
-            "req": "^0.2.182",
+            "req": "^0.2.192",
             "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
           },
           {
@@ -7690,7 +7704,7 @@
             "kind": "dev",
             "name": "libc",
             "optional": false,
-            "req": "^0.2.182",
+            "req": "^0.2.192",
             "target": null
           },
           {
@@ -7825,7 +7839,7 @@
             "kind": "normal",
             "name": "windows-sys",
             "optional": false,
-            "req": ">=0.52, <0.62",
+            "req": ">=0.52, <0.102",
             "target": "cfg(windows)"
           }
         ],
@@ -7927,10 +7941,10 @@
           ]
         },
         "name": "rustix",
-        "pubtime": "2026-10-27T00:49:03Z",
+        "pubtime": "2026-12-22T00:41:26Z",
         "rust_version": "1.65",
         "v": 2,
-        "vers": "1.1.6",
+        "vers": "1.1.7",
         "yanked": false
       },
       "rustls-pki-types@1.16.0": {
@@ -9393,8 +9407,8 @@
         "vers": "2.6.1",
         "yanked": false
       },
-      "syn@3.0.10": {
-        "cksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "syn@3.0.12": {
+        "cksum": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
         "deps": [
           {
             "default_features": true,
@@ -9530,7 +9544,7 @@
             "kind": "dev",
             "name": "walkdir",
             "optional": false,
-            "req": "^2.3.2",
+            "req": "^3",
             "target": "cfg(not(miri))"
           }
         ],
@@ -9564,10 +9578,10 @@
           ]
         },
         "name": "syn",
-        "pubtime": "2026-11-09T05:53:12Z",
+        "pubtime": "2026-12-28T01:22:05Z",
         "rust_version": "1.71",
         "v": 2,
-        "vers": "3.0.10",
+        "vers": "3.0.12",
         "yanked": false
       },
       "sync_wrapper@1.0.3": {
@@ -10449,8 +10463,8 @@
         "vers": "0.7.20",
         "yanked": false
       },
-      "tokio@1.55.0": {
-        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
+      "tokio@1.55.1": {
+        "cksum": "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec",
         "deps": [
           {
             "default_features": true,
@@ -10865,10 +10879,10 @@
           ]
         },
         "name": "tokio",
-        "pubtime": "2026-12-20T19:49:08Z",
+        "pubtime": "2026-12-27T19:19:34Z",
         "rust_version": "1.85",
         "v": 2,
-        "vers": "1.55.0",
+        "vers": "1.55.1",
         "yanked": false
       },
       "tower-http@0.6.11": {
@@ -12328,8 +12342,8 @@
         "vers": "0.11.1+wasi-snapshot-preview1",
         "yanked": false
       },
-      "wasm-bindgen-futures@0.4.80": {
-        "cksum": "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+      "wasm-bindgen-futures@0.4.81": {
+        "cksum": "251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c",
         "deps": [
           {
             "default_features": true,
@@ -12355,20 +12369,8 @@
             "kind": "normal",
             "name": "js-sys",
             "optional": false,
-            "req": "=0.3.107",
+            "req": "=0.3.108",
             "target": null
-          },
-          {
-            "default_features": false,
-            "features": [
-              "rt",
-              "time"
-            ],
-            "kind": "normal",
-            "name": "tokio",
-            "optional": false,
-            "req": "^1",
-            "target": "cfg(all(target_os = \"emscripten\", wasm_bindgen_unstable_tokio))"
           },
           {
             "default_features": false,
@@ -12376,7 +12378,7 @@
             "kind": "normal",
             "name": "wasm-bindgen",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -12393,13 +12395,13 @@
           ]
         },
         "name": "wasm-bindgen-futures",
-        "pubtime": "2026-10-30T06:15:11Z",
+        "pubtime": "2026-12-24T21:22:30Z",
         "rust_version": "1.81",
-        "vers": "0.4.80",
+        "vers": "0.4.81",
         "yanked": false
       },
-      "wasm-bindgen-macro-support@0.2.130": {
-        "cksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+      "wasm-bindgen-macro-support@0.2.131": {
+        "cksum": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
         "deps": [
           {
             "default_features": true,
@@ -12448,7 +12450,7 @@
             "kind": "normal",
             "name": "wasm-bindgen-shared",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -12459,13 +12461,13 @@
           "strict-macro": []
         },
         "name": "wasm-bindgen-macro-support",
-        "pubtime": "2026-10-30T06:15:00Z",
+        "pubtime": "2026-12-24T21:22:20Z",
         "rust_version": "1.81",
-        "vers": "0.2.130",
+        "vers": "0.2.131",
         "yanked": false
       },
-      "wasm-bindgen-macro@0.2.130": {
-        "cksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+      "wasm-bindgen-macro@0.2.131": {
+        "cksum": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
         "deps": [
           {
             "default_features": true,
@@ -12491,7 +12493,7 @@
             "kind": "normal",
             "name": "wasm-bindgen-macro-support",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -12501,13 +12503,13 @@
           ]
         },
         "name": "wasm-bindgen-macro",
-        "pubtime": "2026-10-30T06:15:02Z",
+        "pubtime": "2026-12-24T21:22:22Z",
         "rust_version": "1.81",
-        "vers": "0.2.130",
+        "vers": "0.2.131",
         "yanked": false
       },
-      "wasm-bindgen-shared@0.2.130": {
-        "cksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+      "wasm-bindgen-shared@0.2.131": {
+        "cksum": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
         "deps": [
           {
             "default_features": true,
@@ -12522,13 +12524,13 @@
         "features": {},
         "links": "wasm_bindgen",
         "name": "wasm-bindgen-shared",
-        "pubtime": "2026-10-30T06:14:57Z",
+        "pubtime": "2026-12-24T21:22:17Z",
         "rust_version": "1.81",
-        "vers": "0.2.130",
+        "vers": "0.2.131",
         "yanked": false
       },
-      "wasm-bindgen@0.2.130": {
-        "cksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "wasm-bindgen@0.2.131": {
+        "cksum": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
         "deps": [
           {
             "default_features": true,
@@ -12613,7 +12615,7 @@
             "kind": "dev",
             "name": "tokio",
             "optional": false,
-            "req": "^1",
+            "req": "^1.55",
             "target": "cfg(all(target_os = \"emscripten\", wasm_bindgen_unstable_tokio))"
           },
           {
@@ -12622,7 +12624,7 @@
             "kind": "normal",
             "name": "wasm-bindgen-macro",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           },
           {
@@ -12631,7 +12633,7 @@
             "kind": "normal",
             "name": "wasm-bindgen-shared",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -12658,13 +12660,13 @@
           "xxx_debug_only_print_generated_code": []
         },
         "name": "wasm-bindgen",
-        "pubtime": "2026-10-30T06:15:04Z",
+        "pubtime": "2026-12-24T21:22:23Z",
         "rust_version": "1.81",
-        "vers": "0.2.130",
+        "vers": "0.2.131",
         "yanked": false
       },
-      "web-sys@0.3.107": {
-        "cksum": "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+      "web-sys@0.3.108": {
+        "cksum": "9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937",
         "deps": [
           {
             "default_features": true,
@@ -12681,7 +12683,7 @@
             "kind": "normal",
             "name": "js-sys",
             "optional": false,
-            "req": "=0.3.107",
+            "req": "=0.3.108",
             "target": null
           },
           {
@@ -12690,7 +12692,7 @@
             "kind": "normal",
             "name": "wasm-bindgen",
             "optional": false,
-            "req": "=0.2.130",
+            "req": "=0.2.131",
             "target": null
           }
         ],
@@ -15956,9 +15958,9 @@
           ]
         },
         "name": "web-sys",
-        "pubtime": "2026-10-30T06:15:08Z",
+        "pubtime": "2026-12-24T21:22:27Z",
         "rust_version": "1.81",
-        "vers": "0.3.107",
+        "vers": "0.3.108",
         "yanked": false
       },
       "windows-link@0.101.0": {
@@ -16073,6 +16075,764 @@
         },
         "name": "windows-strings",
         "pubtime": "2026-11-30T18:04:41Z",
+        "rust_version": "1.85",
+        "vers": "0.101.0",
+        "yanked": false
+      },
+      "windows-sys@0.101.0": {
+        "cksum": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c",
+        "deps": [
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "windows-link",
+            "optional": false,
+            "req": "^0.101.0",
+            "target": null
+          }
+        ],
+        "features": {
+          "Wdk": [
+            "Win32_Foundation"
+          ],
+          "Wdk_Devices": [
+            "Wdk"
+          ],
+          "Wdk_Devices_Bluetooth": [
+            "Wdk_Devices"
+          ],
+          "Wdk_Devices_HumanInterfaceDevice": [
+            "Wdk_Devices"
+          ],
+          "Wdk_Foundation": [
+            "Wdk"
+          ],
+          "Wdk_Graphics": [
+            "Wdk"
+          ],
+          "Wdk_Graphics_Direct3D": [
+            "Wdk_Graphics"
+          ],
+          "Wdk_NetworkManagement": [
+            "Wdk"
+          ],
+          "Wdk_NetworkManagement_Ndis": [
+            "Wdk_NetworkManagement"
+          ],
+          "Wdk_NetworkManagement_WindowsFilteringPlatform": [
+            "Wdk_NetworkManagement"
+          ],
+          "Wdk_Storage": [
+            "Wdk"
+          ],
+          "Wdk_Storage_FileSystem": [
+            "Wdk_Storage"
+          ],
+          "Wdk_Storage_FileSystem_Minifilters": [
+            "Wdk_Storage_FileSystem"
+          ],
+          "Wdk_System": [
+            "Wdk"
+          ],
+          "Wdk_System_IO": [
+            "Wdk_System"
+          ],
+          "Wdk_System_Memory": [
+            "Wdk_System"
+          ],
+          "Wdk_System_OfflineRegistry": [
+            "Wdk_System"
+          ],
+          "Wdk_System_Registry": [
+            "Wdk_System"
+          ],
+          "Wdk_System_SystemInformation": [
+            "Wdk_System"
+          ],
+          "Wdk_System_SystemServices": [
+            "Wdk_System"
+          ],
+          "Wdk_System_Threading": [
+            "Wdk_System"
+          ],
+          "Win32": [
+            "Win32_Foundation"
+          ],
+          "Win32_Data": [
+            "Win32"
+          ],
+          "Win32_Data_HtmlHelp": [
+            "Win32_Data"
+          ],
+          "Win32_Data_RightsManagement": [
+            "Win32_Data"
+          ],
+          "Win32_Devices": [
+            "Win32"
+          ],
+          "Win32_Devices_AllJoyn": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Beep": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_BiometricFramework": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Bluetooth": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Cdrom": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Communication": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_DeviceAndDriverInstallation": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_DeviceQuery": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Display": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Dvd": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Enumeration": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Enumeration_Pnp": [
+            "Win32_Devices_Enumeration"
+          ],
+          "Win32_Devices_Fax": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_HumanInterfaceDevice": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Nfc": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Nfp": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_PortableDevices": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Properties": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Pwm": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Sensors": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_SerialCommunication": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Tapi": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_Usb": [
+            "Win32_Devices"
+          ],
+          "Win32_Devices_WebServicesOnDevices": [
+            "Win32_Devices"
+          ],
+          "Win32_Foundation": [
+            "Win32"
+          ],
+          "Win32_Gaming": [
+            "Win32"
+          ],
+          "Win32_Globalization": [
+            "Win32"
+          ],
+          "Win32_Graphics": [
+            "Win32"
+          ],
+          "Win32_Graphics_Dwm": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_Gdi": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_GdiPlus": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_Hlsl": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_OpenGL": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_Printing": [
+            "Win32_Graphics"
+          ],
+          "Win32_Graphics_Printing_PrintTicket": [
+            "Win32_Graphics_Printing"
+          ],
+          "Win32_Management": [
+            "Win32"
+          ],
+          "Win32_Management_MobileDeviceManagementRegistration": [
+            "Win32_Management"
+          ],
+          "Win32_Media": [
+            "Win32"
+          ],
+          "Win32_Media_Audio": [
+            "Win32_Media"
+          ],
+          "Win32_Media_DxMediaObjects": [
+            "Win32_Media"
+          ],
+          "Win32_Media_KernelStreaming": [
+            "Win32_Media"
+          ],
+          "Win32_Media_Multimedia": [
+            "Win32_Media"
+          ],
+          "Win32_Media_Streaming": [
+            "Win32_Media"
+          ],
+          "Win32_Media_WindowsMediaFormat": [
+            "Win32_Media"
+          ],
+          "Win32_NetworkManagement": [
+            "Win32"
+          ],
+          "Win32_NetworkManagement_Dhcp": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_Dns": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_InternetConnectionWizard": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_IpHelper": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_Multicast": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_Ndis": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_NetBios": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_NetManagement": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_NetShell": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_NetworkDiagnosticsFramework": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_P2P": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_QoS": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_Rras": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_Snmp": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WNet": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WebDav": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WiFi": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WindowsConnectionManager": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WindowsFilteringPlatform": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WindowsFirewall": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_NetworkManagement_WindowsNetworkVirtualization": [
+            "Win32_NetworkManagement"
+          ],
+          "Win32_Networking": [
+            "Win32"
+          ],
+          "Win32_Networking_ActiveDirectory": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_Clustering": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_HttpServer": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_Ldap": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_WebSocket": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_WinHttp": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_WinInet": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_WinSock": [
+            "Win32_Networking"
+          ],
+          "Win32_Networking_WindowsWebServices": [
+            "Win32_Networking"
+          ],
+          "Win32_Security": [
+            "Win32"
+          ],
+          "Win32_Security_AppLocker": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Authentication": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Authentication_Identity": [
+            "Win32_Security_Authentication"
+          ],
+          "Win32_Security_Authorization": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Credentials": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Cryptography": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Cryptography_Catalog": [
+            "Win32_Security_Cryptography"
+          ],
+          "Win32_Security_Cryptography_Certificates": [
+            "Win32_Security_Cryptography"
+          ],
+          "Win32_Security_Cryptography_Sip": [
+            "Win32_Security_Cryptography"
+          ],
+          "Win32_Security_Cryptography_UI": [
+            "Win32_Security_Cryptography"
+          ],
+          "Win32_Security_DiagnosticDataQuery": [
+            "Win32_Security"
+          ],
+          "Win32_Security_DirectoryServices": [
+            "Win32_Security"
+          ],
+          "Win32_Security_EnterpriseData": [
+            "Win32_Security"
+          ],
+          "Win32_Security_ExtensibleAuthenticationProtocol": [
+            "Win32_Security"
+          ],
+          "Win32_Security_Isolation": [
+            "Win32_Security"
+          ],
+          "Win32_Security_LicenseProtection": [
+            "Win32_Security"
+          ],
+          "Win32_Security_NetworkAccessProtection": [
+            "Win32_Security"
+          ],
+          "Win32_Security_WinTrust": [
+            "Win32_Security"
+          ],
+          "Win32_Security_WinWlx": [
+            "Win32_Security"
+          ],
+          "Win32_Storage": [
+            "Win32"
+          ],
+          "Win32_Storage_Cabinets": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_CloudFilters": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Compression": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_DistributedFileSystem": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_FileHistory": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_FileSystem": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Imapi": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_IndexServer": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_InstallableFileSystems": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_IscsiDisc": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Jet": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Nvme": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_OfflineFiles": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_OperationRecorder": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Packaging": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Packaging_Appx": [
+            "Win32_Storage_Packaging"
+          ],
+          "Win32_Storage_ProjectedFileSystem": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_StructuredStorage": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Vhd": [
+            "Win32_Storage"
+          ],
+          "Win32_Storage_Xps": [
+            "Win32_Storage"
+          ],
+          "Win32_System": [
+            "Win32"
+          ],
+          "Win32_System_AddressBook": [
+            "Win32_System"
+          ],
+          "Win32_System_Antimalware": [
+            "Win32_System"
+          ],
+          "Win32_System_ApplicationInstallationAndServicing": [
+            "Win32_System"
+          ],
+          "Win32_System_ApplicationVerifier": [
+            "Win32_System"
+          ],
+          "Win32_System_ClrHosting": [
+            "Win32_System"
+          ],
+          "Win32_System_Com": [
+            "Win32_System"
+          ],
+          "Win32_System_Com_Marshal": [
+            "Win32_System_Com"
+          ],
+          "Win32_System_Com_StructuredStorage": [
+            "Win32_System_Com"
+          ],
+          "Win32_System_Com_Urlmon": [
+            "Win32_System_Com"
+          ],
+          "Win32_System_ComponentServices": [
+            "Win32_System"
+          ],
+          "Win32_System_Console": [
+            "Win32_System"
+          ],
+          "Win32_System_CorrelationVector": [
+            "Win32_System"
+          ],
+          "Win32_System_DataExchange": [
+            "Win32_System"
+          ],
+          "Win32_System_DeploymentServices": [
+            "Win32_System"
+          ],
+          "Win32_System_DeveloperLicensing": [
+            "Win32_System"
+          ],
+          "Win32_System_Diagnostics": [
+            "Win32_System"
+          ],
+          "Win32_System_Diagnostics_Ceip": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_Diagnostics_Debug": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_Diagnostics_Debug_Extensions": [
+            "Win32_System_Diagnostics_Debug"
+          ],
+          "Win32_System_Diagnostics_Etw": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_Diagnostics_ProcessSnapshotting": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_Diagnostics_ToolHelp": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_Diagnostics_TraceLogging": [
+            "Win32_System_Diagnostics"
+          ],
+          "Win32_System_DistributedTransactionCoordinator": [
+            "Win32_System"
+          ],
+          "Win32_System_Environment": [
+            "Win32_System"
+          ],
+          "Win32_System_ErrorReporting": [
+            "Win32_System"
+          ],
+          "Win32_System_EventCollector": [
+            "Win32_System"
+          ],
+          "Win32_System_EventLog": [
+            "Win32_System"
+          ],
+          "Win32_System_EventNotificationService": [
+            "Win32_System"
+          ],
+          "Win32_System_GroupPolicy": [
+            "Win32_System"
+          ],
+          "Win32_System_HostCompute": [
+            "Win32_System"
+          ],
+          "Win32_System_HostComputeNetwork": [
+            "Win32_System"
+          ],
+          "Win32_System_HostComputeSystem": [
+            "Win32_System"
+          ],
+          "Win32_System_Hypervisor": [
+            "Win32_System"
+          ],
+          "Win32_System_IO": [
+            "Win32_System"
+          ],
+          "Win32_System_Iis": [
+            "Win32_System"
+          ],
+          "Win32_System_Ioctl": [
+            "Win32_System"
+          ],
+          "Win32_System_JobObjects": [
+            "Win32_System"
+          ],
+          "Win32_System_Js": [
+            "Win32_System"
+          ],
+          "Win32_System_Kernel": [
+            "Win32_System"
+          ],
+          "Win32_System_LibraryLoader": [
+            "Win32_System"
+          ],
+          "Win32_System_Mailslots": [
+            "Win32_System"
+          ],
+          "Win32_System_Mapi": [
+            "Win32_System"
+          ],
+          "Win32_System_Memory": [
+            "Win32_System"
+          ],
+          "Win32_System_Memory_NonVolatile": [
+            "Win32_System_Memory"
+          ],
+          "Win32_System_MessageQueuing": [
+            "Win32_System"
+          ],
+          "Win32_System_MixedReality": [
+            "Win32_System"
+          ],
+          "Win32_System_Ole": [
+            "Win32_System"
+          ],
+          "Win32_System_PasswordManagement": [
+            "Win32_System"
+          ],
+          "Win32_System_Performance": [
+            "Win32_System"
+          ],
+          "Win32_System_Performance_HardwareCounterProfiling": [
+            "Win32_System_Performance"
+          ],
+          "Win32_System_Pipes": [
+            "Win32_System"
+          ],
+          "Win32_System_Power": [
+            "Win32_System"
+          ],
+          "Win32_System_ProcessStatus": [
+            "Win32_System"
+          ],
+          "Win32_System_Recovery": [
+            "Win32_System"
+          ],
+          "Win32_System_Registry": [
+            "Win32_System"
+          ],
+          "Win32_System_RemoteDesktop": [
+            "Win32_System"
+          ],
+          "Win32_System_RemoteManagement": [
+            "Win32_System"
+          ],
+          "Win32_System_RestartManager": [
+            "Win32_System"
+          ],
+          "Win32_System_Restore": [
+            "Win32_System"
+          ],
+          "Win32_System_Rpc": [
+            "Win32_System"
+          ],
+          "Win32_System_Search": [
+            "Win32_System"
+          ],
+          "Win32_System_Search_Common": [
+            "Win32_System_Search"
+          ],
+          "Win32_System_SecurityCenter": [
+            "Win32_System"
+          ],
+          "Win32_System_Services": [
+            "Win32_System"
+          ],
+          "Win32_System_SetupAndMigration": [
+            "Win32_System"
+          ],
+          "Win32_System_Shutdown": [
+            "Win32_System"
+          ],
+          "Win32_System_StationsAndDesktops": [
+            "Win32_System"
+          ],
+          "Win32_System_SubsystemForLinux": [
+            "Win32_System"
+          ],
+          "Win32_System_SystemInformation": [
+            "Win32_System"
+          ],
+          "Win32_System_SystemServices": [
+            "Win32_System"
+          ],
+          "Win32_System_Threading": [
+            "Win32_System"
+          ],
+          "Win32_System_Time": [
+            "Win32_System"
+          ],
+          "Win32_System_TpmBaseServices": [
+            "Win32_System"
+          ],
+          "Win32_System_UserAccessLogging": [
+            "Win32_System"
+          ],
+          "Win32_System_Variant": [
+            "Win32_System"
+          ],
+          "Win32_System_VirtualDosMachines": [
+            "Win32_System"
+          ],
+          "Win32_System_WindowsProgramming": [
+            "Win32_System"
+          ],
+          "Win32_System_Wmi": [
+            "Win32_System"
+          ],
+          "Win32_UI": [
+            "Win32"
+          ],
+          "Win32_UI_Accessibility": [
+            "Win32_UI"
+          ],
+          "Win32_UI_ColorSystem": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Controls": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Controls_Dialogs": [
+            "Win32_UI_Controls"
+          ],
+          "Win32_UI_HiDpi": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Input": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Input_Ime": [
+            "Win32_UI_Input"
+          ],
+          "Win32_UI_Input_KeyboardAndMouse": [
+            "Win32_UI_Input"
+          ],
+          "Win32_UI_Input_Pointer": [
+            "Win32_UI_Input"
+          ],
+          "Win32_UI_Input_Touch": [
+            "Win32_UI_Input"
+          ],
+          "Win32_UI_Input_XboxController": [
+            "Win32_UI_Input"
+          ],
+          "Win32_UI_InteractionContext": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Magnification": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Shell": [
+            "Win32_UI"
+          ],
+          "Win32_UI_Shell_Common": [
+            "Win32_UI_Shell"
+          ],
+          "Win32_UI_Shell_PropertiesSystem": [
+            "Win32_UI_Shell"
+          ],
+          "Win32_UI_TabletPC": [
+            "Win32_UI"
+          ],
+          "Win32_UI_TextServices": [
+            "Win32_UI"
+          ],
+          "Win32_UI_WindowsAndMessaging": [
+            "Win32_UI"
+          ],
+          "Win32_Web": [
+            "Win32"
+          ],
+          "Win32_Web_InternetExplorer": [
+            "Win32_Web"
+          ],
+          "default": [],
+          "docs": []
+        },
+        "name": "windows-sys",
+        "pubtime": "2026-11-30T18:04:42Z",
         "rust_version": "1.85",
         "vers": "0.101.0",
         "yanked": false
@@ -18628,7 +19388,7 @@
       }
     },
     "status": "ok",
-    "unknown_archives": 154,
+    "unknown_archives": 155,
     "version_details": {
       "atomic-waker@1.1.2": {
         "cksum": "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0",
@@ -18836,7 +19596,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^2.9.2",
             "root": 0,
             "target": null
@@ -18912,7 +19672,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "wasm-bindgen-macro-support@0.2.130",
+          "parent": "wasm-bindgen-macro-support@0.2.131",
           "requirement": "^3.0.0",
           "root": 0,
           "target": null
@@ -18924,7 +19684,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
+            "parent": "wasm-bindgen-macro-support@0.2.131",
             "requirement": "^3.0.0",
             "root": 0,
             "target": null
@@ -18935,7 +19695,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
+            "parent": "wasm-bindgen-macro-support@0.2.131",
             "requirement": "^3.0.0",
             "root": 0,
             "target": null
@@ -19087,7 +19847,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^1.2.1",
             "root": 0,
             "target": null
@@ -19117,8 +19877,8 @@
         "version": "1.12.2",
         "yanked": false
       },
-      "cc@1.15.0": {
-        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+      "cc@1.16.0": {
+        "cksum": "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4",
         "expected_bytes": null,
         "lock_only": false,
         "name": "cc",
@@ -19170,7 +19930,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 237,
+        "source_ordinal": 238,
         "sources": [
           {
             "digest": null,
@@ -19178,7 +19938,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.15.0",
+        "version": "1.16.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -19248,7 +20008,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "js-sys@0.3.107",
+            "parent": "js-sys@0.3.108",
             "requirement": "^1.0.0",
             "root": 0,
             "target": null
@@ -19281,7 +20041,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
+            "parent": "wasm-bindgen@0.2.131",
             "requirement": "^1.0.0",
             "root": 0,
             "target": null
@@ -19736,7 +20496,7 @@
             "std"
           ],
           "lock_only": true,
-          "parent": "rustix@1.1.6",
+          "parent": "rustix@1.1.7",
           "requirement": "^0.3.10",
           "root": 0,
           "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
@@ -19750,7 +20510,7 @@
               "std"
             ],
             "lock_only": true,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.3.10",
             "root": 0,
             "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
@@ -19763,7 +20523,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.3.10",
             "root": 0,
             "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
@@ -19776,7 +20536,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.3.10",
             "root": 0,
             "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
@@ -19789,7 +20549,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.3.10",
             "root": 0,
             "target": "cfg(windows)"
@@ -19872,7 +20632,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.15.0",
+          "parent": "cc@1.16.0",
           "requirement": "^0.1.18",
           "root": 0,
           "target": null
@@ -19884,7 +20644,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.15.0",
+            "parent": "cc@1.16.0",
             "requirement": "^0.1.18",
             "root": 0,
             "target": null
@@ -19895,7 +20655,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.15.0",
+            "parent": "cc@1.16.0",
             "requirement": "^0.1.18",
             "root": 0,
             "target": null
@@ -20564,7 +21324,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "js-sys@0.3.107",
+            "parent": "js-sys@0.3.108",
             "requirement": "^0.3.31",
             "root": 0,
             "target": null
@@ -22270,8 +23030,8 @@
         "version": "1.0.19",
         "yanked": false
       },
-      "js-sys@0.3.107": {
-        "cksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+      "js-sys@0.3.108": {
+        "cksum": "33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849",
         "expected_bytes": null,
         "lock_only": false,
         "name": "js-sys",
@@ -22321,8 +23081,8 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "wasm-bindgen-futures@0.4.80",
-            "requirement": "=0.3.107",
+            "parent": "wasm-bindgen-futures@0.4.81",
+            "requirement": "=0.3.108",
             "root": 0,
             "target": null
           },
@@ -22334,15 +23094,15 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "web-sys@0.3.107",
-            "requirement": "=0.3.107",
+            "parent": "web-sys@0.3.108",
+            "requirement": "=0.3.108",
             "root": 0,
             "target": null
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 114,
+        "source_ordinal": 115,
         "sources": [
           {
             "digest": null,
@@ -22350,7 +23110,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.3.107",
+        "version": "0.3.108",
         "yanked": false
       },
       "libc@0.2.192": {
@@ -22628,8 +23388,8 @@
               "std"
             ],
             "lock_only": true,
-            "parent": "rustix@1.1.6",
-            "requirement": "^0.2.182",
+            "parent": "rustix@1.1.7",
+            "requirement": "^0.2.192",
             "root": 0,
             "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
           },
@@ -22641,8 +23401,8 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
-            "requirement": "^0.2.182",
+            "parent": "rustix@1.1.7",
+            "requirement": "^0.2.192",
             "root": 0,
             "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
           },
@@ -22707,7 +23467,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
@@ -22718,7 +23478,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(target_os = \"wasi\")"
@@ -22729,7 +23489,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(unix)"
@@ -22766,7 +23526,7 @@
             "no_std"
           ],
           "lock_only": false,
-          "parent": "rustix@1.1.6",
+          "parent": "rustix@1.1.7",
           "requirement": "^0.12",
           "root": 0,
           "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
@@ -22785,7 +23545,7 @@
               "no_std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.12",
             "root": 0,
             "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
@@ -22800,7 +23560,7 @@
               "no_std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.12",
             "root": 0,
             "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
@@ -22818,7 +23578,7 @@
               "no_std"
             ],
             "lock_only": false,
-            "parent": "rustix@1.1.6",
+            "parent": "rustix@1.1.7",
             "requirement": "^0.12",
             "root": 0,
             "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
@@ -23081,7 +23841,7 @@
             "os-poll"
           ],
           "lock_only": false,
-          "parent": "tokio@1.55.0",
+          "parent": "tokio@1.55.1",
           "requirement": "^1.2.5",
           "root": 0,
           "target": null
@@ -23097,7 +23857,7 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^1.2.5",
             "root": 0,
             "target": null
@@ -23112,7 +23872,7 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^1.2.5",
             "root": 0,
             "target": null
@@ -23127,7 +23887,7 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^1.2.5",
             "root": 0,
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
@@ -23787,7 +24547,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.2.11",
             "root": 0,
             "target": null
@@ -23951,8 +24711,8 @@
         "version": "0.1.6",
         "yanked": false
       },
-      "proc-macro2@1.0.107": {
-        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "proc-macro2@1.0.113": {
+        "cksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
         "expected_bytes": null,
         "lock_only": false,
         "name": "proc-macro2",
@@ -24037,7 +24797,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1.0.91",
             "root": 0,
             "target": null
@@ -24061,7 +24821,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
+            "parent": "wasm-bindgen-macro-support@0.2.131",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -24102,7 +24862,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 162,
+        "source_ordinal": 168,
         "sources": [
           {
             "digest": null,
@@ -24110,7 +24870,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.0.107",
+        "version": "1.0.113",
         "yanked": false
       },
       "quote@1.0.47": {
@@ -24173,7 +24933,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1.0.35",
             "root": 0,
             "target": null
@@ -24197,7 +24957,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
+            "parent": "wasm-bindgen-macro-support@0.2.131",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -24210,7 +24970,7 @@
               "proc-macro"
             ],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro@0.2.130",
+            "parent": "wasm-bindgen-macro@0.2.131",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -24221,7 +24981,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro@0.2.130",
+            "parent": "wasm-bindgen-macro@0.2.131",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -24440,8 +25200,8 @@
         "version": "0.17.14",
         "yanked": false
       },
-      "rustix@1.1.6": {
-        "cksum": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+      "rustix@1.1.7": {
+        "cksum": "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51",
         "expected_bytes": null,
         "lock_only": false,
         "name": "rustix",
@@ -24488,7 +25248,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 170,
+        "source_ordinal": 171,
         "sources": [
           {
             "digest": null,
@@ -24496,7 +25256,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.1.6",
+        "version": "1.1.7",
         "yanked": false
       },
       "rustls-pki-types@1.16.0": {
@@ -24809,7 +25569,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
+            "parent": "wasm-bindgen@0.2.131",
             "requirement": "^1.0.6",
             "root": 0,
             "target": null
@@ -25441,7 +26201,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.15.0",
+          "parent": "cc@1.16.0",
           "requirement": "^2.0.1",
           "root": 0,
           "target": null
@@ -25453,7 +26213,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.15.0",
+            "parent": "cc@1.16.0",
             "requirement": "^2.0.1",
             "root": 0,
             "target": null
@@ -25464,7 +26224,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.15.0",
+            "parent": "cc@1.16.0",
             "requirement": "^2.0.1",
             "root": 0,
             "target": null
@@ -25754,7 +26514,7 @@
               "all"
             ],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.6.3",
             "root": 0,
             "target": "cfg(any(not(target_family = \"wasm\"), target_os = \"emscripten\", all(target_os = \"wasi\", not(target_env = \"p1\"))))"
@@ -25879,8 +26639,8 @@
         "version": "2.6.1",
         "yanked": false
       },
-      "syn@3.0.10": {
-        "cksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "syn@3.0.12": {
+        "cksum": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
         "expected_bytes": null,
         "lock_only": false,
         "name": "syn",
@@ -25989,7 +26749,7 @@
               "visit-mut"
             ],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
+            "parent": "wasm-bindgen-macro-support@0.2.131",
             "requirement": "^3.0",
             "root": 0,
             "target": null
@@ -26038,7 +26798,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 362,
+        "source_ordinal": 364,
         "sources": [
           {
             "digest": null,
@@ -26046,7 +26806,7 @@
             "name": "r0000"
           }
         ],
-        "version": "3.0.10",
+        "version": "3.0.12",
         "yanked": false
       },
       "sync_wrapper@1.0.3": {
@@ -26595,8 +27355,8 @@
         "version": "0.7.20",
         "yanked": false
       },
-      "tokio@1.55.0": {
-        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
+      "tokio@1.55.1": {
+        "cksum": "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec",
         "expected_bytes": null,
         "lock_only": false,
         "name": "tokio",
@@ -26695,6 +27455,20 @@
           },
           {
             "alias": "tokio",
+            "conservative": true,
+            "default_features": false,
+            "features": [
+              "rt",
+              "time"
+            ],
+            "lock_only": false,
+            "parent": "js-sys@0.3.108",
+            "requirement": "^1",
+            "root": 0,
+            "target": "cfg(all(target_os = \"emscripten\", wasm_bindgen_unstable_tokio))"
+          },
+          {
+            "alias": "tokio",
             "conservative": false,
             "default_features": true,
             "features": [
@@ -26772,25 +27546,11 @@
             "requirement": "^1.6.2",
             "root": 0,
             "target": null
-          },
-          {
-            "alias": "tokio",
-            "conservative": true,
-            "default_features": false,
-            "features": [
-              "rt",
-              "time"
-            ],
-            "lock_only": false,
-            "parent": "wasm-bindgen-futures@0.4.80",
-            "requirement": "^1",
-            "root": 0,
-            "target": "cfg(all(target_os = \"emscripten\", wasm_bindgen_unstable_tokio))"
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 204,
+        "source_ordinal": 207,
         "sources": [
           {
             "digest": null,
@@ -26798,7 +27558,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.55.0",
+        "version": "1.55.1",
         "yanked": false
       },
       "tower-http@0.6.11": {
@@ -27305,7 +28065,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "proc-macro2@1.0.107",
+          "parent": "proc-macro2@1.0.113",
           "requirement": "^1.0",
           "root": 0,
           "target": null
@@ -27317,7 +28077,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "proc-macro2@1.0.107",
+            "parent": "proc-macro2@1.0.113",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -27328,7 +28088,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "syn@3.0.10",
+            "parent": "syn@3.0.12",
             "requirement": "^1",
             "root": 0,
             "target": null
@@ -27339,7 +28099,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-shared@0.2.130",
+            "parent": "wasm-bindgen-shared@0.2.131",
             "requirement": "^1.0.5",
             "root": 0,
             "target": null
@@ -27350,7 +28110,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-shared@0.2.130",
+            "parent": "wasm-bindgen-shared@0.2.131",
             "requirement": "^1.0.5",
             "root": 0,
             "target": null
@@ -27784,8 +28544,8 @@
         "version": "0.11.1+wasi-snapshot-preview1",
         "yanked": false
       },
-      "wasm-bindgen-futures@0.4.80": {
-        "cksum": "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+      "wasm-bindgen-futures@0.4.81": {
+        "cksum": "251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c",
         "expected_bytes": null,
         "lock_only": false,
         "name": "wasm-bindgen-futures",
@@ -27826,7 +28586,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 112,
+        "source_ordinal": 113,
         "sources": [
           {
             "digest": null,
@@ -27834,11 +28594,11 @@
             "name": "r0000"
           }
         ],
-        "version": "0.4.80",
+        "version": "0.4.81",
         "yanked": false
       },
-      "wasm-bindgen-macro-support@0.2.130": {
-        "cksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+      "wasm-bindgen-macro-support@0.2.131": {
+        "cksum": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
         "expected_bytes": null,
         "lock_only": false,
         "name": "wasm-bindgen-macro-support",
@@ -27848,8 +28608,8 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "wasm-bindgen-macro@0.2.130",
-          "requirement": "=0.2.130",
+          "parent": "wasm-bindgen-macro@0.2.131",
+          "requirement": "=0.2.131",
           "root": 0,
           "target": null
         },
@@ -27860,8 +28620,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro@0.2.130",
-            "requirement": "=0.2.130",
+            "parent": "wasm-bindgen-macro@0.2.131",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           },
@@ -27871,15 +28631,15 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen-macro@0.2.130",
-            "requirement": "=0.2.130",
+            "parent": "wasm-bindgen-macro@0.2.131",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 112,
+        "source_ordinal": 113,
         "sources": [
           {
             "digest": null,
@@ -27887,11 +28647,11 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.130",
+        "version": "0.2.131",
         "yanked": false
       },
-      "wasm-bindgen-macro@0.2.130": {
-        "cksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+      "wasm-bindgen-macro@0.2.131": {
+        "cksum": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
         "expected_bytes": null,
         "lock_only": false,
         "name": "wasm-bindgen-macro",
@@ -27901,8 +28661,8 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "wasm-bindgen@0.2.130",
-          "requirement": "=0.2.130",
+          "parent": "wasm-bindgen@0.2.131",
+          "requirement": "=0.2.131",
           "root": 0,
           "target": null
         },
@@ -27913,8 +28673,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
-            "requirement": "=0.2.130",
+            "parent": "wasm-bindgen@0.2.131",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           },
@@ -27924,72 +28684,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
-            "requirement": "=0.2.130",
-            "root": 0,
-            "target": null
-          }
-        ],
-        "retained_from_previous": false,
-        "root_aliases": [],
-        "source_ordinal": 130,
-        "sources": [
-          {
-            "digest": null,
-            "kind": "manual",
-            "name": "r0000"
-          }
-        ],
-        "version": "0.2.130",
-        "yanked": false
-      },
-      "wasm-bindgen-shared@0.2.130": {
-        "cksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
-        "expected_bytes": null,
-        "lock_only": false,
-        "name": "wasm-bindgen-shared",
-        "primary_reason": {
-          "alias": "wasm-bindgen-shared",
-          "conservative": true,
-          "default_features": true,
-          "features": [],
-          "lock_only": false,
-          "parent": "wasm-bindgen-macro-support@0.2.130",
-          "requirement": "=0.2.130",
-          "root": 0,
-          "target": null
-        },
-        "reasons": [
-          {
-            "alias": "wasm-bindgen-shared",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "wasm-bindgen-macro-support@0.2.130",
-            "requirement": "=0.2.130",
-            "root": 0,
-            "target": null
-          },
-          {
-            "alias": "wasm-bindgen-shared",
-            "conservative": false,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
-            "requirement": "=0.2.130",
-            "root": 0,
-            "target": null
-          },
-          {
-            "alias": "wasm-bindgen-shared",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": "wasm-bindgen@0.2.130",
-            "requirement": "=0.2.130",
+            "parent": "wasm-bindgen@0.2.131",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           }
@@ -28004,11 +28700,75 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.130",
+        "version": "0.2.131",
         "yanked": false
       },
-      "wasm-bindgen@0.2.130": {
-        "cksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "wasm-bindgen-shared@0.2.131": {
+        "cksum": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "wasm-bindgen-shared",
+        "primary_reason": {
+          "alias": "wasm-bindgen-shared",
+          "conservative": true,
+          "default_features": true,
+          "features": [],
+          "lock_only": false,
+          "parent": "wasm-bindgen-macro-support@0.2.131",
+          "requirement": "=0.2.131",
+          "root": 0,
+          "target": null
+        },
+        "reasons": [
+          {
+            "alias": "wasm-bindgen-shared",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "wasm-bindgen-macro-support@0.2.131",
+            "requirement": "=0.2.131",
+            "root": 0,
+            "target": null
+          },
+          {
+            "alias": "wasm-bindgen-shared",
+            "conservative": false,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "wasm-bindgen@0.2.131",
+            "requirement": "=0.2.131",
+            "root": 0,
+            "target": null
+          },
+          {
+            "alias": "wasm-bindgen-shared",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "wasm-bindgen@0.2.131",
+            "requirement": "=0.2.131",
+            "root": 0,
+            "target": null
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [],
+        "source_ordinal": 132,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0000"
+          }
+        ],
+        "version": "0.2.131",
+        "yanked": false
+      },
+      "wasm-bindgen@0.2.131": {
+        "cksum": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
         "expected_bytes": null,
         "lock_only": false,
         "name": "wasm-bindgen",
@@ -28020,8 +28780,8 @@
             "std"
           ],
           "lock_only": false,
-          "parent": "js-sys@0.3.107",
-          "requirement": "=0.2.130",
+          "parent": "js-sys@0.3.108",
+          "requirement": "=0.2.131",
           "root": 0,
           "target": null
         },
@@ -28034,8 +28794,8 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "js-sys@0.3.107",
-            "requirement": "=0.2.130",
+            "parent": "js-sys@0.3.108",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           },
@@ -28071,8 +28831,8 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "wasm-bindgen-futures@0.4.80",
-            "requirement": "=0.2.130",
+            "parent": "wasm-bindgen-futures@0.4.81",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           },
@@ -28084,15 +28844,15 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "web-sys@0.3.107",
-            "requirement": "=0.2.130",
+            "parent": "web-sys@0.3.108",
+            "requirement": "=0.2.131",
             "root": 0,
             "target": null
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 129,
+        "source_ordinal": 130,
         "sources": [
           {
             "digest": null,
@@ -28100,11 +28860,11 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.130",
+        "version": "0.2.131",
         "yanked": false
       },
-      "web-sys@0.3.107": {
-        "cksum": "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+      "web-sys@0.3.108": {
+        "cksum": "9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937",
         "expected_bytes": null,
         "lock_only": false,
         "name": "web-sys",
@@ -28196,7 +28956,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 106,
+        "source_ordinal": 107,
         "sources": [
           {
             "digest": null,
@@ -28204,7 +28964,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.3.107",
+        "version": "0.3.108",
         "yanked": false
       },
       "windows-link@0.101.0": {
@@ -28218,7 +28978,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "tokio@1.55.0",
+          "parent": "tokio@1.55.1",
           "requirement": "^0.101",
           "root": 0,
           "target": "cfg(windows)"
@@ -28230,7 +28990,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.101",
             "root": 0,
             "target": "cfg(windows)"
@@ -28241,7 +29001,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.55.0",
+            "parent": "tokio@1.55.1",
             "requirement": "^0.101",
             "root": 0,
             "target": "cfg(windows)"
@@ -28278,6 +29038,17 @@
             "requirement": "^0.101.0",
             "root": 0,
             "target": "cfg(windows)"
+          },
+          {
+            "alias": "windows-link",
+            "conservative": true,
+            "default_features": false,
+            "features": [],
+            "lock_only": false,
+            "parent": "windows-sys@0.101.0",
+            "requirement": "^0.101.0",
+            "root": 0,
+            "target": null
           }
         ],
         "retained_from_previous": false,
@@ -28517,6 +29288,68 @@
         "version": "0.101.0",
         "yanked": false
       },
+      "windows-sys@0.101.0": {
+        "cksum": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "windows-sys",
+        "primary_reason": {
+          "alias": "windows-sys",
+          "conservative": false,
+          "default_features": true,
+          "features": [
+            "Win32_Foundation",
+            "Win32_Networking_WinSock"
+          ],
+          "lock_only": false,
+          "parent": "rustix@1.1.7",
+          "requirement": ">=0.52, <0.102",
+          "root": 0,
+          "target": "cfg(windows)"
+        },
+        "reasons": [
+          {
+            "alias": "windows-sys",
+            "conservative": false,
+            "default_features": true,
+            "features": [
+              "Win32_Foundation",
+              "Win32_Networking_WinSock"
+            ],
+            "lock_only": false,
+            "parent": "rustix@1.1.7",
+            "requirement": ">=0.52, <0.102",
+            "root": 0,
+            "target": "cfg(windows)"
+          },
+          {
+            "alias": "windows-sys",
+            "conservative": true,
+            "default_features": true,
+            "features": [
+              "Win32_Foundation",
+              "Win32_Networking_WinSock"
+            ],
+            "lock_only": false,
+            "parent": "rustix@1.1.7",
+            "requirement": ">=0.52, <0.102",
+            "root": 0,
+            "target": "cfg(windows)"
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [],
+        "source_ordinal": 23,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0000"
+          }
+        ],
+        "version": "0.101.0",
+        "yanked": false
+      },
       "windows-sys@0.52.0": {
         "cksum": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d",
         "expected_bytes": null,
@@ -28632,20 +29465,6 @@
             "lock_only": false,
             "parent": "mio@1.2.6",
             "requirement": "^0.61",
-            "root": 0,
-            "target": "cfg(windows)"
-          },
-          {
-            "alias": "windows-sys",
-            "conservative": true,
-            "default_features": true,
-            "features": [
-              "Win32_Foundation",
-              "Win32_Networking_WinSock"
-            ],
-            "lock_only": false,
-            "parent": "rustix@1.1.6",
-            "requirement": ">=0.52, <0.62",
             "root": 0,
             "target": "cfg(windows)"
           },
@@ -29952,7 +30771,7 @@
       "bitflags@2.13.2",
       "bumpalo@3.20.4",
       "bytes@1.12.2",
-      "cc@1.15.0",
+      "cc@1.16.0",
       "cfg-if@1.0.5",
       "core-foundation-sys@0.8.7",
       "core-foundation@0.10.1",
@@ -29996,7 +30815,7 @@
       "indexmap@2.15.0",
       "ipnet@2.12.3",
       "itoa@1.0.19",
-      "js-sys@0.3.107",
+      "js-sys@0.3.108",
       "libc@0.2.192",
       "linux-raw-sys@0.12.1",
       "litemap@0.8.3",
@@ -30015,12 +30834,12 @@
       "pin-project-lite@0.2.19",
       "pkg-config@0.3.34",
       "potential_utf@0.1.6",
-      "proc-macro2@1.0.107",
+      "proc-macro2@1.0.113",
       "quote@1.0.47",
       "r-efi@7.2.0",
       "reqwest@0.12.24",
       "ring@0.17.14",
-      "rustix@1.1.6",
+      "rustix@1.1.7",
       "rustls-pki-types@1.16.0",
       "rustls-webpki@0.103.17",
       "rustls@0.23.49",
@@ -30042,7 +30861,7 @@
       "socket2@0.6.7",
       "stable_deref_trait@1.2.1",
       "subtle@2.6.1",
-      "syn@3.0.10",
+      "syn@3.0.12",
       "sync_wrapper@1.0.3",
       "synstructure@0.14.0",
       "system-configuration-sys@0.6.0",
@@ -30052,7 +30871,7 @@
       "tokio-native-tls@0.3.1",
       "tokio-rustls@0.26.6",
       "tokio-util@0.7.20",
-      "tokio@1.55.0",
+      "tokio@1.55.1",
       "tower-http@0.6.11",
       "tower-layer@0.3.3",
       "tower-service@0.3.3",
@@ -30068,17 +30887,18 @@
       "vcpkg@0.2.15",
       "want@0.3.2",
       "wasi@0.11.1+wasi-snapshot-preview1",
-      "wasm-bindgen-futures@0.4.80",
-      "wasm-bindgen-macro-support@0.2.130",
-      "wasm-bindgen-macro@0.2.130",
-      "wasm-bindgen-shared@0.2.130",
-      "wasm-bindgen@0.2.130",
-      "web-sys@0.3.107",
+      "wasm-bindgen-futures@0.4.81",
+      "wasm-bindgen-macro-support@0.2.131",
+      "wasm-bindgen-macro@0.2.131",
+      "wasm-bindgen-shared@0.2.131",
+      "wasm-bindgen@0.2.131",
+      "web-sys@0.3.108",
       "windows-link@0.101.0",
       "windows-link@0.2.1",
       "windows-registry@0.101.0",
       "windows-result@0.101.0",
       "windows-strings@0.101.0",
+      "windows-sys@0.101.0",
       "windows-sys@0.52.0",
       "windows-sys@0.61.2",
       "windows-targets@0.52.6",
@@ -30115,7 +30935,7 @@
         "bitflags@2.13.2",
         "bumpalo@3.20.4",
         "bytes@1.12.2",
-        "cc@1.15.0",
+        "cc@1.16.0",
         "cfg-if@1.0.5",
         "core-foundation-sys@0.8.7",
         "core-foundation@0.10.1",
@@ -30159,7 +30979,7 @@
         "indexmap@2.15.0",
         "ipnet@2.12.3",
         "itoa@1.0.19",
-        "js-sys@0.3.107",
+        "js-sys@0.3.108",
         "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "litemap@0.8.3",
@@ -30178,12 +30998,12 @@
         "pin-project-lite@0.2.19",
         "pkg-config@0.3.34",
         "potential_utf@0.1.6",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "r-efi@7.2.0",
         "reqwest@0.12.24",
         "ring@0.17.14",
-        "rustix@1.1.6",
+        "rustix@1.1.7",
         "rustls-pki-types@1.16.0",
         "rustls-webpki@0.103.17",
         "rustls@0.23.49",
@@ -30205,7 +31025,7 @@
         "socket2@0.6.7",
         "stable_deref_trait@1.2.1",
         "subtle@2.6.1",
-        "syn@3.0.10",
+        "syn@3.0.12",
         "sync_wrapper@1.0.3",
         "synstructure@0.14.0",
         "system-configuration-sys@0.6.0",
@@ -30215,7 +31035,7 @@
         "tokio-native-tls@0.3.1",
         "tokio-rustls@0.26.6",
         "tokio-util@0.7.20",
-        "tokio@1.55.0",
+        "tokio@1.55.1",
         "tower-http@0.6.11",
         "tower-layer@0.3.3",
         "tower-service@0.3.3",
@@ -30231,17 +31051,18 @@
         "vcpkg@0.2.15",
         "want@0.3.2",
         "wasi@0.11.1+wasi-snapshot-preview1",
-        "wasm-bindgen-futures@0.4.80",
-        "wasm-bindgen-macro-support@0.2.130",
-        "wasm-bindgen-macro@0.2.130",
-        "wasm-bindgen-shared@0.2.130",
-        "wasm-bindgen@0.2.130",
-        "web-sys@0.3.107",
+        "wasm-bindgen-futures@0.4.81",
+        "wasm-bindgen-macro-support@0.2.131",
+        "wasm-bindgen-macro@0.2.131",
+        "wasm-bindgen-shared@0.2.131",
+        "wasm-bindgen@0.2.131",
+        "web-sys@0.3.108",
         "windows-link@0.101.0",
         "windows-link@0.2.1",
         "windows-registry@0.101.0",
         "windows-result@0.101.0",
         "windows-strings@0.101.0",
+        "windows-sys@0.101.0",
         "windows-sys@0.52.0",
         "windows-sys@0.61.2",
         "windows-targets@0.52.6",
@@ -30271,7 +31092,7 @@
         "bitflags@2.13.2",
         "bumpalo@3.20.4",
         "bytes@1.12.2",
-        "cc@1.15.0",
+        "cc@1.16.0",
         "cfg-if@1.0.5",
         "core-foundation-sys@0.8.7",
         "core-foundation@0.10.1",
@@ -30315,7 +31136,7 @@
         "indexmap@2.15.0",
         "ipnet@2.12.3",
         "itoa@1.0.19",
-        "js-sys@0.3.107",
+        "js-sys@0.3.108",
         "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "litemap@0.8.3",
@@ -30334,12 +31155,12 @@
         "pin-project-lite@0.2.19",
         "pkg-config@0.3.34",
         "potential_utf@0.1.6",
-        "proc-macro2@1.0.107",
+        "proc-macro2@1.0.113",
         "quote@1.0.47",
         "r-efi@7.2.0",
         "reqwest@0.12.24",
         "ring@0.17.14",
-        "rustix@1.1.6",
+        "rustix@1.1.7",
         "rustls-pki-types@1.16.0",
         "rustls-webpki@0.103.17",
         "rustls@0.23.49",
@@ -30361,7 +31182,7 @@
         "socket2@0.6.7",
         "stable_deref_trait@1.2.1",
         "subtle@2.6.1",
-        "syn@3.0.10",
+        "syn@3.0.12",
         "sync_wrapper@1.0.3",
         "synstructure@0.14.0",
         "system-configuration-sys@0.6.0",
@@ -30371,7 +31192,7 @@
         "tokio-native-tls@0.3.1",
         "tokio-rustls@0.26.6",
         "tokio-util@0.7.20",
-        "tokio@1.55.0",
+        "tokio@1.55.1",
         "tower-http@0.6.11",
         "tower-layer@0.3.3",
         "tower-service@0.3.3",
@@ -30387,17 +31208,18 @@
         "vcpkg@0.2.15",
         "want@0.3.2",
         "wasi@0.11.1+wasi-snapshot-preview1",
-        "wasm-bindgen-futures@0.4.80",
-        "wasm-bindgen-macro-support@0.2.130",
-        "wasm-bindgen-macro@0.2.130",
-        "wasm-bindgen-shared@0.2.130",
-        "wasm-bindgen@0.2.130",
-        "web-sys@0.3.107",
+        "wasm-bindgen-futures@0.4.81",
+        "wasm-bindgen-macro-support@0.2.131",
+        "wasm-bindgen-macro@0.2.131",
+        "wasm-bindgen-shared@0.2.131",
+        "wasm-bindgen@0.2.131",
+        "web-sys@0.3.108",
         "windows-link@0.101.0",
         "windows-link@0.2.1",
         "windows-registry@0.101.0",
         "windows-result@0.101.0",
         "windows-strings@0.101.0",
+        "windows-sys@0.101.0",
         "windows-sys@0.52.0",
         "windows-sys@0.61.2",
         "windows-targets@0.52.6",
@@ -30432,6 +31254,6 @@
   "schema": 1,
   "source": {
     "case": "reqwest-declared",
-    "product_commit": "4d05bfc09ec6ff80c5df5b7bfe2a65bc3351186b"
+    "product_commit": "63befa13b385b6640c8861f93e219aeb71601f58"
   }
 }
