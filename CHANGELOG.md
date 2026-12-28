@@ -4,6 +4,10 @@
 
 ### Repository
 
+- Refresh the maintained corpus baseline from the 2026-12-28 full weekly Cargo
+  qualification; preserve root pins/features, lock expectations, over-selection
+  allowances and the frozen 100-root/186-version control.
+
 - Mark OpenPGP manifest verification shipped in 0.7.0, link publication evidence,
   remove stale pending/blocked README wording, and separate remaining signature,
   revocation and freshness limits into roadmap deferrals.
